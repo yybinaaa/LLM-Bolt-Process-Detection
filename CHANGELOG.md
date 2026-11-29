@@ -2,6 +2,12 @@
 
 本文件记录实验方案、数据集与代码的重要变更，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。方案正文以 `docs/experiment-plan.md` 为准，逐行改动可在 Git 提交记录中查看。版本规则见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
+## [未发布]
+
+### 新增
+
+- 登记 [Qwen3 QLoRA 第 4 组 10 条试看](docs/experiments/20261129-qwen3-qlora-judge.md)，汇总未微调基线、普通微调、过程监督和规则定位对照，附逐条结果。
+
 ## [代码 0.14.0] - 2026-11-28
 
 对应方案 v1.15、提示词 v1.6（提示词不变）。
