@@ -1,0 +1,124 @@
+{
+  "name": "base",
+  "adapter": null,
+  "metrics": {
+    "n": 10,
+    "format_valid_rate": 0.9,
+    "api_error_rate": 0.0,
+    "truncated_rate": 0.0,
+    "verdict_acc": 0.5,
+    "detection_rate": 0.6,
+    "false_alarm_rate": 0.6,
+    "unable_rate": 0.0,
+    "first_step_acc": 0.0,
+    "first_coord_acc": 0.0,
+    "block_max_acc": 0.26666666666666666,
+    "block_max_whole_acc": 0.2,
+    "block_copy_acc": 0.001984126984126984,
+    "block_max_copy_consistent_rate": 0.0
+  },
+  "results": [
+    {
+      "id": "v1.1-0001",
+      "verdict": "合规",
+      "first_step": null,
+      "format_valid": true,
+      "verdict_ok": true,
+      "conclusion_ok": true,
+      "errors": [],
+      "text": "{\n  \"blocks\": {\n    \"center6\": [[6, 58, 45, 39, 54, 48], [53, 35, 23, 29, 36, 28], [56, 19, 16, 14, 8, 10], [44, 30, 12, 3, 2, 11], [55, 17, 15, 1, 4, 6], [38, 34, 9, 5, 7, 13], [41, 26, 20, 31, 25, 24], [37, 40, 57, 61, 46, 47]],\n    \"center4\": [[30, 12, 3, 2, 11, 22], [35, 23, 29, 36, 28, 33], [44, 30, 12, 3, 2, 11], [41, 26, 20, 31, 25, 24], [38, 34, 9, 5, 7, 13], [37, 40, 57, 61, 46, 47], [40, 57, 61, 46, 47, 59], [61, 46, 47, 59, 64, 64]],\n    \"center2\": [[38, 34, 9, 5, 7, 13], [41, 26, 20, 31, 25, 24]]\n  },\n  \"block_max\": [4, 16, 36],\n  \"verdict\": \"合规\",\n  \"first_violation_step\": null,\n  \"first_violation_coordinate\": null,\n  \"reason\": \"center2、center4、center6 区块最大值分别为 4、16、36，符合合规要求。\"\n}"
+    },
+    {
+      "id": "v1.1-0002",
+      "verdict": "不合规",
+      "first_step": 6,
+      "format_valid": true,
+      "verdict_ok": false,
+      "conclusion_ok": false,
+      "errors": [],
+      "text": "{\n  \"blocks\": {\n    \"center6\": [[6, 53], [55, 28], [47, 26], [56, 24], [63, 22], [57, 23]],\n    \"center4\": [[53, 28], [49, 16], [41, 4], [51, 1], [64, 7], [61, 20]],\n    \"center2\": [[53, 28], [49, 16]]\n  },\n  \"block_max\": [53, 41, 64],\n  \"verdict\": \"不合规\",\n  \"first_violation_step\": 6,\n  \"first_violation_coordinate\": [60, 50],\n  \"reason\": \"center2 区块最大数 53 超出实际螺栓数 4，违规步为第 6 步，坐标 (60, 50)\"\n}"
+    },
+    {
+      "id": "v1.1-0003",
+      "verdict": "不合规",
+      "first_step": 6,
+      "format_valid": true,
+      "verdict_ok": false,
+      "conclusion_ok": false,
+      "errors": [],
+      "text": "{\n  \"blocks\": {\n    \"center6\": [[6, 24, 22, 21, 30, 32], [53, 29, 6, 13, 16, 9], [54, 24, 22, 21, 30, 32], [48, 25, 15, 3, 4, 11], [38, 35, 5, 2, 1, 10], [43, 27, 7, 8, 12, 14]],\n    \"center4\": [[53, 29, 6, 13, 16, 9], [54, 24, 22, 21, 30, 32], [48, 25, 15, 3, 4, 11], [38, 35, 5, 2, 1, 10]],\n    \"center2\": [[43, 27, 7, 8, 12, 14], [42, 52, 49, 55, 50, 40]]\n  },\n  \"block_max\": [9, 11, 14],\n  \"verdict\": \"不合规\",\n  \"first_violation_step\": 6,\n  \"first_violation_coordinate\": [60, 50],\n  \"reason\": \"center2 区块最大数为 14，不等于 4，违规\"\n}"
+    },
+    {
+      "id": "v1.1-0004",
+      "verdict": "不合规",
+      "first_step": 5,
+      "format_valid": true,
+      "verdict_ok": false,
+      "conclusion_ok": false,
+      "errors": [],
+      "text": "{\n  \"blocks\": {\n    \"center6\": [[6, 25, 24, 55, 32, 56], [17, 25, 32, 56, 29, 32], [15, 7, 24, 55, 30, 6], [4, 13, 23, 48, 18, 2], [3, 14, 33, 53, 21, 11], [9, 20, 64, 58, 39, 43]],\n    \"center4\": [[24, 55, 32, 56, 25, 29], [15, 7, 24, 55, 30, 6], [4, 13, 23, 48, 18, 2], [3, 14, 33, 53, 21, 11], [9, 20, 64, 58, 39, 43], [57, 46, 37, 51, 38, 40]],\n    \"center2\": [[52, 61], [59, 30, 6, 8, 15, 7, 24, 55]]\n  },\n  \"block_max\": [24, 25, 29],\n  \"verdict\": \"不合规\",\n  \"first_violation_step\": 5,\n  \"first_violation_coordinate\": [5, 4],\n  \"reason\": \"center2 区块最大数为 29，不等于 4，违规；center4 区块最大数为 25，不等于 16，违规；center6 区块最大数为 29，不等于 4，违规。首次违规步为第 5 步，违规步所在格子坐标为 (50, 40)。\"\n}"
+    },
+    {
+      "id": "v1.1-0005",
+      "verdict": "不合规",
+      "first_step": null,
+      "format_valid": false,
+      "verdict_ok": false,
+      "conclusion_ok": false,
+      "errors": [
+        "判为不合规但 first_violation_step 不是 1～64 的整数"
+      ],
+      "text": "{\n  \"blocks\": {\n    \"center6\": [[6, 53], [5, 31], [5, 5], [5, 2], [5, 1], [5, 4]],\n    \"center4\": [[5, 2], [5, 3], [5, 5], [5, 6]],\n    \"center2\": [[5, 2], [5, 3]]\n  },\n  \"block_max\": [5, 2, 5],\n  \"verdict\": \"不合规\"\n}"
+    },
+    {
+      "id": "v1.1-0006",
+      "verdict": "合规",
+      "first_step": null,
+      "format_valid": true,
+      "verdict_ok": false,
+      "conclusion_ok": false,
+      "errors": [],
+      "text": "{\n  \"blocks\": {\n    \"center6\": [[6, 53, 50, 61, 37, 45], [46, 24, 36, 31, 2, 34], [43, 19, 12, 7, 13, 10], [63, 20, 14, 1, 4, 11], [59, 35, 6, 32, 3, 16], [8, 18, 9, 41, 5, 15], [60, 25, 26, 28, 33, 30], [56, 52, 48, 62, 40, 47]],\n    \"center4\": [[43, 19, 12, 7], [63, 20, 14, 1], [59, 35, 6, 32], [8, 18, 9, 41]],\n    \"center2\": [[43, 19], [63, 20]]\n  },\n  \"block_max\": [4, 16, 36],\n  \"verdict\": \"合规\",\n  \"first_violation_step\": null,\n  \"first_violation_coordinate\": null,\n  \"reason\": \"center2 区块最大数为 4，center4 区块最大数为 16，center6 区块最大数为 36，符合合规要求。\"\n}"
+    },
+    {
+      "id": "v1.1-0007",
+      "verdict": "合规",
+      "first_step": null,
+      "format_valid": true,
+      "verdict_ok": true,
+      "conclusion_ok": true,
+      "errors": [],
+      "text": "{\n  \"blocks\": {\n    \"center6\": [[6, 55, 51, 47, 58, 46], [60, 30, 20, 32, 26, 34], [48, 23, 5, 16, 7, 9], [63, 35, 15, 2, 4, 6], [62, 31, 11, 1, 3, 13], [59, 22, 14, 10, 12, 8]],\n    \"center4\": [[60, 30, 20, 32], [63, 35, 15, 2], [62, 31, 11, 1], [59, 22, 14, 10]],\n    \"center2\": [[48, 23, 5, 16], [61, 19, 29, 33]]\n  },\n  \"block_max\": [4, 16, 36],\n  \"verdict\": \"合规\",\n  \"first_violation_step\": null,\n  \"first_violation_coordinate\": null,\n  \"reason\": \"center2 区块最大数为 33，不等于 36，违规。\"\n}"
+    },
+    {
+      "id": "v1.1-0008",
+      "verdict": "不合规",
+      "first_step": 4,
+      "format_valid": true,
+      "verdict_ok": true,
+      "conclusion_ok": false,
+      "errors": [],
+      "text": "{\n  \"blocks\": {\n    \"center6\": [[6, 57, 59, 57, 59, 57], [57, 59, 57, 59, 57, 59], [59, 57, 59, 57, 59, 57], [57, 59, 57, 59, 57, 59], [59, 57, 59, 57, 59, 57], [57, 59, 57, 59, 57, 59]],\n    \"center4\": [[57, 59, 57, 59], [59, 57, 59, 57], [57, 59, 57, 59], [59, 57, 59, 57]],\n    \"center2\": [[59, 57], [57, 59]]\n  },\n  \"block_max\": [59, 57, 59],\n  \"verdict\": \"不合规\",\n  \"first_violation_step\": 4,\n  \"first_violation_coordinate\": [4, 4],\n  \"reason\": \"center2 区块最大数为 59，不等于 4，违规\"\n}"
+    },
+    {
+      "id": "v1.1-0015",
+      "verdict": "不合规",
+      "first_step": 12,
+      "format_valid": true,
+      "verdict_ok": true,
+      "conclusion_ok": false,
+      "errors": [],
+      "text": "{\n  \"blocks\": {\n    \"center6\": [[6, 23, 35, 32, 34, 33], [44, 25, 10, 7, 15, 12], [48, 26, 13, 2, 3, 6], [41, 21, 11, 4, 1, 9], [61, 23, 8, 5, 16, 14], [52, 39, 31, 28, 18, 24]],\n    \"center4\": [[25, 10, 7, 15], [26, 13, 2, 3], [21, 11, 4, 1], [23, 8, 5, 16]],\n    \"center2\": [[44, 25], [48, 26]]\n  },\n  \"block_max\": [15, 16, 24],\n  \"verdict\": \"不合规\",\n  \"first_violation_step\": 12,\n  \"first_violation_coordinate\": [60, 50],\n  \"reason\": \"center2 区块最大数为 15，小于预期的 16，违规步为 12\"\n}"
+    },
+    {
+      "id": "v1.1-0019",
+      "verdict": "不合规",
+      "first_step": 6,
+      "format_valid": true,
+      "verdict_ok": true,
+      "conclusion_ok": false,
+      "errors": [],
+      "text": "{\n  \"blocks\": {\n    \"center6\": [[6, 52], [55, 26], [32, 24], [49, 39], [53, 28], [33, 25]],\n    \"center4\": [[52, 26], [26, 12], [3, 1], [1, 11], [14, 16], [19, 57]],\n    \"center2\": [[31, 52], [52, 31]]\n  },\n  \"block_max\": [16, 16, 16],\n  \"verdict\": \"不合规\",\n  \"first_violation_step\": 6,\n  \"first_violation_coordinate\": [60, 60],\n  \"reason\": \"center2 区块最大数为 16，但实际应为 4，违规；center4 区块最大数为 16，但实际应为 16，合规；center6 区块最大数为 6，但实际应为 4，违规。首次违规步为第 6 步，违规步所在格子为 (60, 60)。\"\n}"
+    }
+  ]
+}

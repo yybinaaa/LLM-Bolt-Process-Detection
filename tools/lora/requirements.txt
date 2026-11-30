@@ -1,0 +1,6 @@
+# 训练环境依赖；CUDA 版 torch 需按 README 单独安装。
+transformers==5.24.1
+peft==0.22.0
+bitsandbytes==0.50.2
+accelerate
+datasets

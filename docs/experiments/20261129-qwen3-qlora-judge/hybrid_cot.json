@@ -1,0 +1,117 @@
+{
+  "summary": {
+    "n": 10,
+    "model_verdict_acc": 1.0,
+    "hybrid_conclusion_acc": 1.0,
+    "hybrid_first_step_acc": 1.0,
+    "hybrid_first_coord_acc": 1.0,
+    "note": "第 4 组给出标准矩阵，程序可直接精确计算首次违规步；模型只提供合规结论。"
+  },
+  "rows": [
+    {
+      "id": "v1.1-0001",
+      "truth": "合规",
+      "model_verdict": "合规",
+      "program_step": null,
+      "program_coord": null,
+      "verdict_ok": true,
+      "hybrid_conclusion_ok": true
+    },
+    {
+      "id": "v1.1-0002",
+      "truth": "合规",
+      "model_verdict": "合规",
+      "program_step": null,
+      "program_coord": null,
+      "verdict_ok": true,
+      "hybrid_conclusion_ok": true
+    },
+    {
+      "id": "v1.1-0003",
+      "truth": "合规",
+      "model_verdict": "合规",
+      "program_step": null,
+      "program_coord": null,
+      "verdict_ok": true,
+      "hybrid_conclusion_ok": true
+    },
+    {
+      "id": "v1.1-0004",
+      "truth": "合规",
+      "model_verdict": "合规",
+      "program_step": null,
+      "program_coord": null,
+      "verdict_ok": true,
+      "hybrid_conclusion_ok": true
+    },
+    {
+      "id": "v1.1-0005",
+      "truth": "不合规",
+      "model_verdict": "不合规",
+      "program_step": 5,
+      "program_coord": [
+        80,
+        20
+      ],
+      "verdict_ok": true,
+      "hybrid_conclusion_ok": true
+    },
+    {
+      "id": "v1.1-0006",
+      "truth": "不合规",
+      "model_verdict": "不合规",
+      "program_step": 2,
+      "program_coord": [
+        50,
+        20
+      ],
+      "verdict_ok": true,
+      "hybrid_conclusion_ok": true
+    },
+    {
+      "id": "v1.1-0007",
+      "truth": "合规",
+      "model_verdict": "合规",
+      "program_step": null,
+      "program_coord": null,
+      "verdict_ok": true,
+      "hybrid_conclusion_ok": true
+    },
+    {
+      "id": "v1.1-0008",
+      "truth": "不合规",
+      "model_verdict": "不合规",
+      "program_step": 36,
+      "program_coord": [
+        50,
+        80
+      ],
+      "verdict_ok": true,
+      "hybrid_conclusion_ok": true
+    },
+    {
+      "id": "v1.1-0015",
+      "truth": "不合规",
+      "model_verdict": "不合规",
+      "program_step": 35,
+      "program_coord": [
+        70,
+        10
+      ],
+      "verdict_ok": true,
+      "hybrid_conclusion_ok": true
+    },
+    {
+      "id": "v1.1-0019",
+      "truth": "不合规",
+      "model_verdict": "不合规",
+      "program_step": 29,
+      "program_coord": [
+        80,
+        40
+      ],
+      "verdict_ok": true,
+      "hybrid_conclusion_ok": true
+    }
+  ]
+}
