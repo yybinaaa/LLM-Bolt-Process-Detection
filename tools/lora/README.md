@@ -81,10 +81,25 @@ python tools/lora/eval_pipeline.py --model Qwen/Qwen3-4B-Instruct-2507 \
 python tools/lora/hybrid_eval.py --eval runs/lora/eval_cot.json
 ```
 
+### 独立评测集（方案 v1.17）
+
+固定 10 条只有 5 条不合规，结论需要在未参与训练的 `data/v1.2-eval`（200 条）上确认。上面每条评测命令加 `--data data/v1.2-eval` 即可，输出文件名会带 `_v1.2-eval`，不会覆盖 10 条的结果：
+
+```bash
+python tools/lora/eval_judge.py --adapter runs/lora/adapter_cot --out cot --data data/v1.2-eval
+python tools/lora/eval_judge.py --model Qwen/Qwen3-4B-Instruct-2507 \
+  --adapter runs/lora/adapter_4b_cot --out 4b_cot --data data/v1.2-eval
+python tools/lora/eval_pipeline.py --adapter runs/lora/adapter_pipeline_1.7b --out 1.7b --data data/v1.2-eval
+python tools/lora/eval_pipeline.py --model Qwen/Qwen3-4B-Instruct-2507 \
+  --adapter runs/lora/adapter_pipeline_4b --out 4b --data data/v1.2-eval
+```
+
+先用 `--limit 20` 试一下耗时再跑全量。评测文件的 `perf` 字段记录每次调用的平均/中位/最长耗时、平均生成 token 数和 PyTorch 显存峰值（只含本进程；整卡占用请另用 `nvidia-smi` 记录）。
+
 结果写在 `runs/lora/eval_*.json`。适配器、模型缓存和训练输出都不进版本库；需要复现时按上面的命令重新生成。
 
 ## 注意
 
-- 训练和评测脚本依赖 GPU 与 `transformers` / `torch`，不在项目 CI 中运行；CI 只跑 `boltcheck` 的 90 项测试。
+- 训练和评测脚本依赖 GPU 与 `transformers` / `torch`，不在项目 CI 中运行；CI 只跑 `boltcheck` 的测试（含评测集与选样检查，共 93 项）。
 - 第 4 组给的是标准矩阵；第 5 组的矩阵由模型自己复原，`eval_pipeline.py` 同时统计“模型复原 + 程序判步”的结果。
 - `v1.1-0006` 是当前主要失败样本：微调模型会把 `center2` 的 32 读错，导致首次违规步报成 8。
