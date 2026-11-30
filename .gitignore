@@ -12,6 +12,7 @@ build/
 dist/
 .pytest_cache/
 .venv/
+.venv-*/
 venv/
 
 # 本地密钥与编辑器

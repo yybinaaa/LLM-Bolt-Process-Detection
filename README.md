@@ -55,10 +55,11 @@ boltcheck run --model qwen3-4b-instruct-2507-int4 --profile greedy --group joint
 
 ## 文档
 
-- [实验方案](docs/experiment-plan.md)：当前版本 v1.15（提示词 v1.6），修改历史见 Git 提交记录
-- Word 版本：[v1.15](docs/experiment-plan-v1.15.docx)（当前）、[v1.14](docs/experiment-plan-v1.14.docx)、[v1.13](docs/experiment-plan-v1.13.docx)、[v1.12](docs/experiment-plan-v1.12.docx)、[v1.11](docs/experiment-plan-v1.11.docx)、[v1.10](docs/experiment-plan-v1.10.docx)、[v1.9](docs/experiment-plan-v1.9.docx)、[v1.8](docs/experiment-plan-v1.8.docx)、[v1.7](docs/experiment-plan-v1.7.docx)、[v1.6](docs/experiment-plan-v1.6.docx)、[v1.5](docs/experiment-plan-v1.5.docx)、[v1.4](docs/experiment-plan-v1.4.docx)、[v1.3](docs/experiment-plan-v1.3.docx)、[v1.2](docs/experiment-plan-v1.2.docx)、[v1.1](docs/experiment-plan-v1.1.docx)、[v1.0](docs/experiment-plan-v1.0.docx)（原稿）
+- [实验方案](docs/experiment-plan.md)：当前版本 v1.16（提示词 v1.6），修改历史见 Git 提交记录
+- Word 版本：[v1.16](docs/experiment-plan-v1.16.docx)（当前）、[v1.15](docs/experiment-plan-v1.15.docx)、[v1.14](docs/experiment-plan-v1.14.docx)、[v1.13](docs/experiment-plan-v1.13.docx)、[v1.12](docs/experiment-plan-v1.12.docx)、[v1.11](docs/experiment-plan-v1.11.docx)、[v1.10](docs/experiment-plan-v1.10.docx)、[v1.9](docs/experiment-plan-v1.9.docx)、[v1.8](docs/experiment-plan-v1.8.docx)、[v1.7](docs/experiment-plan-v1.7.docx)、[v1.6](docs/experiment-plan-v1.6.docx)、[v1.5](docs/experiment-plan-v1.5.docx)、[v1.4](docs/experiment-plan-v1.4.docx)、[v1.3](docs/experiment-plan-v1.3.docx)、[v1.2](docs/experiment-plan-v1.2.docx)、[v1.1](docs/experiment-plan-v1.1.docx)、[v1.0](docs/experiment-plan-v1.0.docx)（原稿）
 - [本地运行指南](docs/running.md)
 - [实验日志](docs/experiment-log.md)：正式实验结果登记
+- [QLoRA 试做记录](docs/experiments/20261129-qwen3-qlora-judge.md)：Qwen3-1.7B / 4B 第 4、5 组结果
 - [迭代规范](CONTRIBUTING.md)：版本号、分支、提交信息、实验登记
 - [变更日志](CHANGELOG.md)
 
@@ -82,6 +83,7 @@ src/boltcheck/
   viewer.py                   8×8 表格可视化（网页查看器、终端表格）
   cli.py                      命令行入口
 tests/                        单元测试与端到端测试
+tools/lora/                   本地 LoRA 训练与评测脚本
 docs/                         方案、运行指南、实验日志
 runs/                         运行输出（不进仓库）
 ```
