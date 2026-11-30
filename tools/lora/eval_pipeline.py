@@ -4,6 +4,8 @@
 用法：
   python tools/lora/eval_pipeline.py --adapter runs/lora/adapter_pipeline_1.7b --out 1.7b
   python tools/lora/eval_pipeline.py --model Qwen/Qwen3-4B-Instruct-2507 --adapter runs/lora/adapter_pipeline_4b --out 4b
+  # 独立评测集（200 条，未参与训练）：
+  python tools/lora/eval_pipeline.py --adapter runs/lora/adapter_pipeline_1.7b --out 1.7b --data data/v1.2-eval
 """
 
 from __future__ import annotations
@@ -22,14 +24,15 @@ ROOT = HERE.parents[1]
 WORK = ROOT / "runs" / "lora"
 sys.path.insert(0, str(ROOT / "src"))
 
-from boltcheck.dataset import load_dataset  # noqa: E402
 from boltcheck.evaluate import compute_metrics, score_row  # noqa: E402
 from boltcheck.parse import parse_output  # noqa: E402
 from boltcheck.prompts import build_judge_prompt, build_prompt  # noqa: E402
 from boltcheck.rules import judge_matrix  # noqa: E402
 
-TEST_IDS = ["v1.1-0001", "v1.1-0002", "v1.1-0003", "v1.1-0004", "v1.1-0005",
-            "v1.1-0006", "v1.1-0007", "v1.1-0008", "v1.1-0015", "v1.1-0019"]
+sys.path.insert(0, str(HERE))
+from eval_common import Perf, add_eval_args, data_tag, select_eval_samples  # noqa: E402
+
+PERF = Perf()
 
 
 def chat_prompt(tokenizer, prompt: str) -> str:
@@ -44,11 +47,13 @@ def chat_prompt(tokenizer, prompt: str) -> str:
 
 def generate(model, tokenizer, prompt: str, max_new: int) -> str:
     inputs = tokenizer(chat_prompt(tokenizer, prompt), return_tensors="pt").to(model.device)
+    PERF.start()
     with torch.no_grad():
         out = model.generate(
             **inputs, max_new_tokens=max_new, do_sample=False,
             pad_token_id=tokenizer.eos_token_id, eos_token_id=tokenizer.eos_token_id,
         )
+    PERF.stop(out.shape[1] - inputs["input_ids"].shape[1])
     return tokenizer.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
 
 
@@ -59,9 +64,12 @@ def main() -> None:
     parser.add_argument("--out", required=True)
     parser.add_argument("--max-new-restore", type=int, default=1200)
     parser.add_argument("--max-new-judge", type=int, default=768)
+    add_eval_args(parser)
     args = parser.parse_args()
 
-    samples = {s["id"]: s for s in load_dataset(ROOT / "data" / "v1.1")}
+    chosen = select_eval_samples(args.data, args.ids, args.limit)
+    samples = {s["id"]: s for s in chosen}
+    test_ids = [s["id"] for s in chosen]
     tokenizer = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
@@ -74,9 +82,11 @@ def main() -> None:
     )
     model = PeftModel.from_pretrained(model, args.adapter)
     model.eval()
+    if torch.cuda.is_available():
+        torch.cuda.reset_peak_memory_stats()
 
     rows, results = [], []
-    for i, sid in enumerate(TEST_IDS, start=1):
+    for i, sid in enumerate(test_ids, start=1):
         s = samples[sid]
         t1 = generate(model, tokenizer, build_prompt("restore", s), args.max_new_restore)
         p1 = parse_output(t1, "restore")
@@ -112,24 +122,26 @@ def main() -> None:
             "program": program, "hybrid_on_restored_ok": hybrid_ok,
             "stage1_text": t1, "stage2_text": t2,
         })
-        print(f"[{i}/10] {sid} matrix_ok={p1.matrix_valid} whole={row.get('whole_ok')} "
+        print(f"[{i}/{len(test_ids)}] {sid} matrix_ok={p1.matrix_valid} whole={row.get('whole_ok')} "
               f"verdict={row.get('verdict')} step={results[-1]['first_step']} "
               f"conclusion={row.get('conclusion_ok')} hybrid={hybrid_ok}")
 
     metrics = compute_metrics(rows, "pipeline")
     summary = {k: v for k, v in metrics.items() if v is not None}
     hybrid_acc = sum(r["hybrid_on_restored_ok"] for r in results) / len(results)
-    payload = {"name": args.out, "adapter": args.adapter, "metrics": summary,
-               "hybrid_on_restored_acc": hybrid_acc, "results": results}
-    (WORK / f"eval_pipeline_{args.out}.json").write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    payload = {"name": args.out, "model": args.model, "adapter": args.adapter, "data": args.data,
+               "n": len(test_ids), "metrics": summary, "hybrid_on_restored_acc": hybrid_acc,
+               "perf": PERF.summary(), "results": results}
+    out_path = WORK / f"eval_pipeline_{args.out}{data_tag(args.data)}.json"
+    out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print("\n== metrics ==")
     for k in ("format_valid_rate", "matrix_whole_acc", "verdict_acc", "detection_rate",
               "false_alarm_rate", "first_step_acc", "first_coord_acc", "self_consistency_rate"):
         if k in summary:
             print(f"{k}: {summary[k] * 100:.1f}%")
     print(f"hybrid_on_restored_acc: {hybrid_acc * 100:.1f}%")
+    print("perf（每次调用；第 5 组每条两次）:", json.dumps(payload["perf"], ensure_ascii=False))
+    print("written:", out_path)
 
 
 if __name__ == "__main__":

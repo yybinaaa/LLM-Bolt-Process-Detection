@@ -27,7 +27,8 @@ def main() -> None:
     args = parser.parse_args()
 
     payload = json.loads(Path(args.eval).read_text(encoding="utf-8"))
-    samples = {s["id"]: s for s in load_dataset(ROOT / "data" / "v1.1")}
+    data = payload.get("data") or "data/v1.1"  # 代码 0.16.0 起评测文件记录所用数据集
+    samples = {s["id"]: s for s in load_dataset(ROOT / data)}
     rows = []
     for r in payload["results"]:
         s = samples[r["id"]]

@@ -2,6 +2,23 @@
 
 本文件记录实验方案、数据集与代码的重要变更，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。方案正文以 `docs/experiment-plan.md` 为准，逐行改动可在 Git 提交记录中查看。版本规则见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
+## [代码 0.16.0] - 2026-11-30
+
+对应方案 v1.17、提示词 v1.6（提示词不变）。
+
+### 新增
+
+- 独立评测集 `data/v1.2-eval`（配置 `configs/dataset_v1.2-eval.toml`）：参数同 v1.1，随机种子 20261130，200 条（合规、不合规各 100），sha256 6e210fac…；与 v1.1 及 `build_big_data.py` 的 2000 条合成数据没有相同的坐标序列。
+- LoRA 评测脚本 `eval_judge.py`、`eval_pipeline.py` 增加 `--data`、`--ids`、`--limit`：默认仍是 v1.1 的固定 10 条（与已登记结果可比），`--data data/v1.2-eval` 时评全部 200 条，输出文件名加 `_v1.2-eval`；评测结果记录所用模型、数据集、每次调用的耗时与生成 token 数、PyTorch 显存峰值。`hybrid_eval.py` 按评测文件里记录的数据集取标签。公共部分放在 `tools/lora/eval_common.py`。
+- 测试：评测集校验与配额、与训练数据无重复、LoRA 评测选样（共 93 项）。
+
+## [方案 v1.17] - 2026-11-30
+
+### 修改
+
+- 第五节：增加独立评测集 v1.2-eval。
+- 第九节：下一步改为在 v1.2-eval 全部 200 条上重新评测 QLoRA 模型并记录耗时与显存；混合路线的结论待该评测确认。
+
 ## [代码 0.15.0] - 2026-11-30
 
 对应方案 v1.16、提示词 v1.6（提示词不变）。
