@@ -2,6 +2,12 @@
 
 本文件记录实验方案、数据集与代码的重要变更，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。方案正文以 `docs/experiment-plan.md` 为准，逐行改动可在 Git 提交记录中查看。版本规则见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
+## [未发布]
+
+### 新增
+
+- 归档 [v1.2-eval 独立评测结果](docs/experiments/20261130-v1.2-eval.md)，包括 Qwen3-1.7B 第 4、5 组各 200 条、1.7B 与 4B 第 4 组同批 20 条、原始评估文件及耗时显存记录。
+
 ## [代码 0.16.0] - 2026-11-30
 
 对应方案 v1.17、提示词 v1.6（提示词不变）。
