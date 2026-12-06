@@ -119,3 +119,29 @@ python tools/lora/eval_pipeline.py --model Qwen/Qwen3-0.6B --data data/v1.2-eval
 - 训练和评测脚本依赖 GPU 与 `transformers` / `torch`，不在项目 CI 中运行；CI 只跑 `boltcheck` 的测试（含评测集与选样检查，共 93 项）。
 - 第 4 组给的是标准矩阵；第 5 组的矩阵由模型自己复原，`eval_pipeline.py` 同时统计“模型复原 + 程序判步”的结果。
 - `v1.1-0006` 是当前主要失败样本：微调模型会把 `center2` 的 32 读错，导致首次违规步报成 8。
+
+## 复原稳健性（方案 v1.19，issue #35～#37）
+
+数据：多种矩形布局（行列数不告诉模型）、坐标误差、漏检和重复操作，模型只做复原，判断由程序完成。说明见方案第五节。
+
+```bash
+# 不用模型的对照：按坐标聚类排表（几秒钟）
+python -m boltcheck robust-baseline --data data/v2.0-robust-test
+# 看一条提示词和标准答案
+python -m boltcheck robust-prompt --id v2.0-robust-test-0001 --answer
+
+# 生成训练集（2400 条，runs/robust/）和训练对 runs/lora/robust_restore_train.jsonl
+python tools/lora/build_robust_restore_data.py
+
+# ① 现有 1.7B 复原 LoRA 直接评测（先 --limit 30 看速度）
+python tools/lora/eval_robust.py --adapter runs/lora/adapter_pipeline_1.7b --out 1.7b-v1 --limit 30
+# ② 在稳健性训练集上重新微调 1.7B，再评测全部 420 条
+python tools/lora/train.py --data runs/lora/robust_restore_train.jsonl \
+  --out runs/lora/adapter_robust_1.7b --epochs 2 --max-len 2048
+python tools/lora/eval_robust.py --adapter runs/lora/adapter_robust_1.7b --out 1.7b-robust
+# 0.6B 稳健性补测（#37 先在 v1.2-eval 上做）
+python tools/lora/eval_robust.py --model Qwen/Qwen3-0.6B --bf16 --out 0.6b-base --limit 10
+```
+
+评测结果 `runs/lora/eval_robust_<out>.json` 含逐条输出、按布局 / 误差 / 漏检 / 重复分组的指标、同一批样本上的聚类对照、耗时和显存。轮数、`--max-len` 是初值，按实际训练损失和截断情况调整。
+

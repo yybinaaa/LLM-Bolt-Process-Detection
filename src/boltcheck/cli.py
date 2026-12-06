@@ -163,6 +163,65 @@ def _cmd_pilot(a) -> int:
     return 1 if any(res.get("error") for res in results) else 0
 
 
+def _cmd_robust_generate(a) -> int:
+    from boltcheck import robust
+
+    cfg = robust.load_config(a.config)
+    out = Path(a.out or f"data/{cfg['version']}")
+    if (out / "dataset.jsonl").exists() and not a.force:
+        print(f"{out}/dataset.jsonl 已存在。已用于实验的数据集不应覆盖；确需重建请加 --force。")
+        return 1
+    manifest = robust.write_dataset(robust.generate(cfg), cfg, out)
+    print(f"已生成 {manifest['n']} 条样本 -> {out}")
+    print(f"sha256: {manifest['sha256']}")
+    print(json.dumps(manifest["summary"], ensure_ascii=False, indent=2))
+    return 0
+
+
+def _cmd_robust_verify(a) -> int:
+    from boltcheck import robust
+
+    problems = robust.verify(a.data)
+    if problems:
+        print("校验未通过：")
+        for p in problems[:50]:
+            print(f"- {p}")
+        return 1
+    print(f"{a.data} 校验通过：哈希一致、可按配置复现、标签与判断程序一致、每种布局样本数满足。")
+    return 0
+
+
+def _cmd_robust_baseline(a) -> int:
+    """不用模型的对照：按坐标聚类排表，再由程序判断。"""
+    from boltcheck import robust
+
+    samples = robust.load_dataset(a.data)
+    if a.limit:
+        samples = samples[: a.limit]
+    rows = [robust.score(s, robust.cluster_restore(s["coords"], a.ratio)) for s in samples]
+    agg = robust.aggregate(rows)
+    report = robust.format_report(agg, f"聚类排表对照（ratio={a.ratio}，{a.data}）")
+    print(report)
+    if a.out:
+        Path(a.out).write_text(json.dumps({"method": "cluster", "ratio": a.ratio, "data": a.data,
+                                           "aggregate": agg, "rows": rows}, ensure_ascii=False, indent=2),
+                               encoding="utf-8")
+        print(f"已写入 {a.out}")
+    return 0
+
+
+def _cmd_robust_prompt(a) -> int:
+    from boltcheck import robust
+
+    samples = {s["id"]: s for s in robust.load_dataset(a.data)}
+    s = samples[a.id] if a.id else next(iter(samples.values()))
+    print(robust.build_restore_prompt(s))
+    if a.answer:
+        print("\n--- 标准答案 ---")
+        print(json.dumps({"rows": s["rows"], "cols": s["cols"], "grid": s["grid"]}, ensure_ascii=False))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="boltcheck", description="高强螺栓初拧顺序判断实验")
     p.add_argument("--version", action="version", version=f"boltcheck {__version__}")
@@ -225,6 +284,29 @@ def build_parser() -> argparse.ArgumentParser:
     pl.add_argument("--skip-check", action="store_true", help="跳过运行前的服务连通性检查")
     pl.add_argument("--dry-run", action="store_true", help="只列出将要运行的各项，不调用模型")
     pl.set_defaults(func=_cmd_pilot)
+
+    rg = sub.add_parser("robust-generate", help="生成复原稳健性数据集（v2.0-robust）")
+    rg.add_argument("--config", required=True)
+    rg.add_argument("--out")
+    rg.add_argument("--force", action="store_true")
+    rg.set_defaults(func=_cmd_robust_generate)
+
+    rv = sub.add_parser("robust-verify", help="校验复原稳健性数据集")
+    rv.add_argument("data")
+    rv.set_defaults(func=_cmd_robust_verify)
+
+    rb = sub.add_parser("robust-baseline", help="不用模型的对照：按坐标聚类排表后由程序判断")
+    rb.add_argument("--data", default="data/v2.0-robust-test")
+    rb.add_argument("--ratio", type=float, default=0.5, help="相邻差值大于 ratio × 最大差值处切开")
+    rb.add_argument("--limit", type=int)
+    rb.add_argument("--out")
+    rb.set_defaults(func=_cmd_robust_baseline)
+
+    rp = sub.add_parser("robust-prompt", help="打印稳健性复原提示词")
+    rp.add_argument("--data", default="data/v2.0-robust-test")
+    rp.add_argument("--id")
+    rp.add_argument("--answer", action="store_true", help="同时打印标准答案")
+    rp.set_defaults(func=_cmd_robust_prompt)
 
     e = sub.add_parser("evaluate", help="重新评测运行目录")
     e.add_argument("run_dirs", nargs="+")

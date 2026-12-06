@@ -2,6 +2,25 @@
 
 本文件记录实验方案、数据集与代码的重要变更，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。方案正文以 `docs/experiment-plan.md` 为准，逐行改动可在 Git 提交记录中查看。版本规则见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
+## [代码 0.18.0] - 2026-12-06
+
+对应方案 v1.19。
+
+### 新增
+
+- `src/boltcheck/robust.py`：复原稳健性数据集 v2.0-robust 的生成与校验、任意 R×C 矩形布局的分层与判断（含漏检“待核对”、重复操作只计第一次）、复原提示词 r1 与解析、评分与分组统计、聚类排表对照方法。
+- 命令 `robust-generate`、`robust-verify`、`robust-baseline`、`robust-prompt`。
+- 评测集 `data/v2.0-robust-test`（420 条，6 种布局各 70 条）；训练集配置 `configs/dataset_v2.0-robust-train.toml`（2400 条，本地生成）。
+- `tools/lora/build_robust_restore_data.py`（生成训练集与训练对）、`tools/lora/eval_robust.py`（模型复原 + 程序判断，并在同一批样本上给出聚类对照、耗时与显存）。
+- 测试 `tests/test_robust.py`：9 种布局上判断程序与形式化定义一致、8×8 与 v1 规则一致、漏检与重复、评测集校验与配额、训练评测无重复、解析与评分、聚类对照（共 119 项）。
+
+## [方案 v1.19] - 2026-12-06
+
+### 修改
+
+- 第五节：新增 v2.0-robust 数据集设计与判断规则（三项默认做法待确认）。
+- 第九节：记录聚类排表对照结果（无误差、5% 误差两档整表 100%，15% 误差档 41.2%）。
+
 ## [代码 0.17.0] - 2026-12-06
 
 对应方案 v1.18、提示词 v1.6（提示词不变）。

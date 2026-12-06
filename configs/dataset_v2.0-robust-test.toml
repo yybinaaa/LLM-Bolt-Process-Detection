@@ -1,0 +1,32 @@
+# 数据集 v2.0-robust-test（方案 v1.19，issue #35）——评测集：不参与训练。
+# 布局为任意矩形且不告诉模型；坐标原点、间距随机，可带误差、漏检和重复操作。
+# 修改任何参数都应生成新的数据版本目录，不要覆盖已登记过实验的数据。
+
+version = "v2.0-robust-test"
+seed = 20261206
+n_samples = 420
+min_per_layout = 63
+layouts = [[4, 4], [6, 6], [6, 8], [8, 6], [7, 8], [8, 8]]   # [行数, 列数]
+methods = ["swap", "insert", "block"]                       # 不合规样本的构造方式，轮流使用
+max_perturb = 2          # 每条不合规样本扰动 1～2 次
+block_k_min = 2
+block_k_max = 6
+spacing_min = 20         # 螺栓间距（坐标单位）
+spacing_max = 60
+origin_max = 200         # 原点 x0、y0 在 0～200 之间
+max_attempts = 2000
+
+[noise]                  # 坐标误差：标准差 = sigma × 间距，x、y 独立
+none  = { sigma = 0.0,  weight = 1.0 }
+small = { sigma = 0.05, weight = 1.0 }
+large = { sigma = 0.15, weight = 1.0 }
+
+[missing]                # 漏检颗数的权重
+0 = 0.6
+1 = 0.25
+2 = 0.15
+
+[duplicate]              # 重复操作次数的权重
+0 = 0.6
+1 = 0.25
+2 = 0.15
