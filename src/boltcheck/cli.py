@@ -8,6 +8,11 @@
   run          调用模型跑一组对照，结束后自动评测
   evaluate     重新评测一个运行目录
   pilot        按 configs/pilot.toml 依次跑完自动试跑清单（本地定时任务用）
+  v2-judge     匹配已标准化的初拧事件并判步
+  v2-extract   从文字记录提取初拧事件
+  v2-benchmark 评测文字提取与端到端判步
+  v2-export-sft 导出标注训练记录给 LoRA 脚本
+  v2-detect    检测参考图中的螺栓安装位候选
 """
 
 from __future__ import annotations
@@ -224,6 +229,10 @@ def build_parser() -> argparse.ArgumentParser:
     e = sub.add_parser("evaluate", help="重新评测运行目录")
     e.add_argument("run_dirs", nargs="+")
     e.set_defaults(func=_cmd_evaluate)
+
+    from boltcheck.v2_cli import register_commands
+
+    register_commands(sub)
     return p
 
 

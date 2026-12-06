@@ -40,7 +40,12 @@ python tools/lora/build_judge_data.py       # 第 4 组普通目标：judge_trai
 python tools/lora/build_judge_cot_data.py   # 第 4 组过程监督：judge_cot_train.jsonl
 python tools/lora/build_pipeline_data.py    # 第 5 组：pipeline_train.jsonl（复原 + 判断）
 python tools/lora/build_big_data.py         # 可选：2000 条合成样本，选 1190 条 judge_big_train.jsonl
+python tools/lora/build_boundary_cot_data.py  # 第 4 组边界过程监督：judge_boundary_cot_train.jsonl
 ```
+
+边界过程监督集共有 406 条，包含原 190 条训练样本和 108 对合规及违规样本。新增样本均分在第 4/5、16/17、36/37 步的边界，覆盖对调、插入、整段提前。目标依次比较区块内最后一步和区块外最早一步，取最小的违规候选，再写出该步所在行列和坐标。文件哈希、源数据哈希和配额见 `runs/lora/judge_boundary_cot_manifest.json`。
+
+训练新适配器时将 `--data` 指向 `runs/lora/judge_boundary_cot_train.jsonl`，用单独的输出目录保存。用同一份 `data/v1.2-eval` 对比现有适配器和新适配器，重点看 21 条边界难例的首违步及坐标，同时统计 200 条上的漏检和误报。
 
 ## 训练
 
@@ -95,6 +100,17 @@ python tools/lora/eval_pipeline.py --model Qwen/Qwen3-4B-Instruct-2507 \
 ```
 
 先用 `--limit 20` 试一下耗时再跑全量。评测文件的 `perf` 字段记录每次调用的平均/中位/最长耗时、平均生成 token 数和 PyTorch 显存峰值（只含本进程；整卡占用请另用 `nvidia-smi` 记录）。
+
+### 0.6B 第 5 组基础模型对照
+
+复用第 5 组的坐标输入和评分规则。未提供 `--adapter` 时直接加载基础模型，默认用 BF16。下面先跑一条违规和一条合规，再跑独立评测集的全部 200 条。
+
+```bash
+python tools/lora/eval_pipeline.py --model Qwen/Qwen3-0.6B --data data/v1.2-eval --limit 2 --out 0.6b-base-smoke
+python tools/lora/eval_pipeline.py --model Qwen/Qwen3-0.6B --data data/v1.2-eval --out 0.6b-base
+```
+
+`restore_metrics` 统计坐标复原，`metrics` 统计完整的模型两阶段结果，`hybrid_on_restored_exact_acc` 统计程序在复原矩阵上给出正确的合规结论、首违步和坐标的比例。结果同时记录基础权重精度、适配器、数据集哈希和提示词版本。已有 1.7B、4B 第 5 组归档使用 NF4 和 LoRA。
 
 结果写在 `runs/lora/eval_*.json`。适配器、模型缓存和训练输出都不进版本库；需要复现时按上面的命令重新生成。
 
