@@ -13,7 +13,7 @@
 | `v1.2-eval-0001` | 不合规，首违第 3 步，坐标 `(70,50)` | 有 `cells` 字段，步号重复 | 模型没有给出有效结论，程序无法使用这张矩阵 |
 | `v1.2-eval-0002` | 合规 | 输出遗漏 `cells` 字段，步号重复 | 未进入第二阶段 |
 
-整矩阵复原 **0/2**，模型与程序在复原矩阵上的完整判步结果均为 **0/2**。这是两条试跑，全量准确率待测。原始输出见压缩包 `v1-pipeline/eval_pipeline_0.6b-base-smoke_v1.2-eval.json`。
+整矩阵复原 **0/2**，模型与程序在复原矩阵上的完整判步结果均为 **0/2**。原始输出见压缩包 `v1-pipeline/eval_pipeline_0.6b-base-smoke_v1.2-eval.json`。 [后续 200 条全量评测](20261206-v1-0.6b-pipeline.md)
 
 ```powershell
 python tools/lora/eval_pipeline.py --model Qwen/Qwen3-0.6B --data data/v1.2-eval --limit 2 --out 0.6b-base-smoke
