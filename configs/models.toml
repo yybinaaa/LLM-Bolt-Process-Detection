@@ -28,6 +28,14 @@ temperature = 0.0
 max_tokens = 2048
 chat_template_kwargs = { enable_thinking = false }
 
+[profiles.v2-extract]
+repeats = 1
+seed = 1234
+[profiles.v2-extract.params]
+temperature = 0.0
+max_tokens = 128
+chat_template_kwargs = { enable_thinking = false }
+
 [profiles.sampled]
 # 备选：Qwen3 模型卡推荐的非思考采样参数（temperature 0.7、top_p 0.8、top_k 20），跑 3 次。
 # 模型卡建议出现无限重复时加 presence_penalty；本任务要输出大量重复的数字和逗号，默认取 0，可作为消融项。
@@ -135,7 +143,16 @@ hf_repo = "Qwen/Qwen3-1.7B"
 quantization = "BF16（原精度）"
 api_key_env = ""
 timeout_s = 600
-profiles = ["greedy", "greedy-json", "sampled"]
+profiles = ["greedy", "greedy-json", "sampled", "v2-extract"]
+
+[models."qwen3-0.6b-bf16"]
+base_url = "http://localhost:8000/v1"
+model = "qwen3-0.6b-bf16"
+hf_repo = "Qwen/Qwen3-0.6B"
+quantization = "BF16（原精度）"
+api_key_env = ""
+timeout_s = 600
+profiles = ["v2-extract"]
 
 # ---------- 大模型能力上限参考（远程 API，方案 v1.12） ----------
 # 都走各家的 OpenAI 兼容接口，密钥放在环境变量里（不要写进本文件）。模型名以各家文档为准，可直接改 model。

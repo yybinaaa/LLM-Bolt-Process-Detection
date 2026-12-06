@@ -111,6 +111,17 @@ vllm serve Qwen/Qwen3-1.7B \
   --gpu-memory-utilization 0.6 --enforce-eager
 ```
 
+**V2 文字提取对照 Qwen3-0.6B（BF16）**
+
+```bash
+vllm serve Qwen/Qwen3-0.6B \
+  --served-model-name qwen3-0.6b-bf16 \
+  --port 8000 --max-model-len 4096 \
+  --gpu-memory-utilization 0.6 --enforce-eager
+```
+
+同批对照使用上面的 1.7B 原精度服务和同一份评测文件。 [V2 命令及数据格式](workflow-v2.md#小模型对照)
+
 确认服务正常：
 
 ```bash
