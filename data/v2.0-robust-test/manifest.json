@@ -1,0 +1,110 @@
+{
+  "version": "v2.0-robust-test",
+  "kind": "robust",
+  "generator": "boltcheck 0.17.0 robust",
+  "config": {
+    "version": "v2.0-robust-test",
+    "seed": 20261206,
+    "n_samples": 420,
+    "min_per_layout": 63,
+    "layouts": [
+      [
+        4,
+        4
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        8,
+        6
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        8
+      ]
+    ],
+    "methods": [
+      "swap",
+      "insert",
+      "block"
+    ],
+    "max_perturb": 2,
+    "block_k_min": 2,
+    "block_k_max": 6,
+    "spacing_min": 20,
+    "spacing_max": 60,
+    "origin_max": 200,
+    "max_attempts": 2000,
+    "noise": {
+      "none": {
+        "sigma": 0.0,
+        "weight": 1.0
+      },
+      "small": {
+        "sigma": 0.05,
+        "weight": 1.0
+      },
+      "large": {
+        "sigma": 0.15,
+        "weight": 1.0
+      }
+    },
+    "missing": {
+      "0": 0.6,
+      "1": 0.25,
+      "2": 0.15
+    },
+    "duplicate": {
+      "0": 0.6,
+      "1": 0.25,
+      "2": 0.15
+    }
+  },
+  "n": 420,
+  "sha256": "0bbcf5f6cdcb3981bbec40f7a388b634db8aed0d8ea4b75249ddaabc4cfaa229",
+  "summary": {
+    "total": 420,
+    "verdict": {
+      "合规": 132,
+      "待核对": 78,
+      "不合规": 210
+    },
+    "layout": {
+      "4x4": 70,
+      "6x6": 70,
+      "6x8": 70,
+      "7x8": 70,
+      "8x6": 70,
+      "8x8": 70
+    },
+    "noise": {
+      "large": 148,
+      "none": 136,
+      "small": 136
+    },
+    "missing": {
+      "无": 254,
+      "有": 166
+    },
+    "duplicate": {
+      "无": 254,
+      "有": 166
+    },
+    "construction": {
+      "compliant": 210,
+      "swap": 72,
+      "insert": 72,
+      "block": 66
+    }
+  }
+}
