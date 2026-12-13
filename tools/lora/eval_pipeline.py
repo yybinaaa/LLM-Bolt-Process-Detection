@@ -30,36 +30,7 @@ from boltcheck.rules import judge_matrix  # noqa: E402
 sys.path.insert(0, str(HERE))
 from eval_common import Perf, add_eval_args, data_tag, select_eval_samples  # noqa: E402
 
-def chat_prompt(tokenizer, prompt: str) -> str:
-    messages = [{"role": "user", "content": prompt}]
-    try:
-        return tokenizer.apply_chat_template(
-            messages, tokenize=False, add_generation_prompt=True, enable_thinking=False
-        )
-    except TypeError:
-        return tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
-
-
-def generate(model, tokenizer, prompt: str, max_new: int, perf: Perf) -> dict:
-    import torch
-
-    inputs = tokenizer(chat_prompt(tokenizer, prompt), return_tensors="pt").to(model.device)
-    input_tokens = inputs["input_ids"].shape[1]
-    perf.start()
-    with torch.no_grad():
-        out = model.generate(
-            **inputs, max_new_tokens=max_new, do_sample=False,
-            pad_token_id=tokenizer.eos_token_id, eos_token_id=tokenizer.eos_token_id,
-        )
-    tokens = out[0][input_tokens:]
-    perf.stop(len(tokens))
-    truncated = len(tokens) == max_new and tokens[-1].item() != tokenizer.eos_token_id
-    return {
-        "text": tokenizer.decode(tokens, skip_special_tokens=True),
-        "finish_reason": "length" if truncated else "stop",
-        "latency_s": perf.latencies[-1],
-        "completion_tokens": len(tokens),
-    }
+from boltcheck.inference import generate, load_model, load_tokenizer  # noqa: E402
 
 
 def main() -> None:
@@ -77,29 +48,13 @@ def main() -> None:
         parser.error("--max-new-restore 和 --max-new-judge 必须为正整数")
 
     import torch
-    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
     chosen = select_eval_samples(args.data, args.ids, args.limit)
     if not chosen:
         parser.error("评测样本不能为空")
     precision = args.precision or ("nf4" if args.adapter else "bf16")
-    tokenizer = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)
-    if tokenizer.pad_token is None:
-        tokenizer.pad_token = tokenizer.eos_token
-    quantization = {}
-    if precision == "nf4":
-        quantization["quantization_config"] = BitsAndBytesConfig(
-            load_in_4bit=True, bnb_4bit_quant_type="nf4",
-            bnb_4bit_compute_dtype=torch.bfloat16, bnb_4bit_use_double_quant=True,
-        )
-    model = AutoModelForCausalLM.from_pretrained(
-        args.model, device_map={"": 0}, torch_dtype=torch.bfloat16, **quantization,
-    )
-    if args.adapter:
-        from peft import PeftModel
-
-        model = PeftModel.from_pretrained(model, args.adapter)
-    model.eval()
+    tokenizer = load_tokenizer(args.model)
+    model = load_model(args.model, args.adapter, nf4=precision == "nf4")
     if torch.cuda.is_available():
         torch.cuda.reset_peak_memory_stats()
 

@@ -1,0 +1,6 @@
+# Select the same data, legacy adapter and decoding protocol as the first local run.
+# Outputs have their own tag. No action (inference or training) is implicit.
+suite = "pilot"
+size = "1.7b"
+profile = "pipeline"
+tag = "refactor"

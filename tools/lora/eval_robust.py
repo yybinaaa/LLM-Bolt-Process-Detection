@@ -18,8 +18,6 @@ import sys
 from pathlib import Path
 
 import torch
-from peft import PeftModel
-from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -31,12 +29,7 @@ from boltcheck import robust  # noqa: E402
 from eval_common import Perf  # noqa: E402
 
 
-def chat_prompt(tokenizer, prompt: str) -> str:
-    messages = [{"role": "user", "content": prompt}]
-    try:
-        return tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True, enable_thinking=False)
-    except TypeError:
-        return tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+from boltcheck.inference import generate, load_model, load_tokenizer  # noqa: E402
 
 
 def main() -> None:
@@ -58,33 +51,16 @@ def main() -> None:
     if args.limit:
         samples = samples[: args.limit]
 
-    tokenizer = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)
-    if tokenizer.pad_token is None:
-        tokenizer.pad_token = tokenizer.eos_token
-    kwargs = {"device_map": {"": 0}, "torch_dtype": torch.bfloat16}
-    if not args.bf16:
-        kwargs["quantization_config"] = BitsAndBytesConfig(
-            load_in_4bit=True, bnb_4bit_quant_type="nf4",
-            bnb_4bit_compute_dtype=torch.bfloat16, bnb_4bit_use_double_quant=True,
-        )
-    model = AutoModelForCausalLM.from_pretrained(args.model, **kwargs)
-    if args.adapter:
-        model = PeftModel.from_pretrained(model, args.adapter)
-    model.eval()
+    tokenizer = load_tokenizer(args.model)
+    model = load_model(args.model, args.adapter, nf4=not args.bf16)
     if torch.cuda.is_available():
         torch.cuda.reset_peak_memory_stats()
 
     perf = Perf()
     rows, base_rows, results = [], [], []
     for i, s in enumerate(samples, start=1):
-        inputs = tokenizer(chat_prompt(tokenizer, robust.build_restore_prompt(s)), return_tensors="pt").to(model.device)
-        perf.start()
-        with torch.no_grad():
-            out = model.generate(**inputs, max_new_tokens=args.max_new, do_sample=False,
-                                 pad_token_id=tokenizer.eos_token_id, eos_token_id=tokenizer.eos_token_id)
-        n_new = out.shape[1] - inputs["input_ids"].shape[1]
-        perf.stop(n_new)
-        text = tokenizer.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
+        output = generate(model, tokenizer, robust.build_restore_prompt(s), args.max_new, perf)
+        n_new, text = output["completion_tokens"], output["text"]
         parsed = robust.parse_restore(text)
         row = robust.score(s, parsed)
         rows.append(row)

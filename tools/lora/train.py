@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import torch
@@ -15,8 +16,6 @@ from datasets import Dataset
 from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
 from transformers import (
     AutoModelForCausalLM,
-    AutoTokenizer,
-    BitsAndBytesConfig,
     DataCollatorForSeq2Seq,
     Trainer,
     TrainingArguments,
@@ -28,14 +27,8 @@ WORK = ROOT / "runs" / "lora"
 MAX_LEN = 2048
 
 
-def chat_prompt(tokenizer, prompt: str) -> str:
-    messages = [{"role": "user", "content": prompt}]
-    try:
-        return tokenizer.apply_chat_template(
-            messages, tokenize=False, add_generation_prompt=True, enable_thinking=False
-        )
-    except TypeError:  # 模板不支持 enable_thinking 时退回默认模板
-        return tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+sys.path.insert(0, str(ROOT / "src"))
+from boltcheck.inference import chat_prompt, load_tokenizer, nf4_config  # noqa: E402
 
 
 def main() -> None:
@@ -45,13 +38,13 @@ def main() -> None:
     parser.add_argument("--epochs", type=float, default=8)
     parser.add_argument("--lr", type=float, default=2e-4)
     parser.add_argument("--max-len", type=int, default=MAX_LEN)
+    parser.add_argument("--val-data", help="可选验证集 JSONL；给出时每个 epoch 计算验证损失并保留最优适配器")
+    parser.add_argument("--resume-from-checkpoint", help="从 Trainer 保存的 checkpoint 续训")
     parser.add_argument("--out", default=str(WORK / "adapter"))
     args = parser.parse_args()
 
-    tokenizer = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)
+    tokenizer = load_tokenizer(args.model)
     tokenizer.padding_side = "right"
-    if tokenizer.pad_token is None:
-        tokenizer.pad_token = tokenizer.eos_token
 
     rows = [json.loads(line) for line in Path(args.data).read_text(encoding="utf-8").splitlines() if line.strip()]
 
@@ -67,13 +60,13 @@ def main() -> None:
     lengths = [len(r["input_ids"]) for r in encoded]
     print(f"train={len(encoded)} max_len={max(lengths)} mean_len={sum(lengths)/len(lengths):.0f}")
     dataset = Dataset.from_list(encoded)
+    val_dataset = None
+    if args.val_data:
+        val_rows = [json.loads(line) for line in Path(args.val_data).read_text(encoding="utf-8").splitlines() if line.strip()]
+        val_dataset = Dataset.from_list([encode(r) for r in val_rows])
+        print(f"val={len(val_dataset)}")
 
-    bnb = BitsAndBytesConfig(
-        load_in_4bit=True,
-        bnb_4bit_quant_type="nf4",
-        bnb_4bit_compute_dtype=torch.bfloat16,
-        bnb_4bit_use_double_quant=True,
-    )
+    bnb = nf4_config()
     model = AutoModelForCausalLM.from_pretrained(
         args.model, quantization_config=bnb, device_map={"": 0}, torch_dtype=torch.bfloat16
     )
@@ -90,7 +83,7 @@ def main() -> None:
     model.print_trainable_parameters()
 
     training = TrainingArguments(
-        output_dir=str(WORK / "checkpoints"),
+        output_dir=str(Path(args.out).parent / f"checkpoints_{Path(args.out).name}"),
         per_device_train_batch_size=1,
         gradient_accumulation_steps=8,
         num_train_epochs=args.epochs,
@@ -98,7 +91,12 @@ def main() -> None:
         lr_scheduler_type="cosine",
         warmup_steps=10,
         logging_steps=5,
-        save_strategy="no",
+        save_strategy="epoch" if val_dataset else "no",
+        eval_strategy="epoch" if val_dataset else "no",
+        load_best_model_at_end=bool(val_dataset),
+        metric_for_best_model="eval_loss" if val_dataset else None,
+        greater_is_better=False if val_dataset else None,
+        per_device_eval_batch_size=1,
         bf16=True,
         gradient_checkpointing=True,
         optim="paged_adamw_8bit",
@@ -109,9 +107,10 @@ def main() -> None:
         model=model,
         args=training,
         train_dataset=dataset,
+        eval_dataset=val_dataset,
         data_collator=DataCollatorForSeq2Seq(tokenizer, padding=True, label_pad_token_id=-100),
     )
-    trainer.train()
+    trainer.train(resume_from_checkpoint=args.resume_from_checkpoint)
     model.save_pretrained(args.out)
     tokenizer.save_pretrained(args.out)
     print("saved adapter to", args.out)

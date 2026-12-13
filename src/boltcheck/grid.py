@@ -10,16 +10,19 @@ from __future__ import annotations
 
 from typing import Iterable, Sequence
 
+from boltcheck.rectgrid import Layout
+
 N = 8
 SPACING = 10
-N_BOLTS = N * N
+_BOARD = Layout(N, N, SPACING, (SPACING, SPACING))
+N_BOLTS = _BOARD.n_cells
 LAYER_SIZES = {1: 4, 2: 12, 3: 20, 4: 28}
 # 合规序列中各层最后一步的位置：层交界位于第 4/5、16/17、36/37 步之间
 LAYER_BOUNDARIES = (4, 16, 36)
 
 Coord = tuple[int, int]
 
-ALL_COORDS: list[Coord] = [(SPACING * c, SPACING * r) for r in range(1, N + 1) for c in range(1, N + 1)]
+ALL_COORDS: list[Coord] = _BOARD.all_coords()
 
 
 def rc_of(coord: Sequence[int]) -> tuple[int, int]:
@@ -27,12 +30,12 @@ def rc_of(coord: Sequence[int]) -> tuple[int, int]:
     x, y = int(coord[0]), int(coord[1])
     if not is_valid_coord((x, y)):
         raise ValueError(f"不是阵列上的坐标: {coord!r}")
-    return y // SPACING, x // SPACING
+    return _BOARD.rc_of((x, y))
 
 
 def coord_of(r: int, c: int) -> Coord:
     """(行号, 列号) -> 坐标。"""
-    return (SPACING * c, SPACING * r)
+    return _BOARD.coord_of(r, c)
 
 
 def is_valid_coord(coord: Sequence[int]) -> bool:
@@ -51,7 +54,7 @@ def is_valid_coord(coord: Sequence[int]) -> bool:
 
 def layer_rc(r: int, c: int) -> int:
     """layer(r, c) = max(|r - 4.5|, |c - 4.5|) + 0.5，用整数运算避免浮点误差。"""
-    return (max(abs(2 * r - (N + 1)), abs(2 * c - (N + 1))) + 1) // 2
+    return _BOARD.layer_rc(r, c)
 
 
 def layer_of(coord: Sequence[int]) -> int:

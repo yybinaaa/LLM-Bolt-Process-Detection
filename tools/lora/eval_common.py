@@ -5,11 +5,14 @@
 
 from __future__ import annotations
 
-import time
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from boltcheck.inference import Perf  # noqa: E402,F401
 
 V11_TEST_IDS = ["v1.1-0001", "v1.1-0002", "v1.1-0003", "v1.1-0004", "v1.1-0005",
                 "v1.1-0006", "v1.1-0007", "v1.1-0008", "v1.1-0015", "v1.1-0019"]
@@ -25,8 +28,6 @@ def add_eval_args(parser) -> None:
 
 def select_eval_samples(data: str, ids: list[str] | None = None, limit: int | None = None) -> list[dict]:
     """v1.1 默认只取固定 10 条（其余 190 条用于训练）；其他数据集默认全部。"""
-    import sys
-    sys.path.insert(0, str(ROOT / "src"))
     from boltcheck.dataset import load_dataset, select_samples
 
     path = Path(data) if Path(data).is_absolute() else ROOT / data
@@ -40,37 +41,3 @@ def data_tag(data: str) -> str:
     """输出文件名里的数据集标记：v1.1 不加（与已登记文件名一致），其他加 _<版本>。"""
     name = Path(data).name
     return "" if name == "v1.1" else f"_{name}"
-
-
-class Perf:
-    """每条耗时、生成 token 数，以及 PyTorch 显存峰值（只含本进程，不含驱动和其他程序）。"""
-
-    def __init__(self) -> None:
-        self.latencies: list[float] = []
-        self.new_tokens: list[int] = []
-        self._t = 0.0
-
-    def start(self) -> None:
-        self._t = time.perf_counter()
-
-    def stop(self, n_new_tokens: int) -> None:
-        self.latencies.append(time.perf_counter() - self._t)
-        self.new_tokens.append(int(n_new_tokens))
-
-    def summary(self) -> dict:
-        out: dict = {}
-        if self.latencies:
-            lat = sorted(self.latencies)
-            out["latency_mean_s"] = sum(lat) / len(lat)
-            out["latency_p50_s"] = lat[len(lat) // 2]
-            out["latency_max_s"] = lat[-1]
-            out["new_tokens_mean"] = sum(self.new_tokens) / len(self.new_tokens)
-        try:
-            import torch
-            if torch.cuda.is_available():
-                out["torch_peak_allocated_mib"] = torch.cuda.max_memory_allocated() / 2**20
-                out["torch_peak_reserved_mib"] = torch.cuda.max_memory_reserved() / 2**20
-                out["gpu_name"] = torch.cuda.get_device_name(0)
-        except ImportError:
-            pass
-        return out

@@ -15,8 +15,6 @@ import sys
 from pathlib import Path
 
 import torch
-from peft import PeftModel
-from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -33,14 +31,7 @@ from eval_common import Perf, add_eval_args, data_tag, select_eval_samples  # no
 MAX_NEW = 768
 
 
-def chat_prompt(tokenizer, prompt: str) -> str:
-    messages = [{"role": "user", "content": prompt}]
-    try:
-        return tokenizer.apply_chat_template(
-            messages, tokenize=False, add_generation_prompt=True, enable_thinking=False
-        )
-    except TypeError:
-        return tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+from boltcheck.inference import generate, load_model, load_tokenizer  # noqa: E402
 
 
 def main() -> None:
@@ -55,40 +46,16 @@ def main() -> None:
     samples = {s["id"]: s for s in chosen}
     rows = [{"id": s["id"], "prompt": build_judge_prompt(s["order_matrix"])} for s in chosen]  # 与 judge_test.jsonl 相同
 
-    tokenizer = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)
-    if tokenizer.pad_token is None:
-        tokenizer.pad_token = tokenizer.eos_token
-    bnb = BitsAndBytesConfig(
-        load_in_4bit=True,
-        bnb_4bit_quant_type="nf4",
-        bnb_4bit_compute_dtype=torch.bfloat16,
-        bnb_4bit_use_double_quant=True,
-    )
-    model = AutoModelForCausalLM.from_pretrained(
-        args.model, quantization_config=bnb, device_map={"": 0}, torch_dtype=torch.bfloat16
-    )
-    if args.adapter:
-        model = PeftModel.from_pretrained(model, args.adapter)
-    model.eval()
+    tokenizer = load_tokenizer(args.model)
+    model = load_model(args.model, args.adapter, nf4=True)
 
     results, score_rows = [], []
     perf = Perf()
     if torch.cuda.is_available():
         torch.cuda.reset_peak_memory_stats()
     for i, row in enumerate(rows, start=1):
-        text_prompt = chat_prompt(tokenizer, row["prompt"])
-        inputs = tokenizer(text_prompt, return_tensors="pt").to(model.device)
-        perf.start()
-        with torch.no_grad():
-            out = model.generate(
-                **inputs,
-                max_new_tokens=MAX_NEW,
-                do_sample=False,
-                pad_token_id=tokenizer.eos_token_id,
-                eos_token_id=tokenizer.eos_token_id,
-            )
-        perf.stop(out.shape[1] - inputs["input_ids"].shape[1])
-        text = tokenizer.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
+        output = generate(model, tokenizer, row["prompt"], MAX_NEW, perf)
+        text = output["text"]
         parsed = parse_output(text, "judge")
         sample = samples[row["id"]]
         score = score_row(sample, {"text": text, "finish_reason": "stop"}, "judge")

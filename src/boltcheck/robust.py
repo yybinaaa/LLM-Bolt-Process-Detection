@@ -16,7 +16,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import math
 import random
 import re
 import sys
@@ -25,6 +24,7 @@ from pathlib import Path
 from typing import Any, Sequence
 
 from boltcheck import __version__
+from boltcheck.rectgrid import Layout, first_inversion, grid_from_rc_events
 
 if sys.version_info >= (3, 11):
     import tomllib
@@ -43,9 +43,8 @@ ROBUST_PROMPT_VERSION = "r1"
 
 def layers(rows: int, cols: int) -> dict[Cell, int]:
     """由中心向外的矩形圈分层，第 1 层为最内圈。"""
-    ring = {(r, c): min(r, c, rows + 1 - r, cols + 1 - c) for r in range(1, rows + 1) for c in range(1, cols + 1)}
-    k_max = max(ring.values())
-    return {cell: k_max + 1 - k for cell, k in ring.items()}
+    board = Layout(rows, cols)
+    return {cell: board.layer_rc(*cell) for cell in board.all_rc()}
 
 
 def layer_sizes(rows: int, cols: int) -> list[int]:
@@ -65,24 +64,16 @@ def judge_grid(grid: Grid) -> dict:
         raise ValueError("复原表中有重复步号")
     seen.sort()
     missing = rows * cols - len(seen)
-    first = None
-    suffix_min = math.inf
-    for v, cell in reversed(seen):  # 从后往前维护"之后出现过的最内层"
-        if lay[cell] > suffix_min:
-            first = (v, cell)  # 继续往前找，保留最早的一个
-        suffix_min = min(suffix_min, lay[cell])
-    if first is not None:
+    pair = first_inversion([lay[cell] for _, cell in seen])
+    if pair is not None:
+        first = seen[pair[0]]
         return {"verdict": NONCOMPLIANT, "first_violation_step": first[0], "first_violation_cell": list(first[1]), "missing": missing}
     return {"verdict": NEEDS_REVIEW if missing else COMPLIANT, "first_violation_step": None, "first_violation_cell": None, "missing": missing}
 
 
 def grid_from_events(rows: int, cols: int, event_cells: Sequence[Cell]) -> Grid:
     """按事件顺序得到复原表（只记第一次）。"""
-    grid: Grid = [[None] * cols for _ in range(rows)]
-    for step, (r, c) in enumerate(event_cells, start=1):
-        if grid[r - 1][c - 1] is None:
-            grid[r - 1][c - 1] = step
-    return grid
+    return grid_from_rc_events(event_cells, Layout(rows, cols))
 
 
 # ---------------------------------------------------------------- 生成
@@ -104,12 +95,7 @@ def _compliant_order(rng: random.Random, rows: int, cols: int) -> list[Cell]:
 
 
 def _has_violation(order: Sequence[Cell], lay: dict[Cell, int]) -> bool:
-    suffix_min = math.inf
-    for cell in reversed(order):
-        if lay[cell] > suffix_min:
-            return True
-        suffix_min = min(suffix_min, lay[cell])
-    return False
+    return first_inversion([lay[cell] for cell in order]) is not None
 
 
 def _perturb(rng: random.Random, order: list[Cell], method: str, cfg: dict) -> list[Cell]:
