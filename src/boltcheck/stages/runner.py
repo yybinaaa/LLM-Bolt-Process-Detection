@@ -115,6 +115,19 @@ def interpret(output, stage, shape, pilot):
         return dict(status="invalid", parsed=None, error=str(exc))
 
 
+def capture(path, stage, key, shape, prompt, blocked, backend, limit, *, pilot):
+    """Persist a single immutable response after a successful backend call."""
+    rec = dict(id=key, stage=stage, prompt=prompt, blocked=blocked, parsed=None,
+               status="skipped", output=None, error=None)
+    if not blocked:
+        out = backend(task_type(stage), prompt, limit)
+        rec["output"] = out
+        rec.update(interpret(out, stage, shape, pilot))
+    rec["time_utc"] = datetime.now(timezone.utc).isoformat()
+    save(path, compact(dict(rec, sha256=digest(rec))) + "\n", immutable=True)
+    return rec
+
+
 def execute(data, run: Path, config, backend, action):
     """Stop on runtime errors, count malformed generations as completed failed attempts."""
     save(run / "manifest.json", compact(manifest(data, config)) + "\n", immutable=True)
@@ -134,15 +147,9 @@ def execute(data, run: Path, config, backend, action):
                 continue
             obj, q = pool[key]
             prompt, blocked = question(data, stage, obj, q, records)
-            rec = dict(id=key, stage=stage, prompt=prompt, blocked=blocked, parsed=None,
-                       status="skipped", output=None, error=None)
-            if not blocked:
-                out = backend(task, prompt, LIMITS[task])
-                rec["output"] = out
-                rec.update(interpret(out, stage, obj["shape"], data["split"] == "pilot"))
-            rec["time_utc"] = datetime.now(timezone.utc).isoformat()
             path = run / stage / (key + ".json")
-            save(path, compact(dict(rec, sha256=digest(rec))) + "\n", immutable=True)
+            rec = capture(path, stage, key, obj["shape"], prompt, blocked, backend, LIMITS[task],
+                          pilot=data["split"] == "pilot")
             records[stage][key] = rec
             print(f"{stage} {idx}/{len(keys)}  {key}  {rec['status']}  {rec['error'] or ','.join(blocked)}",
                   flush=True)
