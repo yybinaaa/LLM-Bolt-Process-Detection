@@ -1,15 +1,18 @@
 """CPU-only paired experiment tests with an isolated mock pilot."""
 import json
+from collections import Counter
 
 import pytest
 
 from boltcheck.stages.cases import datasets
 from boltcheck.stages.followup import FollowUp
 from boltcheck.stages.followup_report import results, write_followup
+from boltcheck.stages.probe_report import results as probe_results
+from boltcheck.stages.probes import LIMITS, QUICK_CASE, STEPS_BY_CASE, ProbeRun, interpret
 from boltcheck.stages.protocol import compact, target_grid
 from boltcheck.stages.report import write_report
 from boltcheck.stages.runner import execute, items, question
-from tools import pilot_followup
+from tools import pilot_followup, pilot_probes
 
 CONFIG = dict(model="Qwen/Qwen3-1.7B", profile="pipeline", do_sample=False,
               thinking=False, adapters={"shared": {"sha256": "mock"}}, gpu="CPU mock")
@@ -132,3 +135,127 @@ def test_controls_interruption_and_corrupt_record(pilot, tmp_path):
     path.write_text("{}", encoding="utf8")
     with pytest.raises(ValueError, match="记录"):
         FollowUp(source, tmp_path)
+
+
+def test_four_probes_independent_balanced_inputs(pilot, tmp_path):
+    exp = ProbeRun(pilot[0], tmp_path)
+    a, b, c, d = (exp.queries[s] for s in "abcd")
+    assert list(map(len, (a, b, c, d))) == [12, 24, 24, 24]
+    assert len({q.prompt for q in d.values()}) == 14
+    assert Counter(q.expected["batch"] for q in b.values()) == {1: 6, 2: 6, 3: 6, 4: 6}
+    for case in exp.data["cases"]:
+        key = case["id"]
+        x, y = case["coords"][STEPS_BY_CASE[key]-1]
+        assert a[key].expected == {"rc": [y//10, x//10]}
+        assert "分区表" not in a[key].prompt and "批次" not in a[key].prompt
+        assert len({b[t["id"]].expected["batch"] for t in case["tasks"]}) == 2
+        for t in case["tasks"]:
+            idx = t["id"]
+            timeline = c[idx].expected["batches"]
+            assert len(timeline) == 64
+            assert b[idx].expected["batch"] == timeline[STEPS_BY_CASE[key]-1]
+            assert compact(timeline) in d[idx].prompt
+            assert compact(case["grid"]) not in d[idx].prompt
+            assert compact(timeline) not in c[idx].prompt
+            for probe in (a[key], b[idx], c[idx], d[idx]):
+                assert key not in probe.prompt and t["zone"] not in probe.prompt
+    assert a[QUICK_CASE].expected == {"rc": [6, 2]}
+    assert d["pilot-0008-2"].expected == {"first_step": 6, "evidence_step": 10}
+
+
+def test_probe_cli_resume_and_exact_scores(pilot, tmp_path, monkeypatch):
+    src, _ = pilot
+    exp = ProbeRun(src, tmp_path / "probes-1.7b-v1")
+    before = {f: f.stat().st_mtime_ns for f in src.rglob("*") if f.is_file()}
+    lookup = {q.prompt: compact(q.expected) for pool in exp.queries.values() for q in pool.values()}
+    calls = []
+
+    class Mock:
+        config = CONFIG
+
+        def __call__(self, stage, prompt, limit):
+            assert limit == LIMITS[stage]
+            calls.append(stage)
+            return output(lookup[prompt])
+
+    def invoke(action):
+        monkeypatch.setattr(pilot_probes.sys, "argv", ["cmd", action, "--baseline", str(src)])
+        pilot_probes.main()
+
+    monkeypatch.setattr(pilot_probes, "WORK", tmp_path)
+    monkeypatch.setattr(pilot_probes, "LocalQwen", lambda *args: Mock())
+    invoke("plan")
+    invoke("check")
+    assert not calls and not exp.root.exists()
+    invoke("quick")
+    assert Counter(calls) == dict(a=1, b=2, c=2, d=2)
+    assert json.loads((exp.root / "report.json").read_text(encoding="utf8"))["pending"] == 77
+    invoke("D")
+    assert len(calls) == 29
+    invoke("all")
+    invoke("all")
+    monkeypatch.setattr(pilot_probes, "LocalQwen", lambda *a: pytest.fail("unexpected GPU access"))
+    invoke("report")
+    assert Counter(calls) == dict(a=12, b=24, c=24, d=24)
+    stats = json.loads((exp.root / "report.json").read_text(encoding="utf8"))
+    assert stats["complete"] and stats["calls"] == stats["planned"] == 84
+    assert len((exp.root / "details.jsonl").read_text(encoding="utf8").splitlines()) == 84
+    a, b, c, d = (stats["stages"][s] for s in "abcd")
+    assert a["exact"] == b["pairs_exact"] == d["pairs_verdict_ok"] == 12
+    assert b["both_ab"] == c["b_and_probe_ok"] == d["verdict_ok"] == 24
+    assert d["first_ok"] == d["evidence_ok"] == d["earliest_ok"] == 12
+    assert d["unique_exact"] == d["unique"] == 14
+    assert c["hits"] == c["valid_steps"] == 1536
+    assert before == {f: f.stat().st_mtime_ns for f in src.rglob("*") if f.is_file()}
+    next((exp.root / "a").glob("*.json")).write_text("{}", encoding="utf8")
+    with pytest.raises(ValueError, match="损坏"):
+        ProbeRun(src, exp.root)
+
+
+def test_probe_failures_do_not_propagate(pilot, tmp_path):
+    src = pilot[0]
+    exp = ProbeRun(src, tmp_path)
+    calls = []
+
+    class Mixed:
+        config = dict(CONFIG, gpu="other GPU")
+
+        def __call__(self, stage, prompt, limit):
+            calls.append(prompt)
+            if stage == "a":
+                return output('注释 {"rc":[6,2]}')
+            if stage == "b":
+                return output('{"batch":1}', truncated=True)
+            if stage == "c":
+                if len(calls) == 5:
+                    raise RuntimeError("interrupt")
+                return output("junk")
+            return output('{"first_step":6,"evidence_step":13}' if "1,1,1,1,1,2" in prompt
+                          else '{"first_step":null,"evidence_step":null}')
+
+    mock = Mixed()
+    with pytest.raises(ValueError, match="gpu"):
+        exp.run("a", mock)
+    mock.config = CONFIG
+    exp.run("a", mock, quick=True)
+    exp.run("b", mock, quick=True)
+    with pytest.raises(RuntimeError):
+        exp.run("c", mock, quick=True)
+    exp = ProbeRun(src, tmp_path)
+    exp.run("c", mock, quick=True)
+    assert calls[4] == calls[5] and len(calls) == 6
+    exp.run("d", mock, quick=True)
+    stats, _ = probe_results(exp)
+    a, b, c, d = (stats["stages"][s] for s in "abcd")
+    assert a["candidate_exact"] == 1 and a["exact"] == 0
+    assert b["truncated"] == c["invalid"] == 2
+    assert d["verdict_ok"] == 2 and d["first_ok"] == d["evidence_ok"] == 1 and d["earliest_ok"] == 0
+
+
+@pytest.mark.parametrize("stage,text", [
+    ("a", '{"rc":[1,true]}'), ("a", '{"rc":[1,9]}'), ("b", '{"batch":1,"batch":4}'),
+    ("b", '{"batch":0}'), ("c", '{"batches":[1,2]}'), ("c", compact({"batches": [5]*64})),
+    ("d", '{"first_step":4,"evidence_step":null}'), ("d", '{"first_step":0,"evidence_step":2}'),
+])
+def test_probe_invalid_fields(stage, text):
+    assert interpret(stage, output(text))["status"] == "invalid"

@@ -43,8 +43,8 @@ def _json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-class FollowUp:
-    """The original manifest and prompts are read-only controls for all three runs."""
+class PilotControl:
+    """Require the same validated pilot and model settings in subsequent experiments."""
 
     def __init__(self, source: Path, destination: Path):
         source = source.resolve()
@@ -64,6 +64,24 @@ class FollowUp:
             raise ValueError("需要原第 5 组 Qwen3-1.7B、贪心解码且判步上限为 384 的试跑")
         self.control = config
         self.fingerprint = digest([meta, self.baseline["zone"], self.baseline["standard"]])
+
+    def expected_config(self, profile):
+        if profile == "base":
+            return dict(self.control, profile="base", adapters={})
+        return self.control
+
+    def verify_model(self, backend, profile):
+        expected = self.expected_config(profile)
+        changed = sorted(k for k in set(expected) | set(backend.config) if expected.get(k) != backend.config.get(k))
+        if changed:
+            raise ValueError("运行环境或权重与首轮不一致，请核对 " + ", ".join(changed))
+
+
+class FollowUp(PilotControl):
+    """The original manifest and prompts are read-only controls for all three runs."""
+
+    def __init__(self, source: Path, destination: Path):
+        super().__init__(source, destination)
         self.answers = {}
         self.prompts = {}
         for name, trial in TRIALS.items():
@@ -79,17 +97,6 @@ class FollowUp:
                 prompts[key] = with_example(pool[key][0], prompt) if trial.example else prompt
             self.prompts[name] = prompts
             self.answers[name] = self._load(name)
-
-    def expected_config(self, profile):
-        if profile == "base":
-            return dict(self.control, profile="base", adapters={})
-        return self.control
-
-    def verify_model(self, backend, profile):
-        expected = self.expected_config(profile)
-        changed = sorted(k for k in set(expected) | set(backend.config) if expected.get(k) != backend.config.get(k))
-        if changed:
-            raise ValueError("运行环境或权重与首轮不一致，请核对 " + ", ".join(changed))
 
     def _manifest(self, name):
         trial = TRIALS[name]
