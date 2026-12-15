@@ -109,4 +109,23 @@ def test_greedy_generation_and_truncation(monkeypatch):
     monkeypatch.setitem(sys.modules, "torch", SimpleNamespace(no_grad=nullcontext))
     model = SimpleNamespace(device="cpu", generate=fake_generate)
     assert chat_prompt(Tokenizer(), "hello") == "hello"
-    assert generate(model, Tokenizer(), "hello", 1, Perf())["finish_reason"] == "length"
+    plain = generate(model, Tokenizer(), "hello", 1, Perf())
+    assert plain["finish_reason"] == "length" and "trace" not in plain
+
+    class Sequence(list):
+        def __getitem__(self, key):
+            value = super().__getitem__(key)
+            return Sequence(value) if isinstance(key, slice) else SimpleNamespace(item=lambda: value)
+
+        def tolist(self):
+            return list(self)
+
+    class TracedTokenizer(Tokenizer):
+        def decode(self, tokens, *, skip_special_tokens):
+            assert list(tokens) == [99]
+            return "" if skip_special_tokens else "<|im_end|>"
+
+    model.generate = lambda **kw: [Sequence([0, 1, 99])]
+    traced = generate(model, TracedTokenizer(), "hello", 1, Perf(), trace_tokens=True)
+    assert traced["text"] == "" and traced["finish_reason"] == "stop"
+    assert traced["trace"] == dict(ids=[99], eos_id=99, stop="eos", raw_text="<|im_end|>")

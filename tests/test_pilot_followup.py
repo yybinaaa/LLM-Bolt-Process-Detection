@@ -259,3 +259,118 @@ def test_probe_failures_do_not_propagate(pilot, tmp_path):
 ])
 def test_probe_invalid_fields(stage, text):
     assert interpret(stage, output(text))["status"] == "invalid"
+
+
+def test_base_ad_cli_matched_resume_trace(pilot, tmp_path, monkeypatch):
+    from tools import base_ad
+
+    src, _ = pilot
+    reference = tmp_path / "probes-1.7b-v1"
+    old = ProbeRun(src, reference)
+    steps = {q.prompt: STEPS_BY_CASE[q.case_id] for q in old.queries["a"].values()}
+
+    def historical(stage, prompt, limit):
+        if stage == "d":
+            return dict(output(""), completion_tokens=1)
+        return output(f"第{steps[prompt]}步在第{steps[prompt]}行第17列。")
+
+    historical.config = CONFIG
+    old.run("a", historical)
+    old.run("d", historical)
+    before = {p: p.stat().st_mtime_ns for p in reference.rglob("*") if p.is_file()}
+    lookup = {(s, q.prompt): compact(q.expected) for s in ("a", "d") for q in old.queries[s].values()}
+    calls = []
+
+    class Fake:
+        def __init__(self, root, size, profile, weights, *, trace_tokens):
+            assert size == "1.7b" and trace_tokens
+            self.config = CONFIG if profile == "pipeline" else dict(CONFIG, profile="base", adapters={})
+
+        def __call__(self, stage, prompt, limit):
+            assert limit == LIMITS[stage]
+            calls.append((self.config["profile"], stage, prompt))
+            text = lookup[stage, prompt] if self.config["profile"] == "base" else ""
+            ids = [10, 99] if text else [99]
+            return dict(output(text), completion_tokens=len(ids),
+                        trace=dict(ids=ids, eos_id=99, raw_text=text+"<eos>", stop="eos"))
+
+    def run(action):
+        monkeypatch.setattr(base_ad.sys, "argv", ["cmd", action, "--baseline", str(src)])
+        base_ad.main()
+
+    monkeypatch.setattr(base_ad, "WORK", tmp_path)
+    monkeypatch.setattr(base_ad, "LocalQwen", Fake)
+    root = tmp_path / "base-ad-1.7b-v1"
+    trace = tmp_path / "ad-lora-trace-1.7b-v1"
+    run("plan")
+    run("check")
+    assert not root.exists() and not calls
+    run("quick")
+    partial = json.loads((root / "report.json").read_text(encoding="utf8"))
+    assert len(calls) == 3 and partial["pending"] == 33 and not partial["complete"]
+    assert partial["stages"]["d"]["paired"] == 2
+    run("A")
+    run("all")
+    run("all")
+    assert not trace.exists()
+    assert Counter(calls) == Counter(("base", s, q.prompt) for s in ("a", "d") for q in old.queries[s].values())
+    run("trace-lora")
+    run("trace-lora")
+    assert calls[36:] and Counter(calls[36:]) == Counter(
+        ("pipeline", "d", q.prompt) for q in old.queries["d"].values() if q.case_id == QUICK_CASE)
+    monkeypatch.setattr(base_ad, "LocalQwen", lambda *a, **kw: pytest.fail("report loaded a model"))
+    run("report")
+    run("trace-report")
+    report = json.loads((root / "report.json").read_text(encoding="utf8"))
+    assert report["complete"] and report["calls"] == report["planned"] == 36
+    assert len((root / "pairs.jsonl").read_text(encoding="utf8").splitlines()) == 36
+    a, d = (report["stages"][s] for s in "ad")
+    assert a["lora"]["out_of_range"] == a["lora"]["step_as_row"] == a["lora"]["readable_rc"] == 12
+    assert a["current"]["exact"] == a["gained"] == a["current"]["diagnostic_rc_ok"] == 12
+    assert d["lora"]["first_token_eos"] is None and d["current"]["first_token_eos"] == 0
+    assert d["lora"]["empty_text"] == d["empty_to_text"] == d["empty_to_valid"] == d["gained"] == 24
+    assert d["current"]["first_ok"] == d["current"]["earliest_ok"] == d["current"]["pairs_verdict_ok"] == 12
+    assert d["current"]["unique_exact"] == d["current"]["unique"] == 14
+    markdown = (root / "report.md").read_text(encoding="utf8")
+    assert "|pilot-0008-2|第6步 / 第10步|空文本|第6步 / 第10步|" in markdown
+    assert "|pilot-0008-1|合规|空文本|合规|" in markdown
+    diag = json.loads((trace / "report.json").read_text(encoding="utf8"))
+    assert diag["calls"] == diag["planned"] == diag["stages"]["d"]["current"]["first_token_eos"] == 2
+    assert before == {p: p.stat().st_mtime_ns for p in reference.rglob("*") if p.is_file()}
+    row = root / "a" / (QUICK_CASE + ".json")
+    record = json.loads(row.read_text(encoding="utf8"))
+    record["output"]["trace"]["ids"][0] = 3
+    row.write_text(compact(record), encoding="utf8")
+    with pytest.raises(ValueError, match="损坏"):
+        run("report")
+
+
+def test_ad_requires_complete_reference_and_verified_trace(pilot, tmp_path):
+    from boltcheck.stages.ad_control import ADControl
+    from boltcheck.stages.probes import validate_trace
+
+    src, _ = pilot
+    old = ProbeRun(src, tmp_path / "reference")
+    with pytest.raises(ValueError, match="缺失"):
+        ADControl(old, tmp_path / "base")
+    with pytest.raises(ValueError, match="独立"):
+        ADControl(old, src / "base")
+
+    def fake(stage, prompt, limit):
+        return output("")
+
+    fake.config = CONFIG
+    old.run("d", fake, quick=True)
+    diag = ADControl(old, tmp_path / "trace", trace_lora=True)
+    with pytest.raises(ValueError, match="未选择"):
+        diag.run("a", fake)
+    with pytest.raises(ValueError, match="token"):
+        diag.run("d", fake)
+    assert not list((diag.root / "d").glob("*.json"))
+    fake.config = dict(CONFIG, profile="base", adapters={})
+    with pytest.raises(ValueError, match="profile"):
+        diag.run("d", fake)
+    for ids, stop in [([1, 99], "limit"), ([99, 1], "other"), ([1, True], "other"), ([99], "eos")]:
+        with pytest.raises(ValueError, match="token"):
+            validate_trace(dict(output(""), completion_tokens=2,
+                                trace=dict(ids=ids, eos_id=99, raw_text="", stop=stop)), 384)

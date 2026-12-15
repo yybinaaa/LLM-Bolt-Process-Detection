@@ -90,6 +90,15 @@ def _stats(stage, rows):
     return out
 
 
+def score_subset(exp, stage, keys):
+    """Score a fixed set of IDs using the original probe metrics and denominators."""
+    selected = set(keys)
+    rows = [row for row in _details(exp, stage) if row["id"] in selected]
+    if len(rows) != len(keys):
+        raise ValueError("对照题号不存在或重复")
+    return _stats(stage, rows), rows
+
+
 def results(exp):
     groups = {s: list(_details(exp, s)) for s in LIMITS}
     stages = {s: _stats(s, rows) for s, rows in groups.items()}

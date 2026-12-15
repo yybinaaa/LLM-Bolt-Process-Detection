@@ -126,13 +126,20 @@ def interpret(stage, output):
 
 
 class ProbeRun(PilotControl):
+    profile = "pipeline"
+
     def __init__(self, source: Path, destination: Path):
         super().__init__(source, destination)
+        self.source = source.resolve()
         self.queries = build_queries(self.data)
         self.meta = dict(version="pilot-probes-v1", baseline_sha256=self.fingerprint,
                          config=self.control, limits=LIMITS, steps=STEPS_BY_CASE,
                          queries_sha256=digest({s: {k: vars(q) for k, q in pool.items()}
                                                 for s, pool in self.queries.items()}))
+        self.selected = {s: list(pool) for s, pool in self.queries.items()}
+        self.load_answers()
+
+    def load_answers(self):
         self.answers = {s: {} for s in LIMITS}
         manifest = self.root / "manifest.json"
         if manifest.exists():
@@ -140,8 +147,9 @@ class ProbeRun(PilotControl):
                 raise ValueError("基线或配置发生变化，请换用新的 --tag")
         elif self.root.exists() and any(self.root.iterdir()):
             raise ValueError("目标目录非空且缺少实验清单，请检查 --tag")
-        for stage, pool in self.queries.items():
-            for key, query in pool.items():
+        for stage, keys in self.selected.items():
+            for key in keys:
+                query = self.queries[stage][key]
                 path = self.root / stage / (key + ".json")
                 if not path.exists():
                     continue
@@ -151,25 +159,44 @@ class ProbeRun(PilotControl):
                         or row["prompt"] != query.prompt or row["limit"] != LIMITS[stage]
                         or row["result"] != interpret(stage, row["output"])):
                     raise ValueError(f"已存回答损坏或不匹配 {path}")
+                if self.meta.get("trace_tokens"):
+                    validate_trace(row["output"], LIMITS[stage])
                 self.answers[stage][key] = row
 
     def run(self, stage, backend, *, quick=False):
-        self.verify_model(backend, "pipeline")
+        if stage not in self.selected:
+            raise ValueError(f"本次实验未选择 {stage}")
+        self.verify_model(backend, self.profile)
         save(self.root / "manifest.json", compact(self.meta) + "\n", immutable=True)
         pool = self.queries[stage]
-        keys = list(pool)
+        keys = list(self.selected[stage])
         random.Random(f"{self.data['seed']}-probe-{stage}").shuffle(keys)
         for key in keys:
             query = pool[key]
             if key in self.answers[stage] or (quick and query.case_id != QUICK_CASE):
                 continue
-            # Shared adapter, fresh conversation. Never forward IDs, labels or other answers.
+            # Fresh conversation. Never forward IDs, labels or other answers.
             out = backend(stage, query.prompt, LIMITS[stage])
+            if self.meta.get("trace_tokens"):
+                validate_trace(out, LIMITS[stage])
             result = interpret(stage, out)
             row = dict(stage=stage, id=key, prompt=query.prompt, limit=LIMITS[stage],
                        output=out, result=result, time_utc=datetime.now(timezone.utc).isoformat())
             path = self.root / stage / (key + ".json")
             save(path, compact(dict(row, sha256=digest(row))) + "\n", immutable=True)
             self.answers[stage][key] = row
-            print(f"{stage.upper()} {len(self.answers[stage])}/{len(pool)} {key} "
+            print(f"{stage.upper()} {len(self.answers[stage])}/{len(keys)} {key} "
                   f"{result['status']} {out['completion_tokens']} tokens", flush=True)
+
+
+def validate_trace(output, limit):
+    trace = output.get("trace", {})
+    ids, eos = trace.get("ids"), trace.get("eos_id")
+    if (not isinstance(ids, list) or len(ids) != output["completion_tokens"] or len(ids) > limit
+            or type(eos) is not int or eos < 0 or any(type(i) is not int or i < 0 for i in ids)
+            or not isinstance(trace.get("raw_text"), str)):
+        raise ValueError("生成 token 记录缺失或长度不符")
+    stop = "eos" if ids and ids[-1] == eos else "limit" if len(ids) == limit else "other"
+    if (eos in ids[:-1] or trace.get("stop") != stop
+            or (stop == "limit") != (output["finish_reason"] == "length")):
+        raise ValueError("生成 token 与停止原因不符")

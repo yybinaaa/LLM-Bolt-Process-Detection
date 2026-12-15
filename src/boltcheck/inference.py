@@ -82,7 +82,7 @@ def chat_prompt(tokenizer, prompt: str) -> str:
         return tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
 
 
-def generate(model, tokenizer, prompt: str, max_new: int, perf: Perf) -> dict:
+def generate(model, tokenizer, prompt: str, max_new: int, perf: Perf, *, trace_tokens=False) -> dict:
     import torch
 
     inputs = tokenizer(chat_prompt(tokenizer, prompt), return_tensors="pt").to(model.device)
@@ -96,9 +96,19 @@ def generate(model, tokenizer, prompt: str, max_new: int, perf: Perf) -> dict:
     tokens = out[0][input_tokens:]
     perf.stop(len(tokens))
     truncated = len(tokens) == max_new and tokens[-1].item() != tokenizer.eos_token_id
-    return {
+    result = {
         "text": tokenizer.decode(tokens, skip_special_tokens=True),
         "finish_reason": "length" if truncated else "stop",
         "latency_s": perf.latencies[-1],
         "completion_tokens": len(tokens),
     }
+    if trace_tokens:
+        # Only generated IDs. Decoding with skip_special_tokens=True can hide an immediate EOS.
+        ids = tokens.tolist()
+        eos = tokenizer.eos_token_id
+        result["trace"] = {
+            "ids": ids, "eos_id": eos,
+            "raw_text": tokenizer.decode(ids, skip_special_tokens=False),
+            "stop": "eos" if ids and ids[-1] == eos else "limit" if truncated else "other",
+        }
+    return result

@@ -40,7 +40,8 @@ def checked_file(path):
 
 
 class LocalQwen:
-    def __init__(self, root: Path, size, profile, weights):
+    def __init__(self, root: Path, size, profile, weights, *, trace_tokens=False):
+        self.trace_tokens = trace_tokens
         os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1",
                           HF_HUB_DISABLE_TELEMETRY="1", HF_HUB_DISABLE_PROGRESS_BARS="1")
         import torch
@@ -91,6 +92,6 @@ class LocalQwen:
             self.model = load_model(self.snapshot, adapter, offline=True)
             self.active = adapter
         torch.cuda.reset_peak_memory_stats()
-        out = generate(self.model, self.tokenizer, prompt, limit, self.perf)
+        out = generate(self.model, self.tokenizer, prompt, limit, self.perf, trace_tokens=self.trace_tokens)
         out["peak_mib"] = round(torch.cuda.max_memory_allocated() / 2**20, 1)
         return out
