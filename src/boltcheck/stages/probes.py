@@ -33,6 +33,23 @@ class Query:
     rule: str | None = None
 
 
+def location_question(step):
+    return (f"从上到下数行，从左到右数列，都从1开始。第{step}步在第几行、第几列？"
+            '只输出一个 JSON 对象，唯一字段 "rc" 的值为 [行号,列号]，不要抄表或解释。')
+
+
+def timeline_prompt(timeline, *, indexed=False):
+    if indexed:
+        body = "\n".join(f"第{i}步 第{b}批" for i, b in enumerate(timeline, 1)) + "\n"
+    else:
+        body = f"{compact(timeline)}\n数组第一项是第1步。"
+    return (f"按操作时间排列的批次序列为\n{body}"
+            '必须先完成较小批次，同批顺序不限。若某一步后面还有批次更小的操作，'
+            '该步就违规。找最早违规步和最早能证明它违规的后续步。只输出一个 JSON 对象，'
+            '仅含 "first_step" 和 "evidence_step" 两个字段。违规时填整数步号，合规时两项均填 null。'
+            '不要抄序列或解释。')
+
+
 def build_queries(data):
     if data["split"] != "pilot":
         raise ValueError("四项测试仅适用冻结的 8×8 试跑题")
@@ -46,10 +63,7 @@ def build_queries(data):
         if board.name != "8x8" or any(case["grid"][r-1][c-1] != k for k, (r, c) in enumerate(cells, 1)):
             raise ValueError(f"步骤表与原坐标不一致 {case_id}")
         table = f"步骤表，每格的数字是操作步号。\n{compact(case['grid'])}\n"
-        groups["a"][case_id] = Query(case_id, table +
-            f"从上到下数行，从左到右数列，都从1开始。第{step}步在第几行、第几列？"
-            '只输出一个 JSON 对象，唯一字段 "rc" 的值为 [行号,列号]，不要抄表或解释。',
-            {"rc": list(cells[step-1])})
+        groups["a"][case_id] = Query(case_id, table + location_question(step), {"rc": list(cells[step-1])})
         batches = []
         for task in case["tasks"]:
             key = task["id"]
@@ -72,19 +86,14 @@ def build_queries(data):
                 '按照步骤表的步号从1到64，依次读取对应位置的批次。只输出一个 JSON 对象，'
                 '唯一字段 "batches" 为一维整数数组，恰好64项，每项为1到4的批次。不要抄表或解释。',
                 {"batches": timeline}, zone["rule"])
-            groups["d"][key] = Query(case_id,
-                f"按操作时间排列的批次序列为\n{compact(timeline)}\n"
-                '数组第一项是第1步。必须先完成较小批次，同批顺序不限。若某一步后面还有批次更小的操作，'
-                '该步就违规。找最早违规步和最早能证明它违规的后续步。只输出一个 JSON 对象，'
-                '仅含 "first_step" 和 "evidence_step" 两个字段。违规时填整数步号，合规时两项均填 null。'
-                '不要抄序列或解释。', expected, zone["rule"])
+            groups["d"][key] = Query(case_id, timeline_prompt(timeline), expected, zone["rule"])
         pairs[tuple(sorted(batches))] += 1
     if pairs != Counter({(i, j): 2 for i in range(1, 5) for j in range(i+1, 5)}):
         raise ValueError("配对题批次分布发生变化")
     return groups
 
 
-def _decode(text, stage):
+def _decode(text, stage, max_step=64):
     obj = json.loads(text, object_pairs_hook=_object)
     fields = {"a": {"rc"}, "b": {"batch"}, "c": {"batches"}, "d": {"first_step", "evidence_step"}}
     if not isinstance(obj, dict) or set(obj) != fields[stage]:
@@ -99,12 +108,12 @@ def _decode(text, stage):
             raise ValueError("数组长度或数字范围不符合要求")
     elif stage == "b" and not integer(obj["batch"], 4):
         raise ValueError("批次必须是1至4的整数")
-    elif stage == "d" and not (all(v is None for v in obj.values()) or all(integer(v, 64) for v in obj.values())):
-        raise ValueError("两个步号须同时为空或同时为1至64的整数")
+    elif stage == "d" and not (all(v is None for v in obj.values()) or all(integer(v, max_step) for v in obj.values())):
+        raise ValueError(f"两个步号须同时为空或同时为1至{max_step}的整数")
     return obj
 
 
-def interpret(stage, output):
+def interpret(stage, output, *, max_step=64):
     """A unique trailing JSON object is diagnostic only. Never score truncated text."""
     if output["finish_reason"] != "stop":
         return dict(status="truncated" if output["finish_reason"] == "length" else "generation_error",
@@ -113,12 +122,12 @@ def interpret(stage, output):
     fence = re.fullmatch(r"```(?:json)?\s*(.*?)\s*```", text, re.S)
     body = fence[1] if fence else text
     try:
-        return dict(status="ok", parsed=_decode(body, stage), candidate=None)
+        return dict(status="ok", parsed=_decode(body, stage, max_step), candidate=None)
     except (ValueError, RecursionError):
         pass
     if body.count("{") == 1 and body.index("{") > 0:
         try:
-            inner = _decode(body[body.index("{"):], stage)
+            inner = _decode(body[body.index("{"):], stage, max_step)
             return dict(status="extra_text", parsed=None, candidate=inner)
         except (ValueError, RecursionError):
             pass
@@ -127,6 +136,14 @@ def interpret(stage, output):
 
 class ProbeRun(PilotControl):
     profile = "pipeline"
+    tasks = {s: s for s in LIMITS}
+    step_counts = {"d": 64}
+
+    def parse_answer(self, stage, output):
+        return interpret(self.tasks[stage], output, max_step=self.step_counts.get(stage, 64))
+
+    def timeline(self, stage, key):
+        return self.queries["c"][key].expected["batches"][:self.step_counts[stage]]
 
     def __init__(self, source: Path, destination: Path):
         super().__init__(source, destination)
@@ -140,7 +157,7 @@ class ProbeRun(PilotControl):
         self.load_answers()
 
     def load_answers(self):
-        self.answers = {s: {} for s in LIMITS}
+        self.answers = {s: {} for s in self.tasks}
         manifest = self.root / "manifest.json"
         if manifest.exists():
             if json.loads(manifest.read_text(encoding="utf8")) != self.meta:
@@ -148,6 +165,7 @@ class ProbeRun(PilotControl):
         elif self.root.exists() and any(self.root.iterdir()):
             raise ValueError("目标目录非空且缺少实验清单，请检查 --tag")
         for stage, keys in self.selected.items():
+            limit = self.meta["limits"][stage]
             for key in keys:
                 query = self.queries[stage][key]
                 path = self.root / stage / (key + ".json")
@@ -156,11 +174,11 @@ class ProbeRun(PilotControl):
                 row = json.loads(path.read_text(encoding="utf8"))
                 checksum = row.pop("sha256", None)
                 if (checksum != digest(row) or row["id"] != key or row["stage"] != stage
-                        or row["prompt"] != query.prompt or row["limit"] != LIMITS[stage]
-                        or row["result"] != interpret(stage, row["output"])):
+                        or row["prompt"] != query.prompt or row["limit"] != limit
+                        or row["result"] != self.parse_answer(stage, row["output"])):
                     raise ValueError(f"已存回答损坏或不匹配 {path}")
                 if self.meta.get("trace_tokens"):
-                    validate_trace(row["output"], LIMITS[stage])
+                    validate_trace(row["output"], limit)
                 self.answers[stage][key] = row
 
     def run(self, stage, backend, *, quick=False):
@@ -169,6 +187,7 @@ class ProbeRun(PilotControl):
         self.verify_model(backend, self.profile)
         save(self.root / "manifest.json", compact(self.meta) + "\n", immutable=True)
         pool = self.queries[stage]
+        limit = self.meta["limits"][stage]
         keys = list(self.selected[stage])
         random.Random(f"{self.data['seed']}-probe-{stage}").shuffle(keys)
         for key in keys:
@@ -176,11 +195,11 @@ class ProbeRun(PilotControl):
             if key in self.answers[stage] or (quick and query.case_id != QUICK_CASE):
                 continue
             # Fresh conversation. Never forward IDs, labels or other answers.
-            out = backend(stage, query.prompt, LIMITS[stage])
+            out = backend(stage, query.prompt, limit)
             if self.meta.get("trace_tokens"):
-                validate_trace(out, LIMITS[stage])
-            result = interpret(stage, out)
-            row = dict(stage=stage, id=key, prompt=query.prompt, limit=LIMITS[stage],
+                validate_trace(out, limit)
+            result = self.parse_answer(stage, out)
+            row = dict(stage=stage, id=key, prompt=query.prompt, limit=limit,
                        output=out, result=result, time_utc=datetime.now(timezone.utc).isoformat())
             path = self.root / stage / (key + ".json")
             save(path, compact(dict(row, sha256=digest(row))) + "\n", immutable=True)

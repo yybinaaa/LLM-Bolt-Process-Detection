@@ -9,15 +9,16 @@ from .protocol import compact
 from .runner import digest, save
 
 
-def _details(exp, stage):
-    for key, q in exp.queries[stage].items():
-        saved = exp.answers[stage].get(key, {})
+def _details(exp, probe):
+    stage = exp.tasks[probe]
+    for key, q in exp.queries[probe].items():
+        saved = exp.answers[probe].get(key, {})
         result = saved.get("result", {})
         pred = result.get("parsed")
         candidate = result.get("candidate")
         actual = q.expected
         step = STEPS_BY_CASE[q.case_id]
-        row = dict(id=key, case=q.case_id, stage=stage, rule=q.rule,
+        row = dict(id=key, case=q.case_id, stage=probe, rule=q.rule,
                    status=result.get("status", "pending"), expected=actual, prediction=pred,
                    exact=pred == actual, candidate=candidate, candidate_exact=candidate == actual,
                    prompt_sha256=digest(q.prompt))
@@ -38,7 +39,7 @@ def _details(exp, stage):
                        b_exact=single == exp.queries["b"][key].expected)
         elif stage == "d":
             # Use the standard timeline, even when the generated answer to C is wrong.
-            seq = exp.queries["c"][key].expected["batches"]
+            seq = exp.timeline(probe, key)
             violation = actual["first_step"] is not None
             i = pred["first_step"] if pred else None
             j = pred["evidence_step"] if pred else None
@@ -96,7 +97,7 @@ def score_subset(exp, stage, keys):
     rows = [row for row in _details(exp, stage) if row["id"] in selected]
     if len(rows) != len(keys):
         raise ValueError("对照题号不存在或重复")
-    return _stats(stage, rows), rows
+    return _stats(exp.tasks[stage], rows), rows
 
 
 def results(exp):

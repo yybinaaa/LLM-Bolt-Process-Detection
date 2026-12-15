@@ -58,7 +58,9 @@ def _read_rc(row, text):
     return list(next(iter(matches))) if len(matches) == 1 else None
 
 
-def _stats(exp, stage, keys):
+def score_ad(exp, stage, keys):
+    """Score the A/D schemas and collect token and free-text diagnostics."""
+    spatial = exp.tasks[stage] == "a"
     stats, rows = score_subset(exp, stage, keys)
     for row in rows:
         out = exp.answers[stage].get(row["id"], {}).get("output")
@@ -69,7 +71,7 @@ def _stats(exp, stage, keys):
         row["tokens"] = out["completion_tokens"]
         row["empty_text"] = not out["text"].strip()
         row["first_token_eos"] = trace["ids"] == [trace["eos_id"]] if trace else None
-        if stage == "a":
+        if spatial:
             rc = _read_rc(row, out["text"])
             row["diagnostic_rc"] = rc
             row["diagnostic_rc_ok"] = rc == row["expected"]["rc"]
@@ -78,7 +80,7 @@ def _stats(exp, stage, keys):
     stats["empty_text"] = sum(bool(r.get("empty_text")) for r in rows)
     stats["trace_count"] = sum(r.get("first_token_eos") is not None for r in rows)
     stats["first_token_eos"] = sum(r.get("first_token_eos") is True for r in rows) if stats["trace_count"] else None
-    if stage == "a":
+    if spatial:
         for field in ("diagnostic_rc_ok", "out_of_range", "step_as_row"):
             stats[field] = sum(bool(r.get(field)) for r in rows)
         stats["readable_rc"] = sum(r.get("diagnostic_rc") is not None for r in rows)
@@ -88,8 +90,8 @@ def _stats(exp, stage, keys):
 def results(exp):
     stages, pairs = {}, []
     for s, keys in exp.selected.items():
-        old, a = _stats(exp.reference, s, keys)
-        new, b = _stats(exp, s, keys)
+        old, a = score_ad(exp.reference, s, keys)
+        new, b = score_ad(exp, s, keys)
         matched = [k for k in keys if b[k]["status"] != "pending"]
         stages[s] = dict(lora=old, current=new, paired=len(matched),
                          gained=sum(not a[k]["exact"] and b[k]["exact"] for k in matched),

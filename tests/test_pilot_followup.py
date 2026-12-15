@@ -374,3 +374,147 @@ def test_ad_requires_complete_reference_and_verified_trace(pilot, tmp_path):
         with pytest.raises(ValueError, match="token"):
             validate_trace(dict(output(""), completion_tokens=2,
                                 trace=dict(ids=ids, eos_id=99, raw_text="", stop=stop)), 384)
+
+
+def _traced(text):
+    return dict(output(text), completion_tokens=2, trace=dict(ids=[10, 99], eos_id=99,
+                raw_text=text + "<eos>", stop="eos"))
+
+
+@pytest.fixture(scope="module")
+def base_ad_archive(pilot, tmp_path_factory):
+    from boltcheck.stages.ad_control import ADControl
+
+    root = tmp_path_factory.mktemp("efgh")
+    old = ProbeRun(pilot[0], root / "probes-1.7b-v1")
+
+    def fake(stage, prompt, limit):
+        return _traced('{"first_step":1,"evidence_step":5}' if stage == "d" else '{"rc":[9,10]}')
+
+    fake.config = CONFIG
+    for s in "ad":
+        old.run(s, fake)
+    base = ADControl(old, root / "base-ad-1.7b-v1")
+    fake.config = base.expected_config("base")
+    for s in "ad":
+        base.run(s, fake)
+    return base
+
+
+def test_efgh_inputs_and_bounds(base_ad_archive, tmp_path):
+    from boltcheck.stages.efgh import EFGHRun
+
+    ref = base_ad_archive
+    exp = EFGHRun(ref, tmp_path / "new")
+    for key, a in ref.queries["a"].items():
+        grid = json.loads(a.prompt.splitlines()[1])
+        e, f = (exp.queries[s][key] for s in "ef")
+        assert e.expected == f.expected == a.expected
+        assert e.prompt.splitlines()[-1] == f.prompt.splitlines()[-1] == a.prompt.splitlines()[-1]
+        assert e.prompt.splitlines()[1].split(" | ")[1:] == [f"第{i}列" for i in range(1, 9)]
+        events = [None] * 64
+        for i, row in enumerate(grid, 1):
+            assert e.prompt.splitlines()[i+1].split(" | ") == [f"第{i}行", *map(str, row)]
+            for j, t in enumerate(row, 1):
+                events[t-1] = f"第{t}步 第{i}行 第{j}列"
+        assert f.prompt.splitlines()[1:-1] == events
+    for key, d in ref.queries["d"].items():
+        seq = json.loads(d.prompt.splitlines()[1])
+        g, h = (exp.queries[s][key] for s in "gh")
+        assert g.expected == h.expected == d.expected
+        assert g.prompt == d.prompt.replace(compact(seq), compact(seq[:16]))
+        assert h.prompt.splitlines()[1:-1] == [f"第{i}步 第{b}批" for i, b in enumerate(seq, 1)]
+        assert h.prompt.split("必须先", 1)[1] == d.prompt.split("必须先", 1)[1]
+    assert all("pilot-" not in q.prompt and compact(q.expected) not in q.prompt
+               for pool in exp.queries.values() for q in pool.values())
+    over = '{"first_step":1,"evidence_step":17}'
+    assert exp.parse_answer("g", output(over))["status"] == "invalid"
+    assert exp.parse_answer("g", output("说明" + over))["candidate"] is None
+    assert exp.parse_answer("h", output(over))["status"] == "ok"
+    assert exp.parse_answer("g", output('{"first_step":8,"evidence_step":16}'))["status"] == "ok"
+    assert exp.parse_answer("e", output('{"rc":[0,7]}'))["status"] == "invalid"
+    assert not exp.root.exists()
+
+
+def test_efgh_guards(base_ad_archive, tmp_path, monkeypatch):
+    from boltcheck.stages.efgh import EFGHRun
+
+    ref = base_ad_archive
+    for root in (ref.root, ref.source, ref.reference.root):
+        with pytest.raises(ValueError, match="独立"):
+            EFGHRun(ref, root / "new")
+    with monkeypatch.context() as m:
+        m.delitem(ref.answers["d"], QUICK_CASE + "-1")
+        with pytest.raises(ValueError, match="完整"):
+            EFGHRun(ref, tmp_path)
+    with monkeypatch.context() as m:
+        m.setitem(ref.queries["c"][QUICK_CASE + "-2"].expected, "batches", [1] * 16 + [2, 1] * 24)
+        with pytest.raises(ValueError, match="G 可见序列"):
+            EFGHRun(ref, tmp_path)
+    exp = EFGHRun(ref, tmp_path / "new")
+    with pytest.raises(ValueError, match="未选择"):
+        exp.run("a", None)
+    with pytest.raises(ValueError, match="profile"):
+        exp.run("f", type("WrongProfile", (), {"config": CONFIG}))
+
+
+def test_efgh_cli_resume_and_scores(base_ad_archive, tmp_path, monkeypatch):
+    from tools import pilot_efgh
+
+    ref = base_ad_archive
+    before = {p: p.stat().st_mtime_ns for p in ref.root.parent.rglob("*") if p.is_file()}
+    exp = pilot_efgh.EFGHRun(ref, tmp_path / "base-efgh-1.7b-v1")
+    lookup = {(s, q.prompt): compact(q.expected) for s, qs in exp.queries.items() for q in qs.values()}
+    calls = []
+
+    class Fake:
+        def __init__(self, root, size, profile, weights, *, trace_tokens):
+            assert trace_tokens and profile == "base" and size == "1.7b"
+            self.config = ref.expected_config(profile)
+
+        def __call__(self, stage, prompt, limit):
+            assert limit == (320 if stage in "ef" else 384)
+            calls.append((stage, prompt))
+            return _traced(lookup[stage, prompt])
+
+    def run(action):
+        monkeypatch.setattr(pilot_efgh.sys, "argv", ["cmd", action, "--baseline", str(ref.source),
+                            "--reference", str(ref.root), "--probes", str(ref.reference.root)])
+        pilot_efgh.main()
+
+    def report():
+        return json.loads((exp.root / "report.json").read_text(encoding="utf8"))
+
+    monkeypatch.setattr(pilot_efgh, "WORK", tmp_path)
+    monkeypatch.setattr(pilot_efgh, "LocalQwen", Fake)
+    run("plan")
+    run("check")
+    assert not exp.root.exists() and not calls
+    run("quick")
+    assert len(calls) == 6 and report()["pending"] == 66 and not report()["complete"]
+    run("G")
+    assert len(calls) == 28 and report()["stages"]["g"]["calls"] == 24
+    run("all")
+    run("all")
+    assert Counter(calls) == Counter((s, q.prompt) for s, pool in exp.queries.items() for q in pool.values())
+    monkeypatch.setattr(pilot_efgh, "LocalQwen", lambda *a, **kw: pytest.fail("report used a model"))
+    run("report")
+    r = report()
+    assert r["complete"] and r["profile"] == "base" and r["calls"] == r["planned"] == 72
+    assert r["controls"]["d"]["first_one"] == r["controls"]["d"]["claimed_violation"] == 24
+    for s, scores in r["stages"].items():
+        assert scores["valid"] == scores["exact"] == scores["paired"] == scores["gained"] == (12 if s in "ef" else 24)
+        if s in "gh":
+            assert scores["earliest_ok"] == scores["pairs_verdict_ok"] == scores["witness_valid"] == 12
+            assert scores["unique"] == scores["unique_exact"] == 14
+    assert r["stages"]["g"]["constant_correct"] == 8 and r["stages"]["h"]["constant"] == 0
+    assert len((exp.root / "pairs.jsonl").read_text(encoding="utf8").splitlines()) == 72
+    md = (exp.root / "report.md").read_text(encoding="utf8")
+    assert "|pilot-0008-2|6/10|1/5|6/10|6/10|" in md and "|pilot-0008|[6,2]|invalid|[6,2]|[6,2]|" in md
+    assert before == {p: p.stat().st_mtime_ns for p in ref.root.parent.rglob("*") if p.is_file()}
+    path = exp.root / "g" / (QUICK_CASE + "-1.json")
+    row = json.loads(path.read_text(encoding="utf8"))
+    row["prompt"] += "!"
+    path.write_text(compact(row), encoding="utf8")
+    with pytest.raises(ValueError, match="损坏"):
+        run("report")
