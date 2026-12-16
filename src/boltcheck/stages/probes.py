@@ -38,14 +38,17 @@ def location_question(step):
             '只输出一个 JSON 对象，唯一字段 "rc" 的值为 [行号,列号]，不要抄表或解释。')
 
 
-def timeline_prompt(timeline, *, indexed=False):
+def timeline_prompt(timeline, *, indexed=False, verdict_only=False):
     if indexed:
         body = "\n".join(f"第{i}步 第{b}批" for i, b in enumerate(timeline, 1)) + "\n"
     else:
         body = f"{compact(timeline)}\n数组第一项是第1步。"
-    return (f"按操作时间排列的批次序列为\n{body}"
-            '必须先完成较小批次，同批顺序不限。若某一步后面还有批次更小的操作，'
-            '该步就违规。找最早违规步和最早能证明它违规的后续步。只输出一个 JSON 对象，'
+    rule = (f"按操作时间排列的批次序列为\n{body}"
+            '必须先完成较小批次，同批顺序不限。若某一步后面还有批次更小的操作，该步就违规。')
+    if verdict_only:
+        return (rule + '仅判断给出的操作顺序是否合规。只输出一个 JSON 对象，唯一字段 "compliant" '
+                '为布尔值，合规填 true，存在违规填 false。不要抄序列或解释。')
+    return (rule + '找最早违规步和最早能证明它违规的后续步。只输出一个 JSON 对象，'
             '仅含 "first_step" 和 "evidence_step" 两个字段。违规时填整数步号，合规时两项均填 null。'
             '不要抄序列或解释。')
 
@@ -95,7 +98,8 @@ def build_queries(data):
 
 def _decode(text, stage, max_step=64):
     obj = json.loads(text, object_pairs_hook=_object)
-    fields = {"a": {"rc"}, "b": {"batch"}, "c": {"batches"}, "d": {"first_step", "evidence_step"}}
+    fields = {"a": {"rc"}, "b": {"batch"}, "c": {"batches"}, "d": {"first_step", "evidence_step"},
+              "i": {"position"}, "j": {"compliant"}, "k": {"compliant"}}
     if not isinstance(obj, dict) or set(obj) != fields[stage]:
         raise ValueError("字段不匹配")
 
@@ -110,6 +114,10 @@ def _decode(text, stage, max_step=64):
         raise ValueError("批次必须是1至4的整数")
     elif stage == "d" and not (all(v is None for v in obj.values()) or all(integer(v, max_step) for v in obj.values())):
         raise ValueError(f"两个步号须同时为空或同时为1至{max_step}的整数")
+    elif stage == "i" and not (isinstance(obj["position"], str) and re.fullmatch(r"R0[1-8]C0[1-8]", obj["position"])):
+        raise ValueError("位置须为两位行列号组成的编码，范围均为 01 到 08")
+    elif stage in ("j", "k") and type(obj["compliant"]) is not bool:
+        raise ValueError("合规标志必须为 JSON 布尔值")
     return obj
 
 
@@ -181,6 +189,14 @@ class ProbeRun(PilotControl):
                     validate_trace(row["output"], limit)
                 self.answers[stage][key] = row
 
+    def quick_query(self, stage, key):
+        return self.queries[stage][key].case_id == QUICK_CASE
+
+    def ordered_answers(self, stage):
+        """Match reload order even when a just-completed run was shuffled or resumed."""
+        records = self.answers[stage]
+        return {k: records[k] for k in self.queries[stage] if k in records}
+
     def run(self, stage, backend, *, quick=False):
         if stage not in self.selected:
             raise ValueError(f"本次实验未选择 {stage}")
@@ -192,7 +208,7 @@ class ProbeRun(PilotControl):
         random.Random(f"{self.data['seed']}-probe-{stage}").shuffle(keys)
         for key in keys:
             query = pool[key]
-            if key in self.answers[stage] or (quick and query.case_id != QUICK_CASE):
+            if key in self.answers[stage] or (quick and not self.quick_query(stage, key)):
                 continue
             # Fresh conversation. Never forward IDs, labels or other answers.
             out = backend(stage, query.prompt, limit)

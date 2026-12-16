@@ -518,3 +518,137 @@ def test_efgh_cli_resume_and_scores(base_ad_archive, tmp_path, monkeypatch):
     path.write_text(compact(row), encoding="utf8")
     with pytest.raises(ValueError, match="损坏"):
         run("report")
+
+
+@pytest.mark.parametrize("stage,text", [
+    ("i", '{"position":"R9C2"}'), ("i", '{"position":"R00C01"}'), ("i", '{"position":"R01C09"}'),
+    ("i", '{"position":"r06c02"}'), ("i", '{"position":[6,2]}'), ("j", '{"compliant":0}'),
+    ("j", '{"compliant":"true"}'), ("j", '{"compliant":true,"reason":"text"}'),
+    ("k", '{"compliant":null}'), ("k", '{"compliant":true,"compliant":false}'),
+])
+def test_ijk_strict_fields(stage, text):
+    assert interpret(stage, output(text))["status"] == "invalid"
+
+
+def test_ijk_diagnoses_step_as_row_without_changing_score():
+    from boltcheck.stages.ijk_report import _read_code
+
+    reply = output('{"position":"R19C08"}')
+    assert interpret("i", reply)["status"] == "invalid" and _read_code(reply) == (19, 8)
+    assert _read_code(output("R19C08 R06C08")) is None
+    assert _read_code(output("R06C08", truncated=True)) is None
+    assert interpret("k", output('{"compliant":false}'))["parsed"] == {"compliant": False}
+
+
+def test_ijk_paired_cli_and_resume(base_ad_archive, tmp_path, monkeypatch):
+    from shutil import copytree
+    from boltcheck.stages.efgh import EFGHRun
+    from boltcheck.stages.ijk import IJKSuite, K_PAIRS, SIZES
+    from boltcheck.stages.local import MODELS
+    from tools import pilot_ijk
+
+    src = tmp_path / "old"
+    copytree(base_ad_archive.source, src / "pilot-1.7b-pipeline-baseline")
+    copytree(base_ad_archive.reference.root, src / "probes-1.7b-v1")
+    copytree(base_ad_archive.root, src / "base-ad-1.7b-v1")
+    ref = EFGHRun(base_ad_archive, src / "base-efgh-1.7b-v1")
+
+    def historical(stage, prompt, limit):
+        return _traced('{"rc":[5,1]}' if stage == "f" else '{"first_step":1,"evidence_step":2}')
+
+    historical.config = ref.expected_config("base")
+    root = tmp_path / "base-ijk-v1"
+    ref.run("f", historical)
+    with pytest.raises(ValueError, match="历史记录"):
+        IJKSuite(ref, root)
+    ref.run("h", historical)
+    before = {p: p.stat().st_mtime_ns for p in src.rglob("*") if p.is_file()}
+    with pytest.raises(ValueError, match="独立"):
+        IJKSuite(ref, ref.root / "unsafe")
+    suite = IJKSuite(ref, root)
+    queries = suite.queries
+    assert [len(queries[s]) for s in "ijk"] == [12, 24, 16]
+    for key, q in queries["i"].items():
+        lines = q.prompt.splitlines()
+        assert len(lines) == 66 and len(set(lines[1:65])) == 64
+        assert lines[STEPS_BY_CASE[key]] == f"S{STEPS_BY_CASE[key]:02d} = {q.expected['position']}"
+    assert queries["i"][QUICK_CASE].expected == {"position": "R06C02"}
+    for key, q in queries["j"].items():
+        h = ref.queries["h"][key]
+        assert q.prompt.split("仅判断")[0] == h.prompt.split("找最早")[0]
+        assert "first_step" not in q.prompt and "evidence_step" not in q.prompt
+        assert q.expected["compliant"] is (h.expected["first_step"] is None)
+    assert set(K_PAIRS.values()) == {(a, b) for a in range(1, 5) for b in range(1, 5)}
+    for key, (a, b) in K_PAIRS.items():
+        q = queries["k"][key]
+        assert q.prompt.splitlines()[1:3] == [f"第1步 第{a}批", f"第2步 第{b}批"]
+        assert q.expected == {"compliant": not (b < a)}
+    assert all("pilot-" not in q.prompt and compact(q.expected) not in q.prompt
+               for pool in queries.values() for q in pool.values())
+    targets = {(s, q.prompt): compact(q.expected) for s, pool in queries.items() for q in pool.values()}
+    calls = []
+    snapshot = "mock-four"
+
+    class Fake:
+        def __init__(self, root, size, profile, weights, *, trace_tokens):
+            assert profile == "base" and trace_tokens
+            self.size = size
+            self.config = dict(historical.config)
+            if size == "4b":
+                self.config.update(model=MODELS[size], snapshot=snapshot, files={"x": 99})
+
+        def __call__(self, stage, prompt, limit):
+            assert limit == (320 if stage == "i" else 384)
+            calls.append((self.size, stage, prompt))
+            if self.size == "1.7b" and stage != "i":
+                return _traced('{"compliant":true}')
+            return _traced(targets[stage, prompt])
+
+    def run(*args):
+        monkeypatch.setattr(pilot_ijk.sys, "argv", ["cmd", *args, "--archive-root", str(src)])
+        pilot_ijk.main()
+
+    def report():
+        return json.loads((root / "report.json").read_text(encoding="utf8"))
+
+    monkeypatch.setattr(pilot_ijk, "WORK", tmp_path)
+    monkeypatch.setattr(pilot_ijk, "LocalQwen", Fake)
+    run("plan")
+    run("check")
+    assert not calls and not root.exists()
+    run("quick")
+    assert len(calls) == 12 and report()["paired"] == 6 and report()["pending"] == 92
+    assert report()["reference_sha256"] == suite.reference_sha256
+    run("K", "--size", "4B")
+    assert len(calls) == 25 and report()["models"]["4b"]["stages"]["k"]["calls"] == 16
+    run("all", "--size", "1.7b")
+    assert not report()["complete"] and report()["models"]["1.7b"]["calls"] == 52
+    run("all")
+    run("all")
+    assert Counter(calls) == Counter((size, s, q.prompt) for size in SIZES
+                                     for s, pool in queries.items() for q in pool.values())
+    snapshot = "other-snapshot"
+    with pytest.raises(ValueError, match="snapshot"):
+        run("check", "--size", "4b")
+    monkeypatch.setattr(pilot_ijk, "LocalQwen", lambda *a, **kw: pytest.fail("CPU report loaded weights"))
+    run("report")
+    r = report()
+    assert r["complete"] and r["calls"] == r["planned"] == 104 and r["paired"] == 52 and r["pending"] == 0
+    a, b = (r["models"][size]["stages"] for size in SIZES)
+    assert a["i"]["exact"] == b["i"]["exact"] == 12
+    assert a["j"]["miss"] == a["j"]["exact"] == 12 and a["j"]["pairs_ok"] == 0
+    assert b["j"]["pairs_ok"] == 12 and b["j"]["unique_ok"] == 14
+    assert a["k"]["exact"] == 10 and a["k"]["balanced_accuracy"] == 0.5 and a["k"]["reversed_pairs_ok"] == 0
+    assert b["k"]["balanced_accuracy"] == 1 and b["k"]["reversed_pairs_ok"] == b["k"]["violation_ok"] == 6
+    assert b["k"]["compliant_ok"] == 10 and b["k"]["equal_ok"] == 4 and b["k"]["up_ok"] == 6
+    assert r["comparison"]["k"] == dict(paired=16, only_17=0, only_4=6, both_ok=10)
+    for name, n in (("details", 104), ("pairs", 52)):
+        assert len((root / f"{name}.jsonl").read_text(encoding="utf8").splitlines()) == n
+    assert "|I|pilot-0008|R06C02|R06C02|R06C02|" in (root / "report.md").read_text(encoding="utf8")
+    assert before == {p: p.stat().st_mtime_ns for p in src.rglob("*") if p.is_file()}
+    path = root / "4b" / "k" / "k-1-2.json"
+    row = json.loads(path.read_text(encoding="utf8"))
+    row["output"]["text"] = "tampered"
+    path.write_text(compact(row), encoding="utf8")
+    with pytest.raises(ValueError, match="损坏"):
+        run("report")

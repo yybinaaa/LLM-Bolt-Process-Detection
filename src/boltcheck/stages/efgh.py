@@ -57,8 +57,9 @@ class EFGHRun(ProbeRun):
         self.control = reference.control
         self.queries = self._build_queries()
         self.selected = {s: list(pool) for s, pool in self.queries.items()}
+        records = {s: reference.ordered_answers(s) for s in reference.answers}
         self.meta = dict(version="pilot-efgh-v1", config=self.expected_config(self.profile),
-                         reference_sha256=digest([reference.meta, reference.answers]),
+                         reference_sha256=digest([reference.meta, records]),
                          tasks=self.tasks, step_counts=self.step_counts, steps=STEPS_BY_CASE,
                          trace_tokens=True, limits={s: LIMITS[t] for s, t in self.tasks.items()},
                          queries_sha256=digest({s: {k: vars(q) for k, q in pool.items()}
