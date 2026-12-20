@@ -38,13 +38,17 @@ def location_question(step):
             '只输出一个 JSON 对象，唯一字段 "rc" 的值为 [行号,列号]，不要抄表或解释。')
 
 
-def timeline_prompt(timeline, *, indexed=False, verdict_only=False):
+def timeline_input(timeline, *, indexed=False):
     if indexed:
         body = "\n".join(f"第{i}步 第{b}批" for i, b in enumerate(timeline, 1)) + "\n"
     else:
         body = f"{compact(timeline)}\n数组第一项是第1步。"
-    rule = (f"按操作时间排列的批次序列为\n{body}"
+    return (f"按操作时间排列的批次序列为\n{body}"
             '必须先完成较小批次，同批顺序不限。若某一步后面还有批次更小的操作，该步就违规。')
+
+
+def timeline_prompt(timeline, *, indexed=False, verdict_only=False):
+    rule = timeline_input(timeline, indexed=indexed)
     if verdict_only:
         return (rule + '仅判断给出的操作顺序是否合规。只输出一个 JSON 对象，唯一字段 "compliant" '
                 '为布尔值，合规填 true，存在违规填 false。不要抄序列或解释。')
@@ -99,7 +103,8 @@ def build_queries(data):
 def _decode(text, stage, max_step=64):
     obj = json.loads(text, object_pairs_hook=_object)
     fields = {"a": {"rc"}, "b": {"batch"}, "c": {"batches"}, "d": {"first_step", "evidence_step"},
-              "i": {"position"}, "j": {"compliant"}, "k": {"compliant"}}
+              "i": {"position"}, "j": {"compliant"}, "k": {"compliant"},
+              "l": {"first_step"}, "m": {"first_step"}}
     if not isinstance(obj, dict) or set(obj) != fields[stage]:
         raise ValueError("字段不匹配")
 
@@ -118,6 +123,9 @@ def _decode(text, stage, max_step=64):
         raise ValueError("位置须为两位行列号组成的编码，范围均为 01 到 08")
     elif stage in ("j", "k") and type(obj["compliant"]) is not bool:
         raise ValueError("合规标志必须为 JSON 布尔值")
+    elif stage in ("l", "m") and not (stage == "l" and obj["first_step"] is None):
+        if not integer(obj["first_step"], max_step):
+            raise ValueError("首违步必须是序列中的整数步号")
     return obj
 
 
