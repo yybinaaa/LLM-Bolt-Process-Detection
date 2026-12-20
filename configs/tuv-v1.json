@@ -1,0 +1,18 @@
+{
+  "seed": 62041,
+  "max_length": 2048,
+  "max_new_tokens": 384,
+  "micro_batch": 1,
+  "gradient_accumulation": 8,
+  "exposures_per_checkpoint": 5000,
+  "learning_rate": 0.0002,
+  "scheduler": "cosine",
+  "warmup_steps": 10,
+  "optimizer": "paged_adamw_8bit",
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  }
+}
