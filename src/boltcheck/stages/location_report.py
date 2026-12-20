@@ -27,6 +27,10 @@ def _outcome(run, method, key):
 
 def _detail(run, method, key, trial):
     status, pred = _outcome(run, method, key)
+    return score_prediction(run, method, key, trial, status, pred)
+
+
+def score_prediction(run, method, key, trial, status, pred):
     ok = status == "ok"
     i = pred["first_step"] if ok else None
     j = pred.get("evidence_step") if ok else None
@@ -52,7 +56,7 @@ def _detail(run, method, key, trial):
         row["joint_exact"] = row["exact"] and j == evidence
         row["evidence_valid"] = located and j > i and trial.seq[j-1] < trial.seq[i-1]
         row["earliest_ok"] = located and j == evidence
-    if method == "m":
+    if method in ("m", "p"):
         gate = run.answers["gate"].get(key, {}).get("result", {})
         row["gate_status"] = gate.get("status", "pending")
         row["gate_prediction"] = gate.get("parsed")
@@ -60,7 +64,7 @@ def _detail(run, method, key, trial):
     return row
 
 
-def _score(rows):
+def score_rows(rows):
     counts = Counter(r["status"] for r in rows)
     n = len(rows)
     cases = defaultdict(list)
@@ -92,8 +96,8 @@ def results(suite):
         scores = {}
         for method in METHODS:
             rows = [_detail(run, method, k, t) for k, t in suite.trials.items()]
-            scores[method] = _score(rows)
-            scores[method]["splits"] = {s: _score([r for r in rows if r["split"] == s]) for s in ("pilot", "swap")}
+            scores[method] = score_rows(rows)
+            scores[method]["splits"] = {s: score_rows([r for r in rows if r["split"] == s]) for s in ("pilot", "swap")}
             for r in rows:
                 if r["status"] != "pending":
                     details.append(r)

@@ -24,9 +24,9 @@ def _check_config(size, config):
         raise ValueError(f"{size} 需要无适配器、关闭思考的本地 NF4 基础配置")
 
 
-class LocationRun(ProbeRun):
+class PairedRun(ProbeRun):
     profile = "base"
-    tasks = {"l": "l", "gate": "j", "m": "m", "n": "d"}
+    quick_pairs = QUICK_PAIRS
 
     def __init__(self, suite, size):
         self.size = size
@@ -39,11 +39,10 @@ class LocationRun(ProbeRun):
         if manifest.is_file():
             self.control = json.loads(manifest.read_text(encoding="utf8"))["config"]
             _check_config(size, self.control)
-        self.meta = dict(version="pilot-lmn-v1", config=self.control, size=size,
+        self.meta = dict(version=self.version, config=self.control, size=size,
                          cases_sha256=suite.cases_sha256, queries_sha256=suite.queries_sha256,
                          limits={s: LIMITS["d"] for s in self.tasks}, trace_tokens=True)
         self.load_answers()
-        self._select_localizations()
 
     def verify_model(self, backend, profile):
         _check_config(self.size, backend.config)
@@ -53,7 +52,16 @@ class LocationRun(ProbeRun):
         super().verify_model(backend, profile)
 
     def quick_query(self, stage, key):
-        return self.queries[stage][key].case_id in QUICK_PAIRS
+        return self.queries[stage][key].case_id in self.quick_pairs
+
+
+class LocationRun(PairedRun):
+    version = "pilot-lmn-v1"
+    tasks = {"l": "l", "gate": "j", "m": "m", "n": "d"}
+
+    def __init__(self, suite, size):
+        super().__init__(suite, size)
+        self._select_localizations()
 
     def _select_localizations(self):
         # Only use this model's strict gate output. Never branch on the expected answer.
@@ -72,14 +80,14 @@ class LocationRun(ProbeRun):
         super().run(stage, backend, quick=quick)
 
 
-class LocationSuite:
-    def __init__(self, destination: Path):
+class PairedSuite:
+    def __init__(self, destination: Path, trials, queries, run_type):
         self.root = destination.resolve()
-        self.trials = build_trials()
-        self.queries = build_queries(self.trials)
+        self.trials = trials
+        self.queries = queries
         self.cases_sha256 = digest({k: vars(t) for k, t in self.trials.items()})
         self.queries_sha256 = digest({s: {k: vars(q) for k, q in pool.items()} for s, pool in self.queries.items()})
-        self.runs = {size: LocationRun(self, size) for size in SIZES}
+        self.runs = {size: run_type(self, size) for size in SIZES}
         self.verify_pair()
 
     def verify_pair(self):
@@ -89,3 +97,9 @@ class LocationSuite:
                        if a.get(k) != b.get(k)]
             if changed:
                 raise ValueError("两模型运行环境不一致，请核对 " + ", ".join(changed))
+
+
+class LocationSuite(PairedSuite):
+    def __init__(self, destination: Path):
+        trials = build_trials()
+        super().__init__(destination, trials, build_queries(trials), LocationRun)

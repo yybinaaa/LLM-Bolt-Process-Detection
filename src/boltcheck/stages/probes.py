@@ -104,7 +104,7 @@ def _decode(text, stage, max_step=64):
     obj = json.loads(text, object_pairs_hook=_object)
     fields = {"a": {"rc"}, "b": {"batch"}, "c": {"batches"}, "d": {"first_step", "evidence_step"},
               "i": {"position"}, "j": {"compliant"}, "k": {"compliant"},
-              "l": {"first_step"}, "m": {"first_step"}}
+              "l": {"first_step"}, "m": {"first_step"}, "o": {"choice"}, "p": {"has_violation"}}
     if not isinstance(obj, dict) or set(obj) != fields[stage]:
         raise ValueError("字段不匹配")
 
@@ -123,6 +123,10 @@ def _decode(text, stage, max_step=64):
         raise ValueError("位置须为两位行列号组成的编码，范围均为 01 到 08")
     elif stage in ("j", "k") and type(obj["compliant"]) is not bool:
         raise ValueError("合规标志必须为 JSON 布尔值")
+    elif stage == "o" and obj["choice"] not in ("A", "B"):
+        raise ValueError("只能选择 A 或 B")
+    elif stage == "p" and type(obj["has_violation"]) is not bool:
+        raise ValueError("范围判断必须为 JSON 布尔值")
     elif stage in ("l", "m") and not (stage == "l" and obj["first_step"] is None):
         if not integer(obj["first_step"], max_step):
             raise ValueError("首违步必须是序列中的整数步号")

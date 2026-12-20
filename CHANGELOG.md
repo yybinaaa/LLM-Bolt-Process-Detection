@@ -2,6 +2,10 @@
 
 本文件记录实验方案、数据集与代码的重要变更，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。方案正文以 `docs/experiment-plan.md` 为准，逐行改动可在 Git 提交记录中查看。版本规则见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
+## [方案 v1.20] - 2026-12-20
+
+- 新增 [O、P、Q 首次违规定位试验](docs/pilot-opq.md) 和 `tools/pilot_opq.py`。从 L、M、N 原题扩展出 12 对多次下降题，按模型逐次保存二分路径，单独报告程序回查对照。专用提示版本为 `pilot-opq-v1`。
+
 ## [代码 0.18.0] - 2026-12-06
 
 对应方案 v1.19。

@@ -3,4 +3,4 @@
 __version__ = "0.18.0"
 
 # 对应的实验方案版本；提示词或判定口径变化时同步修改
-PLAN_VERSION = "v1.19"
+PLAN_VERSION = "v1.20"
