@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT))
 from boltcheck.inference import Perf, generate, load_model, load_tokenizer
 from boltcheck.stages.local import MODELS
 from boltcheck.stages.runner import digest, save
+from boltcheck.stages.tuv_checkpoint import verify_checkpoint
 from boltcheck.stages.tuv_data import encode_jsonl
 from boltcheck.stages.tuv_protocol import VERSION as PROMPT_VERSION
 from boltcheck.stages.tuv_protocol import main_prompt, parse_final
@@ -104,6 +105,8 @@ def select(args, snapshot, config):
     steps = {int(name.rsplit("-",1)[1]): root/name for name in fit["checkpoints"]}
     if set(steps) != {625,1250,1875}:
         raise ValueError("检查点保存节奏与验收不一致")
+    for checkpoint in steps.values():
+        verify_checkpoint(checkpoint)
     scores = {step: evaluate(args, snapshot, config, args.setting, "validation", adapter)
               for step,adapter in sorted(steps.items())}
     best = best_checkpoint(scores)

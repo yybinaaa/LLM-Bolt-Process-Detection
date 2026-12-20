@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from boltcheck.inference import Perf, chat_prompt, generate, load_model, load_tokenizer, nf4_config
 from boltcheck.stages.local import MODELS
 from boltcheck.stages.runner import save
+from boltcheck.stages.tuv_checkpoint import CachedFlops, prepare_resume, seal_checkpoint, verify_checkpoint
 from boltcheck.stages.tuv_protocol import main_prompt, parse_final
 
 WORK = ROOT / "runs" / "three_stage" / "tuv-v1"
@@ -110,7 +111,17 @@ def _fit(args, snapshot, encoder, config):
     import torch
     from datasets import Dataset
     from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
-    from transformers import AutoModelForCausalLM, DataCollatorForSeq2Seq, Trainer, TrainingArguments, set_seed
+    from transformers import (AutoModelForCausalLM, DataCollatorForSeq2Seq, Trainer,
+                              TrainerCallback, TrainingArguments, set_seed)
+
+    class TuvTrainer(CachedFlops, Trainer):
+        pass
+
+    class SealOnSave(TrainerCallback):
+        def on_save(self, args, state, control, **kwargs):
+            if state.is_world_process_zero:
+                step = state.global_step
+                seal_checkpoint(Path(args.output_dir) / f"checkpoint-{step}", step)
 
     ledger, training = open_data(args.data)
     meta = training["groups"][args.group]
@@ -139,21 +150,15 @@ def _fit(args, snapshot, encoder, config):
                     ledger=ledger["sha256"], snapshot=snapshot.name, config=config, packages=packages,
                     mode=args.action)
     immutable_json(dest/"manifest.json", manifest)
-    existing = sorted(dest.glob("checkpoint-*"), key=lambda p: int(p.name.rsplit("-",1)[1]))
     completed = dest/"summary.json"
     if completed.exists():
         summary = read_json(completed)
-        if summary["optimizer_steps"] != requested_steps or any(not (dest/name/"adapter_model.safetensors").is_file()
-                 for name in summary["checkpoints"]):
+        if summary["optimizer_steps"] != requested_steps:
             raise ValueError("已有训练完成记录与适配器不一致")
+        for name in summary["checkpoints"]:
+            verify_checkpoint(dest/name)
         return summary
-    resume_files = ("adapter_config.json", "adapter_model.safetensors", "trainer_state.json",
-                    "optimizer.pt", "scheduler.pt")
-    resume = next((p for p in reversed(existing) if all((p/name).is_file() for name in resume_files)), None)
-    if existing and not args.resume:
-        raise ValueError("已有训练检查点，续训需显式指定 --resume")
-    if existing and resume is None:
-        raise ValueError("已有不完整检查点，无法验证续训状态")
+    resume = prepare_resume(dest, args.resume)
 
     feats = []
     for row in records:
@@ -183,14 +188,15 @@ def _fit(args, snapshot, encoder, config):
         optim=config["optimizer"], report_to=[], remove_unused_columns=False, seed=config["seed"],
         data_seed=config["seed"], disable_tqdm=True,
     )
-    trainer = Trainer(model=model, args=train_args, train_dataset=dataset,
-                      data_collator=DataCollatorForSeq2Seq(encoder.tokenizer, padding=True, label_pad_token_id=-100))
+    trainer = TuvTrainer(model=model, args=train_args, train_dataset=dataset, callbacks=[SealOnSave()],
+                         data_collator=DataCollatorForSeq2Seq(encoder.tokenizer, padding=True, label_pad_token_id=-100))
+    trainer.cache_flops_model()
     execution = trainer.train(resume_from_checkpoint=str(resume) if resume else None)
     if trainer.state.global_step != requested_steps:
         raise ValueError(f"优化步数不符 {trainer.state.global_step}/{requested_steps}")
     paths = [dest / f"checkpoint-{i}" for i in range(every, requested_steps+1, every)]
-    if any(not (p/"adapter_model.safetensors").is_file() for p in paths):
-        raise ValueError("缺少预定检查点")
+    for path in paths:
+        verify_checkpoint(path)
     summary = dict(manifest=manifest, optimizer_steps=trainer.state.global_step, exposures=len(records),
                    supervised_tokens=supervised, checkpoints=[p.name for p in paths],
                    checkpoint_bytes={p.name: sum(x.stat().st_size for x in p.rglob("*") if x.is_file())
