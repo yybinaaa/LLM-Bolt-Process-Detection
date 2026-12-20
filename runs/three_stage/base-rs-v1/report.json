@@ -1,0 +1,3390 @@
+{
+  "profile": "base",
+  "version": "pilot-rs-v1",
+  "primary": "4b",
+  "complete": true,
+  "planned": 288,
+  "done": 288,
+  "pending": 0,
+  "paired": 144,
+  "calls": 828,
+  "models": {
+    "4b": {
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "methods": {
+        "r": {
+          "total": 72,
+          "done": 72,
+          "valid": 72,
+          "statuses": {
+            "ok": 72
+          },
+          "invalid": 0,
+          "pending": 0,
+          "violations": 36,
+          "pairs": 36,
+          "pairs_ok": 1,
+          "exact": 37,
+          "verdict_ok": 71,
+          "first_ok": 1,
+          "position_ok": 1,
+          "false_alarm": 0,
+          "miss": 1,
+          "unsupported": 28,
+          "witness_as_first": 0,
+          "gate_ok": 71,
+          "first_one": 9,
+          "compliant_ok": 36,
+          "gate_invalid": 0,
+          "routed": 35,
+          "routed_violations": 35,
+          "delayed": 26,
+          "delayed_first_ok": 1,
+          "late": 15,
+          "early": 19,
+          "rounds": [
+            {
+              "round": 1,
+              "asked": 35,
+              "correct": 14,
+              "first_error": 21
+            },
+            {
+              "round": 2,
+              "asked": 35,
+              "correct": 8,
+              "first_error": 7
+            },
+            {
+              "round": 3,
+              "asked": 35,
+              "correct": 14,
+              "first_error": 3
+            },
+            {
+              "round": 4,
+              "asked": 35,
+              "correct": 14,
+              "first_error": 2
+            },
+            {
+              "round": 5,
+              "asked": 35,
+              "correct": 6,
+              "first_error": 1
+            },
+            {
+              "round": 6,
+              "asked": 35,
+              "correct": 11,
+              "first_error": 0
+            }
+          ],
+          "rule_first_ok": 36,
+          "gate_rule_first_ok": 35,
+          "gate_fp": 0,
+          "splits": {
+            "pilot": {
+              "total": 24,
+              "done": 24,
+              "valid": 24,
+              "statuses": {
+                "ok": 24
+              },
+              "invalid": 0,
+              "pending": 0,
+              "violations": 12,
+              "pairs": 12,
+              "pairs_ok": 0,
+              "exact": 12,
+              "verdict_ok": 24,
+              "first_ok": 0,
+              "position_ok": 0,
+              "false_alarm": 0,
+              "miss": 0,
+              "unsupported": 6,
+              "witness_as_first": 0,
+              "gate_ok": 24,
+              "first_one": 2,
+              "compliant_ok": 12,
+              "gate_invalid": 0,
+              "routed": 12,
+              "routed_violations": 12,
+              "delayed": 5,
+              "delayed_first_ok": 0,
+              "late": 10,
+              "early": 2,
+              "rounds": [
+                {
+                  "round": 1,
+                  "asked": 12,
+                  "correct": 5,
+                  "first_error": 7
+                },
+                {
+                  "round": 2,
+                  "asked": 12,
+                  "correct": 4,
+                  "first_error": 1
+                },
+                {
+                  "round": 3,
+                  "asked": 12,
+                  "correct": 4,
+                  "first_error": 2
+                },
+                {
+                  "round": 4,
+                  "asked": 12,
+                  "correct": 6,
+                  "first_error": 2
+                },
+                {
+                  "round": 5,
+                  "asked": 12,
+                  "correct": 3,
+                  "first_error": 0
+                },
+                {
+                  "round": 6,
+                  "asked": 12,
+                  "correct": 3,
+                  "first_error": 0
+                }
+              ],
+              "rule_first_ok": 12,
+              "gate_rule_first_ok": 12,
+              "gate_fp": 0
+            },
+            "swap": {
+              "total": 24,
+              "done": 24,
+              "valid": 24,
+              "statuses": {
+                "ok": 24
+              },
+              "invalid": 0,
+              "pending": 0,
+              "violations": 12,
+              "pairs": 12,
+              "pairs_ok": 1,
+              "exact": 13,
+              "verdict_ok": 24,
+              "first_ok": 1,
+              "position_ok": 1,
+              "false_alarm": 0,
+              "miss": 0,
+              "unsupported": 11,
+              "witness_as_first": 0,
+              "gate_ok": 24,
+              "first_one": 3,
+              "compliant_ok": 12,
+              "gate_invalid": 0,
+              "routed": 12,
+              "routed_violations": 12,
+              "delayed": 9,
+              "delayed_first_ok": 1,
+              "late": 2,
+              "early": 9,
+              "rounds": [
+                {
+                  "round": 1,
+                  "asked": 12,
+                  "correct": 5,
+                  "first_error": 7
+                },
+                {
+                  "round": 2,
+                  "asked": 12,
+                  "correct": 2,
+                  "first_error": 3
+                },
+                {
+                  "round": 3,
+                  "asked": 12,
+                  "correct": 7,
+                  "first_error": 0
+                },
+                {
+                  "round": 4,
+                  "asked": 12,
+                  "correct": 5,
+                  "first_error": 0
+                },
+                {
+                  "round": 5,
+                  "asked": 12,
+                  "correct": 2,
+                  "first_error": 1
+                },
+                {
+                  "round": 6,
+                  "asked": 12,
+                  "correct": 4,
+                  "first_error": 0
+                }
+              ],
+              "rule_first_ok": 12,
+              "gate_rule_first_ok": 12,
+              "gate_fp": 0
+            },
+            "nested": {
+              "total": 24,
+              "done": 24,
+              "valid": 24,
+              "statuses": {
+                "ok": 24
+              },
+              "invalid": 0,
+              "pending": 0,
+              "violations": 12,
+              "pairs": 12,
+              "pairs_ok": 0,
+              "exact": 12,
+              "verdict_ok": 23,
+              "first_ok": 0,
+              "position_ok": 0,
+              "false_alarm": 0,
+              "miss": 1,
+              "unsupported": 11,
+              "witness_as_first": 0,
+              "gate_ok": 23,
+              "first_one": 4,
+              "compliant_ok": 12,
+              "gate_invalid": 0,
+              "routed": 11,
+              "routed_violations": 11,
+              "delayed": 12,
+              "delayed_first_ok": 0,
+              "late": 3,
+              "early": 8,
+              "rounds": [
+                {
+                  "round": 1,
+                  "asked": 11,
+                  "correct": 4,
+                  "first_error": 7
+                },
+                {
+                  "round": 2,
+                  "asked": 11,
+                  "correct": 2,
+                  "first_error": 3
+                },
+                {
+                  "round": 3,
+                  "asked": 11,
+                  "correct": 3,
+                  "first_error": 1
+                },
+                {
+                  "round": 4,
+                  "asked": 11,
+                  "correct": 3,
+                  "first_error": 0
+                },
+                {
+                  "round": 5,
+                  "asked": 11,
+                  "correct": 1,
+                  "first_error": 0
+                },
+                {
+                  "round": 6,
+                  "asked": 11,
+                  "correct": 4,
+                  "first_error": 0
+                }
+              ],
+              "rule_first_ok": 12,
+              "gate_rule_first_ok": 11,
+              "gate_fp": 0
+            }
+          },
+          "lmn": {
+            "total": 48,
+            "done": 48,
+            "valid": 48,
+            "statuses": {
+              "ok": 48
+            },
+            "invalid": 0,
+            "pending": 0,
+            "violations": 24,
+            "pairs": 24,
+            "pairs_ok": 1,
+            "exact": 25,
+            "verdict_ok": 48,
+            "first_ok": 1,
+            "position_ok": 1,
+            "false_alarm": 0,
+            "miss": 0,
+            "unsupported": 17,
+            "witness_as_first": 0,
+            "gate_ok": 48,
+            "first_one": 5,
+            "compliant_ok": 24,
+            "gate_invalid": 0,
+            "routed": 24,
+            "routed_violations": 24,
+            "delayed": 14,
+            "delayed_first_ok": 1,
+            "late": 12,
+            "early": 11,
+            "rounds": [
+              {
+                "round": 1,
+                "asked": 24,
+                "correct": 10,
+                "first_error": 14
+              },
+              {
+                "round": 2,
+                "asked": 24,
+                "correct": 6,
+                "first_error": 4
+              },
+              {
+                "round": 3,
+                "asked": 24,
+                "correct": 11,
+                "first_error": 2
+              },
+              {
+                "round": 4,
+                "asked": 24,
+                "correct": 11,
+                "first_error": 2
+              },
+              {
+                "round": 5,
+                "asked": 24,
+                "correct": 5,
+                "first_error": 1
+              },
+              {
+                "round": 6,
+                "asked": 24,
+                "correct": 7,
+                "first_error": 0
+              }
+            ],
+            "rule_first_ok": 24,
+            "gate_rule_first_ok": 24,
+            "gate_fp": 0
+          },
+          "first_round": {
+            "tp": 14,
+            "fp": 9,
+            "fn": 12,
+            "tn": 0,
+            "invalid": 0,
+            "not_asked": 37,
+            "asked": 35
+          },
+          "step64": 5,
+          "vs_p": {
+            "scored": 36,
+            "gained": 1,
+            "lost": 0,
+            "both": 0
+          }
+        },
+        "s": {
+          "total": 72,
+          "done": 72,
+          "valid": 72,
+          "statuses": {
+            "ok": 72
+          },
+          "invalid": 0,
+          "pending": 0,
+          "violations": 36,
+          "pairs": 36,
+          "pairs_ok": 25,
+          "exact": 61,
+          "verdict_ok": 71,
+          "first_ok": 25,
+          "position_ok": 25,
+          "false_alarm": 0,
+          "miss": 1,
+          "unsupported": 0,
+          "witness_as_first": 2,
+          "gate_ok": 71,
+          "first_one": 0,
+          "compliant_ok": 36,
+          "gate_invalid": 0,
+          "routed": 35,
+          "routed_violations": 35,
+          "delayed": 26,
+          "delayed_first_ok": 21,
+          "late": 10,
+          "early": 0,
+          "rounds": [
+            {
+              "round": 1,
+              "asked": 35,
+              "correct": 35,
+              "first_error": 0
+            },
+            {
+              "round": 2,
+              "asked": 35,
+              "correct": 35,
+              "first_error": 0
+            },
+            {
+              "round": 3,
+              "asked": 35,
+              "correct": 32,
+              "first_error": 3
+            },
+            {
+              "round": 4,
+              "asked": 35,
+              "correct": 33,
+              "first_error": 2
+            },
+            {
+              "round": 5,
+              "asked": 35,
+              "correct": 30,
+              "first_error": 3
+            },
+            {
+              "round": 6,
+              "asked": 35,
+              "correct": 31,
+              "first_error": 2
+            }
+          ],
+          "rule_first_ok": 36,
+          "gate_rule_first_ok": 35,
+          "gate_fp": 0,
+          "splits": {
+            "pilot": {
+              "total": 24,
+              "done": 24,
+              "valid": 24,
+              "statuses": {
+                "ok": 24
+              },
+              "invalid": 0,
+              "pending": 0,
+              "violations": 12,
+              "pairs": 12,
+              "pairs_ok": 3,
+              "exact": 15,
+              "verdict_ok": 24,
+              "first_ok": 3,
+              "position_ok": 3,
+              "false_alarm": 0,
+              "miss": 0,
+              "unsupported": 0,
+              "witness_as_first": 2,
+              "gate_ok": 24,
+              "first_one": 0,
+              "compliant_ok": 12,
+              "gate_invalid": 0,
+              "routed": 12,
+              "routed_violations": 12,
+              "delayed": 5,
+              "delayed_first_ok": 2,
+              "late": 9,
+              "early": 0,
+              "rounds": [
+                {
+                  "round": 1,
+                  "asked": 12,
+                  "correct": 12,
+                  "first_error": 0
+                },
+                {
+                  "round": 2,
+                  "asked": 12,
+                  "correct": 12,
+                  "first_error": 0
+                },
+                {
+                  "round": 3,
+                  "asked": 12,
+                  "correct": 9,
+                  "first_error": 3
+                },
+                {
+                  "round": 4,
+                  "asked": 12,
+                  "correct": 10,
+                  "first_error": 2
+                },
+                {
+                  "round": 5,
+                  "asked": 12,
+                  "correct": 8,
+                  "first_error": 2
+                },
+                {
+                  "round": 6,
+                  "asked": 12,
+                  "correct": 9,
+                  "first_error": 2
+                }
+              ],
+              "rule_first_ok": 12,
+              "gate_rule_first_ok": 12,
+              "gate_fp": 0
+            },
+            "swap": {
+              "total": 24,
+              "done": 24,
+              "valid": 24,
+              "statuses": {
+                "ok": 24
+              },
+              "invalid": 0,
+              "pending": 0,
+              "violations": 12,
+              "pairs": 12,
+              "pairs_ok": 12,
+              "exact": 24,
+              "verdict_ok": 24,
+              "first_ok": 12,
+              "position_ok": 12,
+              "false_alarm": 0,
+              "miss": 0,
+              "unsupported": 0,
+              "witness_as_first": 0,
+              "gate_ok": 24,
+              "first_one": 0,
+              "compliant_ok": 12,
+              "gate_invalid": 0,
+              "routed": 12,
+              "routed_violations": 12,
+              "delayed": 9,
+              "delayed_first_ok": 9,
+              "late": 0,
+              "early": 0,
+              "rounds": [
+                {
+                  "round": 1,
+                  "asked": 12,
+                  "correct": 12,
+                  "first_error": 0
+                },
+                {
+                  "round": 2,
+                  "asked": 12,
+                  "correct": 12,
+                  "first_error": 0
+                },
+                {
+                  "round": 3,
+                  "asked": 12,
+                  "correct": 12,
+                  "first_error": 0
+                },
+                {
+                  "round": 4,
+                  "asked": 12,
+                  "correct": 12,
+                  "first_error": 0
+                },
+                {
+                  "round": 5,
+                  "asked": 12,
+                  "correct": 12,
+                  "first_error": 0
+                },
+                {
+                  "round": 6,
+                  "asked": 12,
+                  "correct": 12,
+                  "first_error": 0
+                }
+              ],
+              "rule_first_ok": 12,
+              "gate_rule_first_ok": 12,
+              "gate_fp": 0
+            },
+            "nested": {
+              "total": 24,
+              "done": 24,
+              "valid": 24,
+              "statuses": {
+                "ok": 24
+              },
+              "invalid": 0,
+              "pending": 0,
+              "violations": 12,
+              "pairs": 12,
+              "pairs_ok": 10,
+              "exact": 22,
+              "verdict_ok": 23,
+              "first_ok": 10,
+              "position_ok": 10,
+              "false_alarm": 0,
+              "miss": 1,
+              "unsupported": 0,
+              "witness_as_first": 0,
+              "gate_ok": 23,
+              "first_one": 0,
+              "compliant_ok": 12,
+              "gate_invalid": 0,
+              "routed": 11,
+              "routed_violations": 11,
+              "delayed": 12,
+              "delayed_first_ok": 10,
+              "late": 1,
+              "early": 0,
+              "rounds": [
+                {
+                  "round": 1,
+                  "asked": 11,
+                  "correct": 11,
+                  "first_error": 0
+                },
+                {
+                  "round": 2,
+                  "asked": 11,
+                  "correct": 11,
+                  "first_error": 0
+                },
+                {
+                  "round": 3,
+                  "asked": 11,
+                  "correct": 11,
+                  "first_error": 0
+                },
+                {
+                  "round": 4,
+                  "asked": 11,
+                  "correct": 11,
+                  "first_error": 0
+                },
+                {
+                  "round": 5,
+                  "asked": 11,
+                  "correct": 10,
+                  "first_error": 1
+                },
+                {
+                  "round": 6,
+                  "asked": 11,
+                  "correct": 10,
+                  "first_error": 0
+                }
+              ],
+              "rule_first_ok": 12,
+              "gate_rule_first_ok": 11,
+              "gate_fp": 0
+            }
+          },
+          "lmn": {
+            "total": 48,
+            "done": 48,
+            "valid": 48,
+            "statuses": {
+              "ok": 48
+            },
+            "invalid": 0,
+            "pending": 0,
+            "violations": 24,
+            "pairs": 24,
+            "pairs_ok": 15,
+            "exact": 39,
+            "verdict_ok": 48,
+            "first_ok": 15,
+            "position_ok": 15,
+            "false_alarm": 0,
+            "miss": 0,
+            "unsupported": 0,
+            "witness_as_first": 2,
+            "gate_ok": 48,
+            "first_one": 0,
+            "compliant_ok": 24,
+            "gate_invalid": 0,
+            "routed": 24,
+            "routed_violations": 24,
+            "delayed": 14,
+            "delayed_first_ok": 11,
+            "late": 9,
+            "early": 0,
+            "rounds": [
+              {
+                "round": 1,
+                "asked": 24,
+                "correct": 24,
+                "first_error": 0
+              },
+              {
+                "round": 2,
+                "asked": 24,
+                "correct": 24,
+                "first_error": 0
+              },
+              {
+                "round": 3,
+                "asked": 24,
+                "correct": 21,
+                "first_error": 3
+              },
+              {
+                "round": 4,
+                "asked": 24,
+                "correct": 22,
+                "first_error": 2
+              },
+              {
+                "round": 5,
+                "asked": 24,
+                "correct": 20,
+                "first_error": 2
+              },
+              {
+                "round": 6,
+                "asked": 24,
+                "correct": 21,
+                "first_error": 2
+              }
+            ],
+            "rule_first_ok": 24,
+            "gate_rule_first_ok": 24,
+            "gate_fp": 0
+          },
+          "first_round": {
+            "tp": 26,
+            "fp": 0,
+            "fn": 0,
+            "tn": 9,
+            "invalid": 0,
+            "not_asked": 37,
+            "asked": 35
+          },
+          "step64": 0,
+          "vs_p": {
+            "scored": 36,
+            "gained": 25,
+            "lost": 0,
+            "both": 0
+          }
+        }
+      },
+      "baseline_p": {
+        "total": 72,
+        "done": 72,
+        "valid": 72,
+        "statuses": {
+          "ok": 72
+        },
+        "invalid": 0,
+        "pending": 0,
+        "violations": 36,
+        "pairs": 36,
+        "pairs_ok": 0,
+        "exact": 36,
+        "verdict_ok": 71,
+        "first_ok": 0,
+        "position_ok": 0,
+        "false_alarm": 0,
+        "miss": 1,
+        "unsupported": 30,
+        "witness_as_first": 1,
+        "gate_ok": 71,
+        "first_one": 0,
+        "compliant_ok": 36,
+        "gate_invalid": 0,
+        "routed": 35,
+        "routed_violations": 35,
+        "delayed": 26,
+        "delayed_first_ok": 0,
+        "late": 30,
+        "early": 5,
+        "rounds": [
+          {
+            "round": 1,
+            "asked": 35,
+            "correct": 10,
+            "first_error": 25
+          },
+          {
+            "round": 2,
+            "asked": 35,
+            "correct": 13,
+            "first_error": 4
+          },
+          {
+            "round": 3,
+            "asked": 35,
+            "correct": 8,
+            "first_error": 3
+          },
+          {
+            "round": 4,
+            "asked": 35,
+            "correct": 6,
+            "first_error": 2
+          },
+          {
+            "round": 5,
+            "asked": 35,
+            "correct": 8,
+            "first_error": 0
+          },
+          {
+            "round": 6,
+            "asked": 35,
+            "correct": 9,
+            "first_error": 1
+          }
+        ],
+        "rule_first_ok": 36,
+        "gate_rule_first_ok": 35,
+        "gate_fp": 0,
+        "splits": {
+          "pilot": {
+            "total": 24,
+            "done": 24,
+            "valid": 24,
+            "statuses": {
+              "ok": 24
+            },
+            "invalid": 0,
+            "pending": 0,
+            "violations": 12,
+            "pairs": 12,
+            "pairs_ok": 0,
+            "exact": 12,
+            "verdict_ok": 24,
+            "first_ok": 0,
+            "position_ok": 0,
+            "false_alarm": 0,
+            "miss": 0,
+            "unsupported": 9,
+            "witness_as_first": 0,
+            "gate_ok": 24,
+            "first_one": 0,
+            "compliant_ok": 12,
+            "gate_invalid": 0,
+            "routed": 12,
+            "routed_violations": 12,
+            "delayed": 5,
+            "delayed_first_ok": 0,
+            "late": 12,
+            "early": 0,
+            "rounds": [
+              {
+                "round": 1,
+                "asked": 12,
+                "correct": 0,
+                "first_error": 12
+              },
+              {
+                "round": 2,
+                "asked": 12,
+                "correct": 2,
+                "first_error": 0
+              },
+              {
+                "round": 3,
+                "asked": 12,
+                "correct": 2,
+                "first_error": 0
+              },
+              {
+                "round": 4,
+                "asked": 12,
+                "correct": 0,
+                "first_error": 0
+              },
+              {
+                "round": 5,
+                "asked": 12,
+                "correct": 1,
+                "first_error": 0
+              },
+              {
+                "round": 6,
+                "asked": 12,
+                "correct": 1,
+                "first_error": 0
+              }
+            ],
+            "rule_first_ok": 12,
+            "gate_rule_first_ok": 12,
+            "gate_fp": 0
+          },
+          "swap": {
+            "total": 24,
+            "done": 24,
+            "valid": 24,
+            "statuses": {
+              "ok": 24
+            },
+            "invalid": 0,
+            "pending": 0,
+            "violations": 12,
+            "pairs": 12,
+            "pairs_ok": 0,
+            "exact": 12,
+            "verdict_ok": 24,
+            "first_ok": 0,
+            "position_ok": 0,
+            "false_alarm": 0,
+            "miss": 0,
+            "unsupported": 12,
+            "witness_as_first": 1,
+            "gate_ok": 24,
+            "first_one": 0,
+            "compliant_ok": 12,
+            "gate_invalid": 0,
+            "routed": 12,
+            "routed_violations": 12,
+            "delayed": 9,
+            "delayed_first_ok": 0,
+            "late": 9,
+            "early": 3,
+            "rounds": [
+              {
+                "round": 1,
+                "asked": 12,
+                "correct": 5,
+                "first_error": 7
+              },
+              {
+                "round": 2,
+                "asked": 12,
+                "correct": 5,
+                "first_error": 2
+              },
+              {
+                "round": 3,
+                "asked": 12,
+                "correct": 2,
+                "first_error": 1
+              },
+              {
+                "round": 4,
+                "asked": 12,
+                "correct": 3,
+                "first_error": 1
+              },
+              {
+                "round": 5,
+                "asked": 12,
+                "correct": 4,
+                "first_error": 0
+              },
+              {
+                "round": 6,
+                "asked": 12,
+                "correct": 3,
+                "first_error": 1
+              }
+            ],
+            "rule_first_ok": 12,
+            "gate_rule_first_ok": 12,
+            "gate_fp": 0
+          },
+          "nested": {
+            "total": 24,
+            "done": 24,
+            "valid": 24,
+            "statuses": {
+              "ok": 24
+            },
+            "invalid": 0,
+            "pending": 0,
+            "violations": 12,
+            "pairs": 12,
+            "pairs_ok": 0,
+            "exact": 12,
+            "verdict_ok": 23,
+            "first_ok": 0,
+            "position_ok": 0,
+            "false_alarm": 0,
+            "miss": 1,
+            "unsupported": 9,
+            "witness_as_first": 0,
+            "gate_ok": 23,
+            "first_one": 0,
+            "compliant_ok": 12,
+            "gate_invalid": 0,
+            "routed": 11,
+            "routed_violations": 11,
+            "delayed": 12,
+            "delayed_first_ok": 0,
+            "late": 9,
+            "early": 2,
+            "rounds": [
+              {
+                "round": 1,
+                "asked": 11,
+                "correct": 5,
+                "first_error": 6
+              },
+              {
+                "round": 2,
+                "asked": 11,
+                "correct": 6,
+                "first_error": 2
+              },
+              {
+                "round": 3,
+                "asked": 11,
+                "correct": 4,
+                "first_error": 2
+              },
+              {
+                "round": 4,
+                "asked": 11,
+                "correct": 3,
+                "first_error": 1
+              },
+              {
+                "round": 5,
+                "asked": 11,
+                "correct": 3,
+                "first_error": 0
+              },
+              {
+                "round": 6,
+                "asked": 11,
+                "correct": 5,
+                "first_error": 0
+              }
+            ],
+            "rule_first_ok": 12,
+            "gate_rule_first_ok": 11,
+            "gate_fp": 0
+          }
+        },
+        "lmn": {
+          "total": 48,
+          "done": 48,
+          "valid": 48,
+          "statuses": {
+            "ok": 48
+          },
+          "invalid": 0,
+          "pending": 0,
+          "violations": 24,
+          "pairs": 24,
+          "pairs_ok": 0,
+          "exact": 24,
+          "verdict_ok": 48,
+          "first_ok": 0,
+          "position_ok": 0,
+          "false_alarm": 0,
+          "miss": 0,
+          "unsupported": 21,
+          "witness_as_first": 1,
+          "gate_ok": 48,
+          "first_one": 0,
+          "compliant_ok": 24,
+          "gate_invalid": 0,
+          "routed": 24,
+          "routed_violations": 24,
+          "delayed": 14,
+          "delayed_first_ok": 0,
+          "late": 21,
+          "early": 3,
+          "rounds": [
+            {
+              "round": 1,
+              "asked": 24,
+              "correct": 5,
+              "first_error": 19
+            },
+            {
+              "round": 2,
+              "asked": 24,
+              "correct": 7,
+              "first_error": 2
+            },
+            {
+              "round": 3,
+              "asked": 24,
+              "correct": 4,
+              "first_error": 1
+            },
+            {
+              "round": 4,
+              "asked": 24,
+              "correct": 3,
+              "first_error": 1
+            },
+            {
+              "round": 5,
+              "asked": 24,
+              "correct": 5,
+              "first_error": 0
+            },
+            {
+              "round": 6,
+              "asked": 24,
+              "correct": 4,
+              "first_error": 1
+            }
+          ],
+          "rule_first_ok": 24,
+          "gate_rule_first_ok": 24,
+          "gate_fp": 0
+        },
+        "first_round": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 24,
+          "tn": 8,
+          "invalid": 0,
+          "not_asked": 37,
+          "asked": 35
+        },
+        "step64": 21
+      },
+      "gate_differences": [],
+      "first_round_common": {
+        "p": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 24,
+          "tn": 8,
+          "invalid": 0,
+          "not_asked": 0,
+          "asked": 35
+        },
+        "r": {
+          "tp": 14,
+          "fp": 9,
+          "fn": 12,
+          "tn": 0,
+          "invalid": 0,
+          "not_asked": 0,
+          "asked": 35
+        },
+        "s": {
+          "tp": 26,
+          "fp": 0,
+          "fn": 0,
+          "tn": 9,
+          "invalid": 0,
+          "not_asked": 0,
+          "asked": 35
+        }
+      },
+      "cases": {
+        "pilot-0008-2": {
+          "p": {
+            "id": "pilot-0008-2",
+            "pair": "pilot-0008",
+            "split": "pilot",
+            "rule": "row",
+            "size": "4b",
+            "method": "p",
+            "status": "ok",
+            "expected_first": 6,
+            "expected_witness": 10,
+            "expected_rc": [
+              3,
+              3
+            ],
+            "first_step": 62,
+            "mapped_rc": [
+              1,
+              1
+            ],
+            "mapped_xy": [
+              10,
+              10
+            ],
+            "verified_witness": 64,
+            "model_witness": null,
+            "first_ok": false,
+            "position_ok": false,
+            "exact": false,
+            "verdict_ok": true,
+            "false_alarm": false,
+            "miss": false,
+            "unsupported": false,
+            "witness_as_first": false,
+            "error_steps": 56,
+            "gate_status": "ok",
+            "gate_prediction": {
+              "compliant": false
+            },
+            "gate_ok": true,
+            "path": [
+              {
+                "mid": 32,
+                "status": "ok",
+                "answer": false,
+                "expected": true,
+                "correct": false
+              },
+              {
+                "mid": 48,
+                "status": "ok",
+                "answer": false,
+                "expected": true,
+                "correct": false
+              },
+              {
+                "mid": 56,
+                "status": "ok",
+                "answer": false,
+                "expected": true,
+                "correct": false
+              },
+              {
+                "mid": 60,
+                "status": "ok",
+                "answer": false,
+                "expected": true,
+                "correct": false
+              },
+              {
+                "mid": 62,
+                "status": "ok",
+                "answer": true,
+                "expected": true,
+                "correct": true
+              },
+              {
+                "mid": 61,
+                "status": "ok",
+                "answer": false,
+                "expected": true,
+                "correct": false
+              }
+            ],
+            "first_wrong_round": 1,
+            "rule_first": 6,
+            "rule_witness": 10,
+            "gate_rule_first": 6
+          },
+          "r": {
+            "id": "pilot-0008-2",
+            "pair": "pilot-0008",
+            "split": "pilot",
+            "rule": "row",
+            "size": "4b",
+            "method": "r",
+            "status": "ok",
+            "expected_first": 6,
+            "expected_witness": 10,
+            "expected_rc": [
+              3,
+              3
+            ],
+            "first_step": 16,
+            "mapped_rc": [
+              6,
+              6
+            ],
+            "mapped_xy": [
+              60,
+              60
+            ],
+            "verified_witness": 21,
+            "model_witness": null,
+            "first_ok": false,
+            "position_ok": false,
+            "exact": false,
+            "verdict_ok": true,
+            "false_alarm": false,
+            "miss": false,
+            "unsupported": false,
+            "witness_as_first": false,
+            "error_steps": 10,
+            "gate_status": "ok",
+            "gate_prediction": {
+              "compliant": false
+            },
+            "gate_ok": true,
+            "gate_latency_s": 0.18109686812385917,
+            "path": [
+              {
+                "mid": 32,
+                "status": "ok",
+                "answer": false,
+                "expected": false,
+                "correct": true,
+                "latency_s": 0.17519358778372407,
+                "record": "4b/r/pilot-0008-2-32.json"
+              },
+              {
+                "mid": 16,
+                "status": "ok",
+                "answer": false,
+                "expected": false,
+                "correct": true,
+                "latency_s": 0.1791683491319418,
+                "record": "4b/r/pilot-0008-2-16.json"
+              },
+              {
+                "mid": 8,
+                "status": "ok",
+                "answer": true,
+                "expected": false,
+                "correct": false,
+                "latency_s": 0.17556589422747493,
+                "record": "4b/r/pilot-0008-2-08.json"
+              },
+              {
+                "mid": 12,
+                "status": "ok",
+                "answer": true,
+                "expected": false,
+                "correct": false,
+                "latency_s": 0.1766100530512631,
+                "record": "4b/r/pilot-0008-2-12.json"
+              },
+              {
+                "mid": 14,
+                "status": "ok",
+                "answer": true,
+                "expected": false,
+                "correct": false,
+                "latency_s": 0.17618210706859827,
+                "record": "4b/r/pilot-0008-2-14.json"
+              },
+              {
+                "mid": 15,
+                "status": "ok",
+                "answer": true,
+                "expected": false,
+                "correct": false,
+                "latency_s": 0.17965813679620624,
+                "record": "4b/r/pilot-0008-2-15.json"
+              }
+            ],
+            "first_wrong_round": 3,
+            "rule_first": 6,
+            "rule_witness": 10,
+            "gate_rule_first": 6
+          },
+          "s": {
+            "id": "pilot-0008-2",
+            "pair": "pilot-0008",
+            "split": "pilot",
+            "rule": "row",
+            "size": "4b",
+            "method": "s",
+            "status": "ok",
+            "expected_first": 6,
+            "expected_witness": 10,
+            "expected_rc": [
+              3,
+              3
+            ],
+            "first_step": 7,
+            "mapped_rc": [
+              3,
+              4
+            ],
+            "mapped_xy": [
+              40,
+              30
+            ],
+            "verified_witness": 10,
+            "model_witness": null,
+            "first_ok": false,
+            "position_ok": false,
+            "exact": false,
+            "verdict_ok": true,
+            "false_alarm": false,
+            "miss": false,
+            "unsupported": false,
+            "witness_as_first": false,
+            "error_steps": 1,
+            "gate_status": "ok",
+            "gate_prediction": {
+              "compliant": false
+            },
+            "gate_ok": true,
+            "gate_latency_s": 0.18109686812385917,
+            "path": [
+              {
+                "mid": 32,
+                "status": "ok",
+                "answer": false,
+                "expected": false,
+                "correct": true,
+                "latency_s": 0.17413121787831187,
+                "record": "4b/s/pilot-0008-2-32.json"
+              },
+              {
+                "mid": 16,
+                "status": "ok",
+                "answer": false,
+                "expected": false,
+                "correct": true,
+                "latency_s": 0.17502270312979817,
+                "record": "4b/s/pilot-0008-2-16.json"
+              },
+              {
+                "mid": 8,
+                "status": "ok",
+                "answer": false,
+                "expected": false,
+                "correct": true,
+                "latency_s": 0.13512737397104502,
+                "record": "4b/s/pilot-0008-2-08.json"
+              },
+              {
+                "mid": 4,
+                "status": "ok",
+                "answer": true,
+                "expected": true,
+                "correct": true,
+                "latency_s": 0.13597617903724313,
+                "record": "4b/s/pilot-0008-2-04.json"
+              },
+              {
+                "mid": 6,
+                "status": "ok",
+                "answer": true,
+                "expected": false,
+                "correct": false,
+                "latency_s": 0.17505571618676186,
+                "record": "4b/s/pilot-0008-2-06.json"
+              },
+              {
+                "mid": 7,
+                "status": "ok",
+                "answer": false,
+                "expected": false,
+                "correct": true,
+                "latency_s": 0.13636141223832965,
+                "record": "4b/s/pilot-0008-2-07.json"
+              }
+            ],
+            "first_wrong_round": 5,
+            "rule_first": 6,
+            "rule_witness": 10,
+            "gate_rule_first": 6
+          }
+        },
+        "nested-01-1": {
+          "p": {
+            "id": "nested-01-1",
+            "pair": "nested-01",
+            "split": "nested",
+            "rule": "synthetic",
+            "size": "4b",
+            "method": "p",
+            "status": "ok",
+            "expected_first": 3,
+            "expected_witness": 6,
+            "expected_rc": [
+              3,
+              8
+            ],
+            "first_step": null,
+            "mapped_rc": null,
+            "mapped_xy": null,
+            "verified_witness": null,
+            "model_witness": null,
+            "first_ok": false,
+            "position_ok": false,
+            "exact": false,
+            "verdict_ok": false,
+            "false_alarm": false,
+            "miss": true,
+            "unsupported": false,
+            "witness_as_first": false,
+            "error_steps": null,
+            "gate_status": "ok",
+            "gate_prediction": {
+              "compliant": true
+            },
+            "gate_ok": false,
+            "path": [],
+            "first_wrong_round": null,
+            "rule_first": 3,
+            "rule_witness": 6,
+            "gate_rule_first": null
+          },
+          "r": {
+            "id": "nested-01-1",
+            "pair": "nested-01",
+            "split": "nested",
+            "rule": "synthetic",
+            "size": "4b",
+            "method": "r",
+            "status": "ok",
+            "expected_first": 3,
+            "expected_witness": 6,
+            "expected_rc": [
+              3,
+              8
+            ],
+            "first_step": null,
+            "mapped_rc": null,
+            "mapped_xy": null,
+            "verified_witness": null,
+            "model_witness": null,
+            "first_ok": false,
+            "position_ok": false,
+            "exact": false,
+            "verdict_ok": false,
+            "false_alarm": false,
+            "miss": true,
+            "unsupported": false,
+            "witness_as_first": false,
+            "error_steps": null,
+            "gate_status": "ok",
+            "gate_prediction": {
+              "compliant": true
+            },
+            "gate_ok": false,
+            "gate_latency_s": 0.17938914708793163,
+            "path": [],
+            "first_wrong_round": null,
+            "rule_first": 3,
+            "rule_witness": 6,
+            "gate_rule_first": null
+          },
+          "s": {
+            "id": "nested-01-1",
+            "pair": "nested-01",
+            "split": "nested",
+            "rule": "synthetic",
+            "size": "4b",
+            "method": "s",
+            "status": "ok",
+            "expected_first": 3,
+            "expected_witness": 6,
+            "expected_rc": [
+              3,
+              8
+            ],
+            "first_step": null,
+            "mapped_rc": null,
+            "mapped_xy": null,
+            "verified_witness": null,
+            "model_witness": null,
+            "first_ok": false,
+            "position_ok": false,
+            "exact": false,
+            "verdict_ok": false,
+            "false_alarm": false,
+            "miss": true,
+            "unsupported": false,
+            "witness_as_first": false,
+            "error_steps": null,
+            "gate_status": "ok",
+            "gate_prediction": {
+              "compliant": true
+            },
+            "gate_ok": false,
+            "gate_latency_s": 0.17938914708793163,
+            "path": [],
+            "first_wrong_round": null,
+            "rule_first": 3,
+            "rule_witness": 6,
+            "gate_rule_first": null
+          }
+        }
+      },
+      "s_vs_r": {
+        "scored": 36,
+        "gained": 24,
+        "lost": 0,
+        "both": 1
+      },
+      "calls": 492,
+      "calls_by_stage": {
+        "gate": 72,
+        "r": 210,
+        "s": 210
+      },
+      "done": 144,
+      "seconds": 85.19,
+      "peak_mib": 2751.0
+    },
+    "1.7b": {
+      "model": "Qwen/Qwen3-1.7B",
+      "methods": {
+        "r": {
+          "total": 72,
+          "done": 72,
+          "valid": 72,
+          "statuses": {
+            "ok": 72
+          },
+          "invalid": 0,
+          "pending": 0,
+          "violations": 36,
+          "pairs": 36,
+          "pairs_ok": 0,
+          "exact": 36,
+          "verdict_ok": 58,
+          "first_ok": 0,
+          "position_ok": 0,
+          "false_alarm": 0,
+          "miss": 14,
+          "unsupported": 22,
+          "witness_as_first": 1,
+          "gate_ok": 58,
+          "first_one": 0,
+          "compliant_ok": 36,
+          "gate_invalid": 0,
+          "routed": 22,
+          "routed_violations": 22,
+          "delayed": 26,
+          "delayed_first_ok": 0,
+          "late": 22,
+          "early": 0,
+          "rounds": [
+            {
+              "round": 1,
+              "asked": 22,
+              "correct": 3,
+              "first_error": 19
+            },
+            {
+              "round": 2,
+              "asked": 22,
+              "correct": 1,
+              "first_error": 2
+            },
+            {
+              "round": 3,
+              "asked": 22,
+              "correct": 1,
+              "first_error": 0
+            },
+            {
+              "round": 4,
+              "asked": 22,
+              "correct": 1,
+              "first_error": 0
+            },
+            {
+              "round": 5,
+              "asked": 22,
+              "correct": 1,
+              "first_error": 0
+            },
+            {
+              "round": 6,
+              "asked": 22,
+              "correct": 0,
+              "first_error": 1
+            }
+          ],
+          "rule_first_ok": 36,
+          "gate_rule_first_ok": 22,
+          "gate_fp": 0,
+          "splits": {
+            "pilot": {
+              "total": 24,
+              "done": 24,
+              "valid": 24,
+              "statuses": {
+                "ok": 24
+              },
+              "invalid": 0,
+              "pending": 0,
+              "violations": 12,
+              "pairs": 12,
+              "pairs_ok": 0,
+              "exact": 12,
+              "verdict_ok": 24,
+              "first_ok": 0,
+              "position_ok": 0,
+              "false_alarm": 0,
+              "miss": 0,
+              "unsupported": 12,
+              "witness_as_first": 0,
+              "gate_ok": 24,
+              "first_one": 0,
+              "compliant_ok": 12,
+              "gate_invalid": 0,
+              "routed": 12,
+              "routed_violations": 12,
+              "delayed": 5,
+              "delayed_first_ok": 0,
+              "late": 12,
+              "early": 0,
+              "rounds": [
+                {
+                  "round": 1,
+                  "asked": 12,
+                  "correct": 0,
+                  "first_error": 12
+                },
+                {
+                  "round": 2,
+                  "asked": 12,
+                  "correct": 0,
+                  "first_error": 0
+                },
+                {
+                  "round": 3,
+                  "asked": 12,
+                  "correct": 0,
+                  "first_error": 0
+                },
+                {
+                  "round": 4,
+                  "asked": 12,
+                  "correct": 0,
+                  "first_error": 0
+                },
+                {
+                  "round": 5,
+                  "asked": 12,
+                  "correct": 0,
+                  "first_error": 0
+                },
+                {
+                  "round": 6,
+                  "asked": 12,
+                  "correct": 0,
+                  "first_error": 0
+                }
+              ],
+              "rule_first_ok": 12,
+              "gate_rule_first_ok": 12,
+              "gate_fp": 0
+            },
+            "swap": {
+              "total": 24,
+              "done": 24,
+              "valid": 24,
+              "statuses": {
+                "ok": 24
+              },
+              "invalid": 0,
+              "pending": 0,
+              "violations": 12,
+              "pairs": 12,
+              "pairs_ok": 0,
+              "exact": 12,
+              "verdict_ok": 16,
+              "first_ok": 0,
+              "position_ok": 0,
+              "false_alarm": 0,
+              "miss": 8,
+              "unsupported": 4,
+              "witness_as_first": 1,
+              "gate_ok": 16,
+              "first_one": 0,
+              "compliant_ok": 12,
+              "gate_invalid": 0,
+              "routed": 4,
+              "routed_violations": 4,
+              "delayed": 9,
+              "delayed_first_ok": 0,
+              "late": 4,
+              "early": 0,
+              "rounds": [
+                {
+                  "round": 1,
+                  "asked": 4,
+                  "correct": 2,
+                  "first_error": 2
+                },
+                {
+                  "round": 2,
+                  "asked": 4,
+                  "correct": 1,
+                  "first_error": 1
+                },
+                {
+                  "round": 3,
+                  "asked": 4,
+                  "correct": 1,
+                  "first_error": 0
+                },
+                {
+                  "round": 4,
+                  "asked": 4,
+                  "correct": 1,
+                  "first_error": 0
+                },
+                {
+                  "round": 5,
+                  "asked": 4,
+                  "correct": 1,
+                  "first_error": 0
+                },
+                {
+                  "round": 6,
+                  "asked": 4,
+                  "correct": 0,
+                  "first_error": 1
+                }
+              ],
+              "rule_first_ok": 12,
+              "gate_rule_first_ok": 4,
+              "gate_fp": 0
+            },
+            "nested": {
+              "total": 24,
+              "done": 24,
+              "valid": 24,
+              "statuses": {
+                "ok": 24
+              },
+              "invalid": 0,
+              "pending": 0,
+              "violations": 12,
+              "pairs": 12,
+              "pairs_ok": 0,
+              "exact": 12,
+              "verdict_ok": 18,
+              "first_ok": 0,
+              "position_ok": 0,
+              "false_alarm": 0,
+              "miss": 6,
+              "unsupported": 6,
+              "witness_as_first": 0,
+              "gate_ok": 18,
+              "first_one": 0,
+              "compliant_ok": 12,
+              "gate_invalid": 0,
+              "routed": 6,
+              "routed_violations": 6,
+              "delayed": 12,
+              "delayed_first_ok": 0,
+              "late": 6,
+              "early": 0,
+              "rounds": [
+                {
+                  "round": 1,
+                  "asked": 6,
+                  "correct": 1,
+                  "first_error": 5
+                },
+                {
+                  "round": 2,
+                  "asked": 6,
+                  "correct": 0,
+                  "first_error": 1
+                },
+                {
+                  "round": 3,
+                  "asked": 6,
+                  "correct": 0,
+                  "first_error": 0
+                },
+                {
+                  "round": 4,
+                  "asked": 6,
+                  "correct": 0,
+                  "first_error": 0
+                },
+                {
+                  "round": 5,
+                  "asked": 6,
+                  "correct": 0,
+                  "first_error": 0
+                },
+                {
+                  "round": 6,
+                  "asked": 6,
+                  "correct": 0,
+                  "first_error": 0
+                }
+              ],
+              "rule_first_ok": 12,
+              "gate_rule_first_ok": 6,
+              "gate_fp": 0
+            }
+          },
+          "lmn": {
+            "total": 48,
+            "done": 48,
+            "valid": 48,
+            "statuses": {
+              "ok": 48
+            },
+            "invalid": 0,
+            "pending": 0,
+            "violations": 24,
+            "pairs": 24,
+            "pairs_ok": 0,
+            "exact": 24,
+            "verdict_ok": 40,
+            "first_ok": 0,
+            "position_ok": 0,
+            "false_alarm": 0,
+            "miss": 8,
+            "unsupported": 16,
+            "witness_as_first": 1,
+            "gate_ok": 40,
+            "first_one": 0,
+            "compliant_ok": 24,
+            "gate_invalid": 0,
+            "routed": 16,
+            "routed_violations": 16,
+            "delayed": 14,
+            "delayed_first_ok": 0,
+            "late": 16,
+            "early": 0,
+            "rounds": [
+              {
+                "round": 1,
+                "asked": 16,
+                "correct": 2,
+                "first_error": 14
+              },
+              {
+                "round": 2,
+                "asked": 16,
+                "correct": 1,
+                "first_error": 1
+              },
+              {
+                "round": 3,
+                "asked": 16,
+                "correct": 1,
+                "first_error": 0
+              },
+              {
+                "round": 4,
+                "asked": 16,
+                "correct": 1,
+                "first_error": 0
+              },
+              {
+                "round": 5,
+                "asked": 16,
+                "correct": 1,
+                "first_error": 0
+              },
+              {
+                "round": 6,
+                "asked": 16,
+                "correct": 0,
+                "first_error": 1
+              }
+            ],
+            "rule_first_ok": 24,
+            "gate_rule_first_ok": 16,
+            "gate_fp": 0
+          },
+          "first_round": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 19,
+            "tn": 3,
+            "invalid": 0,
+            "not_asked": 50,
+            "asked": 22
+          },
+          "step64": 22,
+          "vs_p": {
+            "scored": 36,
+            "gained": 0,
+            "lost": 0,
+            "both": 0
+          }
+        },
+        "s": {
+          "total": 72,
+          "done": 72,
+          "valid": 72,
+          "statuses": {
+            "ok": 72
+          },
+          "invalid": 0,
+          "pending": 0,
+          "violations": 36,
+          "pairs": 36,
+          "pairs_ok": 10,
+          "exact": 46,
+          "verdict_ok": 58,
+          "first_ok": 10,
+          "position_ok": 10,
+          "false_alarm": 0,
+          "miss": 14,
+          "unsupported": 0,
+          "witness_as_first": 0,
+          "gate_ok": 58,
+          "first_one": 2,
+          "compliant_ok": 36,
+          "gate_invalid": 0,
+          "routed": 22,
+          "routed_violations": 22,
+          "delayed": 26,
+          "delayed_first_ok": 2,
+          "late": 12,
+          "early": 0,
+          "rounds": [
+            {
+              "round": 1,
+              "asked": 22,
+              "correct": 22,
+              "first_error": 0
+            },
+            {
+              "round": 2,
+              "asked": 22,
+              "correct": 20,
+              "first_error": 2
+            },
+            {
+              "round": 3,
+              "asked": 22,
+              "correct": 19,
+              "first_error": 3
+            },
+            {
+              "round": 4,
+              "asked": 22,
+              "correct": 20,
+              "first_error": 2
+            },
+            {
+              "round": 5,
+              "asked": 22,
+              "correct": 13,
+              "first_error": 4
+            },
+            {
+              "round": 6,
+              "asked": 22,
+              "correct": 15,
+              "first_error": 1
+            }
+          ],
+          "rule_first_ok": 36,
+          "gate_rule_first_ok": 22,
+          "gate_fp": 0,
+          "splits": {
+            "pilot": {
+              "total": 24,
+              "done": 24,
+              "valid": 24,
+              "statuses": {
+                "ok": 24
+              },
+              "invalid": 0,
+              "pending": 0,
+              "violations": 12,
+              "pairs": 12,
+              "pairs_ok": 6,
+              "exact": 18,
+              "verdict_ok": 24,
+              "first_ok": 6,
+              "position_ok": 6,
+              "false_alarm": 0,
+              "miss": 0,
+              "unsupported": 0,
+              "witness_as_first": 0,
+              "gate_ok": 24,
+              "first_one": 2,
+              "compliant_ok": 12,
+              "gate_invalid": 0,
+              "routed": 12,
+              "routed_violations": 12,
+              "delayed": 5,
+              "delayed_first_ok": 0,
+              "late": 6,
+              "early": 0,
+              "rounds": [
+                {
+                  "round": 1,
+                  "asked": 12,
+                  "correct": 12,
+                  "first_error": 0
+                },
+                {
+                  "round": 2,
+                  "asked": 12,
+                  "correct": 12,
+                  "first_error": 0
+                },
+                {
+                  "round": 3,
+                  "asked": 12,
+                  "correct": 9,
+                  "first_error": 3
+                },
+                {
+                  "round": 4,
+                  "asked": 12,
+                  "correct": 11,
+                  "first_error": 1
+                },
+                {
+                  "round": 5,
+                  "asked": 12,
+                  "correct": 8,
+                  "first_error": 2
+                },
+                {
+                  "round": 6,
+                  "asked": 12,
+                  "correct": 8,
+                  "first_error": 0
+                }
+              ],
+              "rule_first_ok": 12,
+              "gate_rule_first_ok": 12,
+              "gate_fp": 0
+            },
+            "swap": {
+              "total": 24,
+              "done": 24,
+              "valid": 24,
+              "statuses": {
+                "ok": 24
+              },
+              "invalid": 0,
+              "pending": 0,
+              "violations": 12,
+              "pairs": 12,
+              "pairs_ok": 2,
+              "exact": 14,
+              "verdict_ok": 16,
+              "first_ok": 2,
+              "position_ok": 2,
+              "false_alarm": 0,
+              "miss": 8,
+              "unsupported": 0,
+              "witness_as_first": 0,
+              "gate_ok": 16,
+              "first_one": 0,
+              "compliant_ok": 12,
+              "gate_invalid": 0,
+              "routed": 4,
+              "routed_violations": 4,
+              "delayed": 9,
+              "delayed_first_ok": 0,
+              "late": 2,
+              "early": 0,
+              "rounds": [
+                {
+                  "round": 1,
+                  "asked": 4,
+                  "correct": 4,
+                  "first_error": 0
+                },
+                {
+                  "round": 2,
+                  "asked": 4,
+                  "correct": 2,
+                  "first_error": 2
+                },
+                {
+                  "round": 3,
+                  "asked": 4,
+                  "correct": 4,
+                  "first_error": 0
+                },
+                {
+                  "round": 4,
+                  "asked": 4,
+                  "correct": 4,
+                  "first_error": 0
+                },
+                {
+                  "round": 5,
+                  "asked": 4,
+                  "correct": 2,
+                  "first_error": 0
+                },
+                {
+                  "round": 6,
+                  "asked": 4,
+                  "correct": 3,
+                  "first_error": 0
+                }
+              ],
+              "rule_first_ok": 12,
+              "gate_rule_first_ok": 4,
+              "gate_fp": 0
+            },
+            "nested": {
+              "total": 24,
+              "done": 24,
+              "valid": 24,
+              "statuses": {
+                "ok": 24
+              },
+              "invalid": 0,
+              "pending": 0,
+              "violations": 12,
+              "pairs": 12,
+              "pairs_ok": 2,
+              "exact": 14,
+              "verdict_ok": 18,
+              "first_ok": 2,
+              "position_ok": 2,
+              "false_alarm": 0,
+              "miss": 6,
+              "unsupported": 0,
+              "witness_as_first": 0,
+              "gate_ok": 18,
+              "first_one": 0,
+              "compliant_ok": 12,
+              "gate_invalid": 0,
+              "routed": 6,
+              "routed_violations": 6,
+              "delayed": 12,
+              "delayed_first_ok": 2,
+              "late": 4,
+              "early": 0,
+              "rounds": [
+                {
+                  "round": 1,
+                  "asked": 6,
+                  "correct": 6,
+                  "first_error": 0
+                },
+                {
+                  "round": 2,
+                  "asked": 6,
+                  "correct": 6,
+                  "first_error": 0
+                },
+                {
+                  "round": 3,
+                  "asked": 6,
+                  "correct": 6,
+                  "first_error": 0
+                },
+                {
+                  "round": 4,
+                  "asked": 6,
+                  "correct": 5,
+                  "first_error": 1
+                },
+                {
+                  "round": 5,
+                  "asked": 6,
+                  "correct": 3,
+                  "first_error": 2
+                },
+                {
+                  "round": 6,
+                  "asked": 6,
+                  "correct": 4,
+                  "first_error": 1
+                }
+              ],
+              "rule_first_ok": 12,
+              "gate_rule_first_ok": 6,
+              "gate_fp": 0
+            }
+          },
+          "lmn": {
+            "total": 48,
+            "done": 48,
+            "valid": 48,
+            "statuses": {
+              "ok": 48
+            },
+            "invalid": 0,
+            "pending": 0,
+            "violations": 24,
+            "pairs": 24,
+            "pairs_ok": 8,
+            "exact": 32,
+            "verdict_ok": 40,
+            "first_ok": 8,
+            "position_ok": 8,
+            "false_alarm": 0,
+            "miss": 8,
+            "unsupported": 0,
+            "witness_as_first": 0,
+            "gate_ok": 40,
+            "first_one": 2,
+            "compliant_ok": 24,
+            "gate_invalid": 0,
+            "routed": 16,
+            "routed_violations": 16,
+            "delayed": 14,
+            "delayed_first_ok": 0,
+            "late": 8,
+            "early": 0,
+            "rounds": [
+              {
+                "round": 1,
+                "asked": 16,
+                "correct": 16,
+                "first_error": 0
+              },
+              {
+                "round": 2,
+                "asked": 16,
+                "correct": 14,
+                "first_error": 2
+              },
+              {
+                "round": 3,
+                "asked": 16,
+                "correct": 13,
+                "first_error": 3
+              },
+              {
+                "round": 4,
+                "asked": 16,
+                "correct": 15,
+                "first_error": 1
+              },
+              {
+                "round": 5,
+                "asked": 16,
+                "correct": 10,
+                "first_error": 2
+              },
+              {
+                "round": 6,
+                "asked": 16,
+                "correct": 11,
+                "first_error": 0
+              }
+            ],
+            "rule_first_ok": 24,
+            "gate_rule_first_ok": 16,
+            "gate_fp": 0
+          },
+          "first_round": {
+            "tp": 19,
+            "fp": 0,
+            "fn": 0,
+            "tn": 3,
+            "invalid": 0,
+            "not_asked": 50,
+            "asked": 22
+          },
+          "step64": 0,
+          "vs_p": {
+            "scored": 36,
+            "gained": 10,
+            "lost": 0,
+            "both": 0
+          }
+        }
+      },
+      "baseline_p": {
+        "total": 72,
+        "done": 72,
+        "valid": 72,
+        "statuses": {
+          "ok": 72
+        },
+        "invalid": 0,
+        "pending": 0,
+        "violations": 36,
+        "pairs": 36,
+        "pairs_ok": 0,
+        "exact": 36,
+        "verdict_ok": 58,
+        "first_ok": 0,
+        "position_ok": 0,
+        "false_alarm": 0,
+        "miss": 14,
+        "unsupported": 14,
+        "witness_as_first": 0,
+        "gate_ok": 58,
+        "first_one": 0,
+        "compliant_ok": 36,
+        "gate_invalid": 0,
+        "routed": 22,
+        "routed_violations": 22,
+        "delayed": 26,
+        "delayed_first_ok": 0,
+        "late": 19,
+        "early": 3,
+        "rounds": [
+          {
+            "round": 1,
+            "asked": 22,
+            "correct": 14,
+            "first_error": 8
+          },
+          {
+            "round": 2,
+            "asked": 22,
+            "correct": 11,
+            "first_error": 11
+          },
+          {
+            "round": 3,
+            "asked": 22,
+            "correct": 15,
+            "first_error": 1
+          },
+          {
+            "round": 4,
+            "asked": 22,
+            "correct": 11,
+            "first_error": 1
+          },
+          {
+            "round": 5,
+            "asked": 22,
+            "correct": 16,
+            "first_error": 1
+          },
+          {
+            "round": 6,
+            "asked": 22,
+            "correct": 16,
+            "first_error": 0
+          }
+        ],
+        "rule_first_ok": 36,
+        "gate_rule_first_ok": 22,
+        "gate_fp": 0,
+        "splits": {
+          "pilot": {
+            "total": 24,
+            "done": 24,
+            "valid": 24,
+            "statuses": {
+              "ok": 24
+            },
+            "invalid": 0,
+            "pending": 0,
+            "violations": 12,
+            "pairs": 12,
+            "pairs_ok": 0,
+            "exact": 12,
+            "verdict_ok": 24,
+            "first_ok": 0,
+            "position_ok": 0,
+            "false_alarm": 0,
+            "miss": 0,
+            "unsupported": 4,
+            "witness_as_first": 0,
+            "gate_ok": 24,
+            "first_one": 0,
+            "compliant_ok": 12,
+            "gate_invalid": 0,
+            "routed": 12,
+            "routed_violations": 12,
+            "delayed": 5,
+            "delayed_first_ok": 0,
+            "late": 12,
+            "early": 0,
+            "rounds": [
+              {
+                "round": 1,
+                "asked": 12,
+                "correct": 11,
+                "first_error": 1
+              },
+              {
+                "round": 2,
+                "asked": 12,
+                "correct": 2,
+                "first_error": 10
+              },
+              {
+                "round": 3,
+                "asked": 12,
+                "correct": 11,
+                "first_error": 1
+              },
+              {
+                "round": 4,
+                "asked": 12,
+                "correct": 3,
+                "first_error": 0
+              },
+              {
+                "round": 5,
+                "asked": 12,
+                "correct": 9,
+                "first_error": 0
+              },
+              {
+                "round": 6,
+                "asked": 12,
+                "correct": 9,
+                "first_error": 0
+              }
+            ],
+            "rule_first_ok": 12,
+            "gate_rule_first_ok": 12,
+            "gate_fp": 0
+          },
+          "swap": {
+            "total": 24,
+            "done": 24,
+            "valid": 24,
+            "statuses": {
+              "ok": 24
+            },
+            "invalid": 0,
+            "pending": 0,
+            "violations": 12,
+            "pairs": 12,
+            "pairs_ok": 0,
+            "exact": 12,
+            "verdict_ok": 16,
+            "first_ok": 0,
+            "position_ok": 0,
+            "false_alarm": 0,
+            "miss": 8,
+            "unsupported": 4,
+            "witness_as_first": 0,
+            "gate_ok": 16,
+            "first_one": 0,
+            "compliant_ok": 12,
+            "gate_invalid": 0,
+            "routed": 4,
+            "routed_violations": 4,
+            "delayed": 9,
+            "delayed_first_ok": 0,
+            "late": 2,
+            "early": 2,
+            "rounds": [
+              {
+                "round": 1,
+                "asked": 4,
+                "correct": 2,
+                "first_error": 2
+              },
+              {
+                "round": 2,
+                "asked": 4,
+                "correct": 3,
+                "first_error": 1
+              },
+              {
+                "round": 3,
+                "asked": 4,
+                "correct": 2,
+                "first_error": 0
+              },
+              {
+                "round": 4,
+                "asked": 4,
+                "correct": 2,
+                "first_error": 1
+              },
+              {
+                "round": 5,
+                "asked": 4,
+                "correct": 2,
+                "first_error": 0
+              },
+              {
+                "round": 6,
+                "asked": 4,
+                "correct": 2,
+                "first_error": 0
+              }
+            ],
+            "rule_first_ok": 12,
+            "gate_rule_first_ok": 4,
+            "gate_fp": 0
+          },
+          "nested": {
+            "total": 24,
+            "done": 24,
+            "valid": 24,
+            "statuses": {
+              "ok": 24
+            },
+            "invalid": 0,
+            "pending": 0,
+            "violations": 12,
+            "pairs": 12,
+            "pairs_ok": 0,
+            "exact": 12,
+            "verdict_ok": 18,
+            "first_ok": 0,
+            "position_ok": 0,
+            "false_alarm": 0,
+            "miss": 6,
+            "unsupported": 6,
+            "witness_as_first": 0,
+            "gate_ok": 18,
+            "first_one": 0,
+            "compliant_ok": 12,
+            "gate_invalid": 0,
+            "routed": 6,
+            "routed_violations": 6,
+            "delayed": 12,
+            "delayed_first_ok": 0,
+            "late": 5,
+            "early": 1,
+            "rounds": [
+              {
+                "round": 1,
+                "asked": 6,
+                "correct": 1,
+                "first_error": 5
+              },
+              {
+                "round": 2,
+                "asked": 6,
+                "correct": 6,
+                "first_error": 0
+              },
+              {
+                "round": 3,
+                "asked": 6,
+                "correct": 2,
+                "first_error": 0
+              },
+              {
+                "round": 4,
+                "asked": 6,
+                "correct": 6,
+                "first_error": 0
+              },
+              {
+                "round": 5,
+                "asked": 6,
+                "correct": 5,
+                "first_error": 1
+              },
+              {
+                "round": 6,
+                "asked": 6,
+                "correct": 5,
+                "first_error": 0
+              }
+            ],
+            "rule_first_ok": 12,
+            "gate_rule_first_ok": 6,
+            "gate_fp": 0
+          }
+        },
+        "lmn": {
+          "total": 48,
+          "done": 48,
+          "valid": 48,
+          "statuses": {
+            "ok": 48
+          },
+          "invalid": 0,
+          "pending": 0,
+          "violations": 24,
+          "pairs": 24,
+          "pairs_ok": 0,
+          "exact": 24,
+          "verdict_ok": 40,
+          "first_ok": 0,
+          "position_ok": 0,
+          "false_alarm": 0,
+          "miss": 8,
+          "unsupported": 8,
+          "witness_as_first": 0,
+          "gate_ok": 40,
+          "first_one": 0,
+          "compliant_ok": 24,
+          "gate_invalid": 0,
+          "routed": 16,
+          "routed_violations": 16,
+          "delayed": 14,
+          "delayed_first_ok": 0,
+          "late": 14,
+          "early": 2,
+          "rounds": [
+            {
+              "round": 1,
+              "asked": 16,
+              "correct": 13,
+              "first_error": 3
+            },
+            {
+              "round": 2,
+              "asked": 16,
+              "correct": 5,
+              "first_error": 11
+            },
+            {
+              "round": 3,
+              "asked": 16,
+              "correct": 13,
+              "first_error": 1
+            },
+            {
+              "round": 4,
+              "asked": 16,
+              "correct": 5,
+              "first_error": 1
+            },
+            {
+              "round": 5,
+              "asked": 16,
+              "correct": 11,
+              "first_error": 0
+            },
+            {
+              "round": 6,
+              "asked": 16,
+              "correct": 11,
+              "first_error": 0
+            }
+          ],
+          "rule_first_ok": 24,
+          "gate_rule_first_ok": 16,
+          "gate_fp": 0
+        },
+        "first_round": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 8,
+          "tn": 3,
+          "invalid": 0,
+          "not_asked": 50,
+          "asked": 22
+        },
+        "step64": 0
+      },
+      "gate_differences": [],
+      "first_round_common": {
+        "p": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 8,
+          "tn": 3,
+          "invalid": 0,
+          "not_asked": 0,
+          "asked": 22
+        },
+        "r": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 19,
+          "tn": 3,
+          "invalid": 0,
+          "not_asked": 0,
+          "asked": 22
+        },
+        "s": {
+          "tp": 19,
+          "fp": 0,
+          "fn": 0,
+          "tn": 3,
+          "invalid": 0,
+          "not_asked": 0,
+          "asked": 22
+        }
+      },
+      "cases": {
+        "pilot-0008-2": {
+          "p": {
+            "id": "pilot-0008-2",
+            "pair": "pilot-0008",
+            "split": "pilot",
+            "rule": "row",
+            "size": "1.7b",
+            "method": "p",
+            "status": "ok",
+            "expected_first": 6,
+            "expected_witness": 10,
+            "expected_rc": [
+              3,
+              3
+            ],
+            "first_step": 21,
+            "mapped_rc": [
+              5,
+              7
+            ],
+            "mapped_xy": [
+              70,
+              50
+            ],
+            "verified_witness": null,
+            "model_witness": null,
+            "first_ok": false,
+            "position_ok": false,
+            "exact": false,
+            "verdict_ok": true,
+            "false_alarm": false,
+            "miss": false,
+            "unsupported": true,
+            "witness_as_first": false,
+            "error_steps": 15,
+            "gate_status": "ok",
+            "gate_prediction": {
+              "compliant": false
+            },
+            "gate_ok": true,
+            "path": [
+              {
+                "mid": 32,
+                "status": "ok",
+                "answer": true,
+                "expected": true,
+                "correct": true
+              },
+              {
+                "mid": 16,
+                "status": "ok",
+                "answer": false,
+                "expected": true,
+                "correct": false
+              },
+              {
+                "mid": 24,
+                "status": "ok",
+                "answer": true,
+                "expected": true,
+                "correct": true
+              },
+              {
+                "mid": 20,
+                "status": "ok",
+                "answer": false,
+                "expected": true,
+                "correct": false
+              },
+              {
+                "mid": 22,
+                "status": "ok",
+                "answer": true,
+                "expected": true,
+                "correct": true
+              },
+              {
+                "mid": 21,
+                "status": "ok",
+                "answer": true,
+                "expected": true,
+                "correct": true
+              }
+            ],
+            "first_wrong_round": 2,
+            "rule_first": 6,
+            "rule_witness": 10,
+            "gate_rule_first": 6
+          },
+          "r": {
+            "id": "pilot-0008-2",
+            "pair": "pilot-0008",
+            "split": "pilot",
+            "rule": "row",
+            "size": "1.7b",
+            "method": "r",
+            "status": "ok",
+            "expected_first": 6,
+            "expected_witness": 10,
+            "expected_rc": [
+              3,
+              3
+            ],
+            "first_step": 64,
+            "mapped_rc": [
+              7,
+              1
+            ],
+            "mapped_xy": [
+              10,
+              70
+            ],
+            "verified_witness": null,
+            "model_witness": null,
+            "first_ok": false,
+            "position_ok": false,
+            "exact": false,
+            "verdict_ok": true,
+            "false_alarm": false,
+            "miss": false,
+            "unsupported": true,
+            "witness_as_first": false,
+            "error_steps": 58,
+            "gate_status": "ok",
+            "gate_prediction": {
+              "compliant": false
+            },
+            "gate_ok": true,
+            "gate_latency_s": 0.12358703510835767,
+            "path": [
+              {
+                "mid": 32,
+                "status": "ok",
+                "answer": true,
+                "expected": false,
+                "correct": false,
+                "latency_s": 0.12394936988130212,
+                "record": "1.7b/r/pilot-0008-2-32.json"
+              },
+              {
+                "mid": 48,
+                "status": "ok",
+                "answer": true,
+                "expected": false,
+                "correct": false,
+                "latency_s": 0.12535884184762836,
+                "record": "1.7b/r/pilot-0008-2-48.json"
+              },
+              {
+                "mid": 56,
+                "status": "ok",
+                "answer": true,
+                "expected": false,
+                "correct": false,
+                "latency_s": 0.1224362631328404,
+                "record": "1.7b/r/pilot-0008-2-56.json"
+              },
+              {
+                "mid": 60,
+                "status": "ok",
+                "answer": true,
+                "expected": false,
+                "correct": false,
+                "latency_s": 0.12202125787734985,
+                "record": "1.7b/r/pilot-0008-2-60.json"
+              },
+              {
+                "mid": 62,
+                "status": "ok",
+                "answer": true,
+                "expected": false,
+                "correct": false,
+                "latency_s": 0.12294645188376307,
+                "record": "1.7b/r/pilot-0008-2-62.json"
+              },
+              {
+                "mid": 63,
+                "status": "ok",
+                "answer": true,
+                "expected": false,
+                "correct": false,
+                "latency_s": 0.12269390281289816,
+                "record": "1.7b/r/pilot-0008-2-63.json"
+              }
+            ],
+            "first_wrong_round": 1,
+            "rule_first": 6,
+            "rule_witness": 10,
+            "gate_rule_first": 6
+          },
+          "s": {
+            "id": "pilot-0008-2",
+            "pair": "pilot-0008",
+            "split": "pilot",
+            "rule": "row",
+            "size": "1.7b",
+            "method": "s",
+            "status": "ok",
+            "expected_first": 6,
+            "expected_witness": 10,
+            "expected_rc": [
+              3,
+              3
+            ],
+            "first_step": 11,
+            "mapped_rc": [
+              3,
+              5
+            ],
+            "mapped_xy": [
+              50,
+              30
+            ],
+            "verified_witness": 13,
+            "model_witness": null,
+            "first_ok": false,
+            "position_ok": false,
+            "exact": false,
+            "verdict_ok": true,
+            "false_alarm": false,
+            "miss": false,
+            "unsupported": false,
+            "witness_as_first": false,
+            "error_steps": 5,
+            "gate_status": "ok",
+            "gate_prediction": {
+              "compliant": false
+            },
+            "gate_ok": true,
+            "gate_latency_s": 0.12358703510835767,
+            "path": [
+              {
+                "mid": 32,
+                "status": "ok",
+                "answer": false,
+                "expected": false,
+                "correct": true,
+                "latency_s": 0.12331706704571843,
+                "record": "1.7b/s/pilot-0008-2-32.json"
+              },
+              {
+                "mid": 16,
+                "status": "ok",
+                "answer": false,
+                "expected": false,
+                "correct": true,
+                "latency_s": 0.12386967660859227,
+                "record": "1.7b/s/pilot-0008-2-16.json"
+              },
+              {
+                "mid": 8,
+                "status": "ok",
+                "answer": true,
+                "expected": false,
+                "correct": false,
+                "latency_s": 0.12369903130456805,
+                "record": "1.7b/s/pilot-0008-2-08.json"
+              },
+              {
+                "mid": 12,
+                "status": "ok",
+                "answer": false,
+                "expected": false,
+                "correct": true,
+                "latency_s": 0.12824305333197117,
+                "record": "1.7b/s/pilot-0008-2-12.json"
+              },
+              {
+                "mid": 10,
+                "status": "ok",
+                "answer": true,
+                "expected": false,
+                "correct": false,
+                "latency_s": 0.1231244602240622,
+                "record": "1.7b/s/pilot-0008-2-10.json"
+              },
+              {
+                "mid": 11,
+                "status": "ok",
+                "answer": false,
+                "expected": false,
+                "correct": true,
+                "latency_s": 0.12530038133263588,
+                "record": "1.7b/s/pilot-0008-2-11.json"
+              }
+            ],
+            "first_wrong_round": 3,
+            "rule_first": 6,
+            "rule_witness": 10,
+            "gate_rule_first": 6
+          }
+        },
+        "nested-01-1": {
+          "p": {
+            "id": "nested-01-1",
+            "pair": "nested-01",
+            "split": "nested",
+            "rule": "synthetic",
+            "size": "1.7b",
+            "method": "p",
+            "status": "ok",
+            "expected_first": 3,
+            "expected_witness": 6,
+            "expected_rc": [
+              3,
+              8
+            ],
+            "first_step": 41,
+            "mapped_rc": [
+              7,
+              4
+            ],
+            "mapped_xy": [
+              40,
+              70
+            ],
+            "verified_witness": null,
+            "model_witness": null,
+            "first_ok": false,
+            "position_ok": false,
+            "exact": false,
+            "verdict_ok": true,
+            "false_alarm": false,
+            "miss": false,
+            "unsupported": true,
+            "witness_as_first": false,
+            "error_steps": 38,
+            "gate_status": "ok",
+            "gate_prediction": {
+              "compliant": false
+            },
+            "gate_ok": true,
+            "path": [
+              {
+                "mid": 32,
+                "status": "ok",
+                "answer": false,
+                "expected": true,
+                "correct": false
+              },
+              {
+                "mid": 48,
+                "status": "ok",
+                "answer": true,
+                "expected": true,
+                "correct": true
+              },
+              {
+                "mid": 40,
+                "status": "ok",
+                "answer": false,
+                "expected": true,
+                "correct": false
+              },
+              {
+                "mid": 44,
+                "status": "ok",
+                "answer": true,
+                "expected": true,
+                "correct": true
+              },
+              {
+                "mid": 42,
+                "status": "ok",
+                "answer": true,
+                "expected": true,
+                "correct": true
+              },
+              {
+                "mid": 41,
+                "status": "ok",
+                "answer": true,
+                "expected": true,
+                "correct": true
+              }
+            ],
+            "first_wrong_round": 1,
+            "rule_first": 3,
+            "rule_witness": 6,
+            "gate_rule_first": 3
+          },
+          "r": {
+            "id": "nested-01-1",
+            "pair": "nested-01",
+            "split": "nested",
+            "rule": "synthetic",
+            "size": "1.7b",
+            "method": "r",
+            "status": "ok",
+            "expected_first": 3,
+            "expected_witness": 6,
+            "expected_rc": [
+              3,
+              8
+            ],
+            "first_step": 64,
+            "mapped_rc": [
+              4,
+              4
+            ],
+            "mapped_xy": [
+              40,
+              40
+            ],
+            "verified_witness": null,
+            "model_witness": null,
+            "first_ok": false,
+            "position_ok": false,
+            "exact": false,
+            "verdict_ok": true,
+            "false_alarm": false,
+            "miss": false,
+            "unsupported": true,
+            "witness_as_first": false,
+            "error_steps": 61,
+            "gate_status": "ok",
+            "gate_prediction": {
+              "compliant": false
+            },
+            "gate_ok": true,
+            "gate_latency_s": 0.12200199300423265,
+            "path": [
+              {
+                "mid": 32,
+                "status": "ok",
+                "answer": true,
+                "expected": false,
+                "correct": false,
+                "latency_s": 0.12266292097046971,
+                "record": "1.7b/r/nested-01-1-32.json"
+              },
+              {
+                "mid": 48,
+                "status": "ok",
+                "answer": true,
+                "expected": false,
+                "correct": false,
+                "latency_s": 0.12262840894982219,
+                "record": "1.7b/r/nested-01-1-48.json"
+              },
+              {
+                "mid": 56,
+                "status": "ok",
+                "answer": true,
+                "expected": false,
+                "correct": false,
+                "latency_s": 0.11931515298783779,
+                "record": "1.7b/r/nested-01-1-56.json"
+              },
+              {
+                "mid": 60,
+                "status": "ok",
+                "answer": true,
+                "expected": false,
+                "correct": false,
+                "latency_s": 0.12133012805134058,
+                "record": "1.7b/r/nested-01-1-60.json"
+              },
+              {
+                "mid": 62,
+                "status": "ok",
+                "answer": true,
+                "expected": false,
+                "correct": false,
+                "latency_s": 0.12259804224595428,
+                "record": "1.7b/r/nested-01-1-62.json"
+              },
+              {
+                "mid": 63,
+                "status": "ok",
+                "answer": true,
+                "expected": false,
+                "correct": false,
+                "latency_s": 0.1208154447376728,
+                "record": "1.7b/r/nested-01-1-63.json"
+              }
+            ],
+            "first_wrong_round": 1,
+            "rule_first": 3,
+            "rule_witness": 6,
+            "gate_rule_first": 3
+          },
+          "s": {
+            "id": "nested-01-1",
+            "pair": "nested-01",
+            "split": "nested",
+            "rule": "synthetic",
+            "size": "1.7b",
+            "method": "s",
+            "status": "ok",
+            "expected_first": 3,
+            "expected_witness": 6,
+            "expected_rc": [
+              3,
+              8
+            ],
+            "first_step": 3,
+            "mapped_rc": [
+              3,
+              8
+            ],
+            "mapped_xy": [
+              80,
+              30
+            ],
+            "verified_witness": 6,
+            "model_witness": null,
+            "first_ok": true,
+            "position_ok": true,
+            "exact": true,
+            "verdict_ok": true,
+            "false_alarm": false,
+            "miss": false,
+            "unsupported": false,
+            "witness_as_first": false,
+            "error_steps": 0,
+            "gate_status": "ok",
+            "gate_prediction": {
+              "compliant": false
+            },
+            "gate_ok": true,
+            "gate_latency_s": 0.12200199300423265,
+            "path": [
+              {
+                "mid": 32,
+                "status": "ok",
+                "answer": false,
+                "expected": false,
+                "correct": true,
+                "latency_s": 0.12201146082952619,
+                "record": "1.7b/s/nested-01-1-32.json"
+              },
+              {
+                "mid": 16,
+                "status": "ok",
+                "answer": false,
+                "expected": false,
+                "correct": true,
+                "latency_s": 0.12388426903635263,
+                "record": "1.7b/s/nested-01-1-16.json"
+              },
+              {
+                "mid": 8,
+                "status": "ok",
+                "answer": false,
+                "expected": false,
+                "correct": true,
+                "latency_s": 0.12265469692647457,
+                "record": "1.7b/s/nested-01-1-08.json"
+              },
+              {
+                "mid": 4,
+                "status": "ok",
+                "answer": false,
+                "expected": false,
+                "correct": true,
+                "latency_s": 0.1238260930404067,
+                "record": "1.7b/s/nested-01-1-04.json"
+              },
+              {
+                "mid": 2,
+                "status": "ok",
+                "answer": true,
+                "expected": true,
+                "correct": true,
+                "latency_s": 0.124775311909616,
+                "record": "1.7b/s/nested-01-1-02.json"
+              },
+              {
+                "mid": 3,
+                "status": "ok",
+                "answer": false,
+                "expected": false,
+                "correct": true,
+                "latency_s": 0.12627314403653145,
+                "record": "1.7b/s/nested-01-1-03.json"
+              }
+            ],
+            "first_wrong_round": null,
+            "rule_first": 3,
+            "rule_witness": 6,
+            "gate_rule_first": 3
+          }
+        }
+      },
+      "s_vs_r": {
+        "scored": 36,
+        "gained": 10,
+        "lost": 0,
+        "both": 0
+      },
+      "calls": 336,
+      "calls_by_stage": {
+        "gate": 72,
+        "r": 132,
+        "s": 132
+      },
+      "done": 144,
+      "seconds": 41.64,
+      "peak_mib": 1415.3
+    }
+  },
+  "comparison": {
+    "r": {
+      "scored": 36,
+      "gained": 1,
+      "lost": 0,
+      "both": 0
+    },
+    "s": {
+      "scored": 36,
+      "gained": 21,
+      "lost": 6,
+      "both": 4
+    }
+  },
+  "cases_sha256": "504cf411a34a59824a85cb9b91e1aaa2397ddd16a67bb38ccb492496ea0a5201",
+  "queries_sha256": "e0d9dfcb5787918d4bdcf83a20c3495ce619a6368c193e14c180462cbe05f32f",
+  "baseline_sha256": {
+    "report.json": "55c651f762bd7cd4eb0dede2afd717fbddcca99c6dfe6774658cba48d0113055",
+    "details.jsonl": "ad8be318c298101f5d3df9ec8acd6cbb89dbe77ddb8405b1fac84fcc88b63090"
+  }
+}
