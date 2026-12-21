@@ -1,0 +1,34 @@
+{
+  "adapter": "checkpoint-625",
+  "adapter_sha256": {
+    "adapter_config.json": "f7398ec8ccdecdbba0a4f2d940924949c7f039ec9cfb01353a0a1fcd5e304195",
+    "adapter_model.safetensors": "6c47c26f79b7060e36996a72e7f07d0b3f94027e3de17d2d5648cf906e687a91"
+  },
+  "rule": [
+    "max_first_ok",
+    "min_false_alarm",
+    "max_joint_ok",
+    "earlier_step"
+  ],
+  "selected_step": 625,
+  "validation": {
+    "1250": {
+      "false_alarm": 0,
+      "first_ok": 300,
+      "invalid": 0,
+      "joint_ok": 300
+    },
+    "1875": {
+      "false_alarm": 0,
+      "first_ok": 300,
+      "invalid": 0,
+      "joint_ok": 300
+    },
+    "625": {
+      "false_alarm": 0,
+      "first_ok": 300,
+      "invalid": 0,
+      "joint_ok": 300
+    }
+  }
+}
