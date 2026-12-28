@@ -220,6 +220,26 @@ def transitions(a,b):
                 loss=sorted(t for t in a if a[t]["strict"] and not b[t]["strict"]))
 
 
+def paired_metrics(rows,n):
+    # AC1..3 can revisit only one member of a pair. Count geometry per record.
+    good={r["pair"]:r for r in rows if r["kind"]=="good"}
+    bad={r["pair"]:r for r in rows if r["kind"]=="bad"}
+    check(len(rows)==2*n and good.keys()==bad.keys() and len(good)==n,"pair coverage")
+    if rows[0]["group"] in ("AC0","AC4"):
+        check(all(good[k]["cells"]==bad[k]["cells"] for k in good),"full shared geometry")
+    errors=Counter(r["error"] for r in bad.values())
+    check(sum(errors[k] for k in z.KINDS)==n,"failure classes")
+    return dict(records=len(rows),cells=sum(r["cells"] for r in rows),
+                boards=sum(r["cells"]==64 for r in rows),
+                ambiguous=sum(r["ambiguous"] for r in rows),
+                duplicates=sum(bool(r["duplicates"]) for r in rows),
+                false_alarm=sum(r["error"]=="false_alarm" for r in good.values()),
+                invalid_good=sum(r["error"]=="invalid" for r in good.values()),
+                pairs=sum(good[k]["strict"]*bad[k]["strict"] for k in good),
+                first=sum(r["first"] for r in bad.values()),
+                **{key:errors[key] for key in z.KINDS})
+
+
 def summary(rows,detail,e):
     parts={m:{r["pair"]+"-"+r["kind"]:r for r in rows if r["engine"]==e and r["group"]==m} for m in METHODS}
     base=parts["AC0"]
@@ -243,8 +263,8 @@ def summary(rows,detail,e):
         categories={k:dict(ids=sorted(v),n=len(v),recovered=sum(part[t]["strict"] for t in v)) for k,v in original.items()}
         valid=sum(r["strict"] for r in part.values())
         check(valid==sum(r["strict"] for r in base.values())+gain-loss,"accounting")
-        out[m]=dict(all=z.summarize(list(part.values()),48),
-                    late=z.summarize([r for r in part.values() if r["band"] in z.BANDS[2:]],24),
+        out[m]=dict(all=paired_metrics(list(part.values()),48),
+                    late=paired_metrics([r for r in part.values() if r["band"] in z.BANDS[2:]],24),
                     strict=valid,gain=gain,loss=loss,net=gain-loss,changes=changes,
                     cost=cost,per_net=cost/(gain-loss) if gain>loss else None,
                     original=categories,alarm_outcomes=dict(Counter(part[t]["error"] for t in alarms)),
