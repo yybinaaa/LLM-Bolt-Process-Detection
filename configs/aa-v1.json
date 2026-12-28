@@ -1,0 +1,34 @@
+{
+  "base": "d2c730026c26af9febea58baf5349fc9781bbc59",
+  "archive": "0fdfe9272704d5239c76ba76d1f3d854de62021b",
+  "manifest": "3962e52e32a5e7f8cf4af791903b571e00cfb7eb4e77ccf73088475189248383",
+  "reports": {
+    "4b": "c02513f82015c88549b79b03383b2c836fc0e1f7a101c07df82ee54976251a4e",
+    "1.7b": "add9990dd18edb2784a5e15db1c7752d889bb1c9f6753551ed0b12bf2dc88d63"
+  },
+  "new_seeds": [
+    62046,
+    62047
+  ],
+  "rho": 0.75,
+  "prefix": [
+    1,
+    3,
+    5
+  ],
+  "budget": [
+    24,
+    12
+  ],
+  "tie_seed": 740921,
+  "tie_order": [
+    "old0",
+    "old75",
+    "62046",
+    "62047"
+  ],
+  "tie_policy": "One independent Random stream, separate uniform shuffle per cohort shared across methods and sizes. Candidate tie by step pair. Any invalid window first.",
+  "unit": "cent",
+  "geometry": "fixed fitted grid, exact ratio, infinity if no candidate",
+  "training": false
+}
