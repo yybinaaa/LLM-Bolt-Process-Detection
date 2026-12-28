@@ -1,0 +1,40 @@
+{
+  "seed": 62043,
+  "levels": [
+    0,
+    15,
+    30
+  ],
+  "shape": "8x8",
+  "base_commit": "c3f4bd801d4f9ebf8ac82f33746a89fdf7c50849",
+  "tuv": {
+    "opq": "798c5f6e7544e987449c6c71f87ba0fae9ba88ad06e81fd20a7a3b870036e878",
+    "test": "7afd2bf232ebf1b1f0f6dd0d55935598ad414620bd820861bf82638595bb14c6",
+    "train": "b27edb52583871f1f02dcf82063551de37c578020ae99f9c1e00d39fecb15e8d",
+    "validation": "fca062ee90d8d6cbe45507fcb47bc346e9212e845f0ea88a46d892ae061ac88c"
+  },
+  "w": "1440b958ef74a4529c6fa523ce3440b2f043048f924ca7b9a31f074abadf8c9a",
+  "versions": [
+    "three-stage-0.1",
+    "tuv-prompts-v1"
+  ],
+  "models": {
+    "4b": [
+      "v",
+      1875,
+      "f95ca0442d76778b4009d0a60db64eea49bd6a2547de37605ce8049f4297df8f",
+      "cdbee75f17c01a7cc42f958dc650907174af0554"
+    ],
+    "1.7b": [
+      "t",
+      625,
+      "73d49ced26cfa1e4706fad19c81c2bfe8421751dabdd2d346fe5e058674fd519",
+      "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+    ]
+  },
+  "limits": {
+    "restore": 1200,
+    "zone": 512,
+    "judge": 384
+  }
+}
