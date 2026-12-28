@@ -1,0 +1,2522 @@
+{
+  "opq": {
+    "w0": {
+      "bounds": {
+        "applicable": 0,
+        "exact": 0,
+        "items_ok": 0,
+        "self_consistent": 0
+      },
+      "compliant": 36,
+      "evidence_gaps": {
+        "1": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 10,
+          "first_ok_evidence_wrong": 2,
+          "invalid": 0,
+          "joint_ok": 8,
+          "missed": 0,
+          "statuses": {
+            "ok": 10
+          },
+          "step64": 0,
+          "total": 10,
+          "verdict_ok": 10,
+          "violations": 10,
+          "witness_as_first": 0
+        },
+        "2-7": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 19,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 0,
+          "joint_ok": 19,
+          "missed": 0,
+          "statuses": {
+            "ok": 19
+          },
+          "step64": 0,
+          "total": 19,
+          "verdict_ok": 19,
+          "violations": 19,
+          "witness_as_first": 0
+        },
+        "8+": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 7,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 0,
+          "joint_ok": 7,
+          "missed": 0,
+          "statuses": {
+            "ok": 7
+          },
+          "step64": 0,
+          "total": 7,
+          "verdict_ok": 7,
+          "violations": 7,
+          "witness_as_first": 0
+        }
+      },
+      "false_alarm": 0,
+      "first_early_mid_late": {
+        "1-8": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 15,
+          "first_ok_evidence_wrong": 2,
+          "invalid": 0,
+          "joint_ok": 13,
+          "missed": 0,
+          "statuses": {
+            "ok": 15
+          },
+          "step64": 0,
+          "total": 15,
+          "verdict_ok": 15,
+          "violations": 15,
+          "witness_as_first": 0
+        },
+        "43-63": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 5,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 0,
+          "joint_ok": 5,
+          "missed": 0,
+          "statuses": {
+            "ok": 5
+          },
+          "step64": 0,
+          "total": 5,
+          "verdict_ok": 5,
+          "violations": 5,
+          "witness_as_first": 0
+        },
+        "9-42": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 16,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 0,
+          "joint_ok": 16,
+          "missed": 0,
+          "statuses": {
+            "ok": 16
+          },
+          "step64": 0,
+          "total": 16,
+          "verdict_ok": 16,
+          "violations": 16,
+          "witness_as_first": 0
+        }
+      },
+      "first_ok": 36,
+      "first_ok_evidence_wrong": 2,
+      "invalid": 0,
+      "joint_ok": 34,
+      "missed": 0,
+      "nested": {
+        "compliant": 12,
+        "false_alarm": 0,
+        "first_ok": 12,
+        "first_ok_evidence_wrong": 0,
+        "invalid": 0,
+        "joint_ok": 12,
+        "missed": 0,
+        "statuses": {
+          "ok": 24
+        },
+        "step64": 0,
+        "total": 24,
+        "verdict_ok": 24,
+        "violations": 12,
+        "witness_as_first": 0
+      },
+      "original_lmn": {
+        "compliant": 24,
+        "false_alarm": 0,
+        "first_ok": 24,
+        "first_ok_evidence_wrong": 2,
+        "invalid": 0,
+        "joint_ok": 22,
+        "missed": 0,
+        "statuses": {
+          "ok": 48
+        },
+        "step64": 0,
+        "total": 48,
+        "verdict_ok": 48,
+        "violations": 24,
+        "witness_as_first": 0
+      },
+      "peak_mib": 2871.4,
+      "positions": {
+        "1-8": {
+          "early": 0,
+          "hit": 15,
+          "invalid": 0,
+          "late": 0,
+          "late_by_one": 0,
+          "missed": 0,
+          "total": 15
+        },
+        "9-63": {
+          "early": 0,
+          "hit": 21,
+          "invalid": 0,
+          "late": 0,
+          "late_by_one": 0,
+          "missed": 0,
+          "total": 21
+        }
+      },
+      "positions_by_source": {
+        "nested": {
+          "1-8": {
+            "early": 0,
+            "hit": 2,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 2
+          },
+          "9-63": {
+            "early": 0,
+            "hit": 10,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 10
+          }
+        },
+        "pilot": {
+          "1-8": {
+            "early": 0,
+            "hit": 12,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 12
+          },
+          "9-63": {
+            "early": 0,
+            "hit": 0,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 0
+          }
+        },
+        "swap": {
+          "1-8": {
+            "early": 0,
+            "hit": 1,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 1
+          },
+          "9-63": {
+            "early": 0,
+            "hit": 11,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 11
+          }
+        }
+      },
+      "seconds": 106.109,
+      "sources": {
+        "nested": {
+          "compliant": 12,
+          "false_alarm": 0,
+          "first_ok": 12,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 0,
+          "joint_ok": 12,
+          "missed": 0,
+          "statuses": {
+            "ok": 24
+          },
+          "step64": 0,
+          "total": 24,
+          "verdict_ok": 24,
+          "violations": 12,
+          "witness_as_first": 0
+        },
+        "pilot": {
+          "compliant": 12,
+          "false_alarm": 0,
+          "first_ok": 12,
+          "first_ok_evidence_wrong": 2,
+          "invalid": 0,
+          "joint_ok": 10,
+          "missed": 0,
+          "statuses": {
+            "ok": 24
+          },
+          "step64": 0,
+          "total": 24,
+          "verdict_ok": 24,
+          "violations": 12,
+          "witness_as_first": 0
+        },
+        "swap": {
+          "compliant": 12,
+          "false_alarm": 0,
+          "first_ok": 12,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 0,
+          "joint_ok": 12,
+          "missed": 0,
+          "statuses": {
+            "ok": 24
+          },
+          "step64": 0,
+          "total": 24,
+          "verdict_ok": 24,
+          "violations": 12,
+          "witness_as_first": 0
+        }
+      },
+      "statuses": {
+        "ok": 72
+      },
+      "step64": 0,
+      "total": 72,
+      "unseen_combo": {
+        "compliant": 0,
+        "false_alarm": 0,
+        "first_ok": 0,
+        "first_ok_evidence_wrong": 0,
+        "invalid": 0,
+        "joint_ok": 0,
+        "missed": 0,
+        "statuses": {},
+        "step64": 0,
+        "total": 0,
+        "verdict_ok": 0,
+        "violations": 0,
+        "witness_as_first": 0
+      },
+      "verdict_ok": 72,
+      "violations": 36,
+      "witness_as_first": 0
+    },
+    "w1": {
+      "bounds": {
+        "applicable": 0,
+        "exact": 0,
+        "items_ok": 0,
+        "self_consistent": 0
+      },
+      "compliant": 36,
+      "evidence_gaps": {
+        "1": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 10,
+          "first_ok_evidence_wrong": 2,
+          "invalid": 0,
+          "joint_ok": 8,
+          "missed": 0,
+          "statuses": {
+            "ok": 10
+          },
+          "step64": 0,
+          "total": 10,
+          "verdict_ok": 10,
+          "violations": 10,
+          "witness_as_first": 0
+        },
+        "2-7": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 19,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 0,
+          "joint_ok": 19,
+          "missed": 0,
+          "statuses": {
+            "ok": 19
+          },
+          "step64": 0,
+          "total": 19,
+          "verdict_ok": 19,
+          "violations": 19,
+          "witness_as_first": 0
+        },
+        "8+": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 7,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 0,
+          "joint_ok": 7,
+          "missed": 0,
+          "statuses": {
+            "ok": 7
+          },
+          "step64": 0,
+          "total": 7,
+          "verdict_ok": 7,
+          "violations": 7,
+          "witness_as_first": 0
+        }
+      },
+      "false_alarm": 0,
+      "first_early_mid_late": {
+        "1-8": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 15,
+          "first_ok_evidence_wrong": 2,
+          "invalid": 0,
+          "joint_ok": 13,
+          "missed": 0,
+          "statuses": {
+            "ok": 15
+          },
+          "step64": 0,
+          "total": 15,
+          "verdict_ok": 15,
+          "violations": 15,
+          "witness_as_first": 0
+        },
+        "43-63": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 5,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 0,
+          "joint_ok": 5,
+          "missed": 0,
+          "statuses": {
+            "ok": 5
+          },
+          "step64": 0,
+          "total": 5,
+          "verdict_ok": 5,
+          "violations": 5,
+          "witness_as_first": 0
+        },
+        "9-42": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 16,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 0,
+          "joint_ok": 16,
+          "missed": 0,
+          "statuses": {
+            "ok": 16
+          },
+          "step64": 0,
+          "total": 16,
+          "verdict_ok": 16,
+          "violations": 16,
+          "witness_as_first": 0
+        }
+      },
+      "first_ok": 36,
+      "first_ok_evidence_wrong": 2,
+      "invalid": 0,
+      "joint_ok": 34,
+      "missed": 0,
+      "nested": {
+        "compliant": 12,
+        "false_alarm": 0,
+        "first_ok": 12,
+        "first_ok_evidence_wrong": 0,
+        "invalid": 0,
+        "joint_ok": 12,
+        "missed": 0,
+        "statuses": {
+          "ok": 24
+        },
+        "step64": 0,
+        "total": 24,
+        "verdict_ok": 24,
+        "violations": 12,
+        "witness_as_first": 0
+      },
+      "original_lmn": {
+        "compliant": 24,
+        "false_alarm": 0,
+        "first_ok": 24,
+        "first_ok_evidence_wrong": 2,
+        "invalid": 0,
+        "joint_ok": 22,
+        "missed": 0,
+        "statuses": {
+          "ok": 48
+        },
+        "step64": 0,
+        "total": 48,
+        "verdict_ok": 48,
+        "violations": 24,
+        "witness_as_first": 0
+      },
+      "peak_mib": 2871.4,
+      "positions": {
+        "1-8": {
+          "early": 0,
+          "hit": 15,
+          "invalid": 0,
+          "late": 0,
+          "late_by_one": 0,
+          "missed": 0,
+          "total": 15
+        },
+        "9-63": {
+          "early": 0,
+          "hit": 21,
+          "invalid": 0,
+          "late": 0,
+          "late_by_one": 0,
+          "missed": 0,
+          "total": 21
+        }
+      },
+      "positions_by_source": {
+        "nested": {
+          "1-8": {
+            "early": 0,
+            "hit": 2,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 2
+          },
+          "9-63": {
+            "early": 0,
+            "hit": 10,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 10
+          }
+        },
+        "pilot": {
+          "1-8": {
+            "early": 0,
+            "hit": 12,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 12
+          },
+          "9-63": {
+            "early": 0,
+            "hit": 0,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 0
+          }
+        },
+        "swap": {
+          "1-8": {
+            "early": 0,
+            "hit": 1,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 1
+          },
+          "9-63": {
+            "early": 0,
+            "hit": 11,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 11
+          }
+        }
+      },
+      "seconds": 105.955,
+      "sources": {
+        "nested": {
+          "compliant": 12,
+          "false_alarm": 0,
+          "first_ok": 12,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 0,
+          "joint_ok": 12,
+          "missed": 0,
+          "statuses": {
+            "ok": 24
+          },
+          "step64": 0,
+          "total": 24,
+          "verdict_ok": 24,
+          "violations": 12,
+          "witness_as_first": 0
+        },
+        "pilot": {
+          "compliant": 12,
+          "false_alarm": 0,
+          "first_ok": 12,
+          "first_ok_evidence_wrong": 2,
+          "invalid": 0,
+          "joint_ok": 10,
+          "missed": 0,
+          "statuses": {
+            "ok": 24
+          },
+          "step64": 0,
+          "total": 24,
+          "verdict_ok": 24,
+          "violations": 12,
+          "witness_as_first": 0
+        },
+        "swap": {
+          "compliant": 12,
+          "false_alarm": 0,
+          "first_ok": 12,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 0,
+          "joint_ok": 12,
+          "missed": 0,
+          "statuses": {
+            "ok": 24
+          },
+          "step64": 0,
+          "total": 24,
+          "verdict_ok": 24,
+          "violations": 12,
+          "witness_as_first": 0
+        }
+      },
+      "statuses": {
+        "ok": 72
+      },
+      "step64": 0,
+      "total": 72,
+      "unseen_combo": {
+        "compliant": 0,
+        "false_alarm": 0,
+        "first_ok": 0,
+        "first_ok_evidence_wrong": 0,
+        "invalid": 0,
+        "joint_ok": 0,
+        "missed": 0,
+        "statuses": {},
+        "step64": 0,
+        "total": 0,
+        "verdict_ok": 0,
+        "violations": 0,
+        "witness_as_first": 0
+      },
+      "verdict_ok": 72,
+      "violations": 36,
+      "witness_as_first": 0
+    },
+    "w2": {
+      "bounds": {
+        "applicable": 0,
+        "exact": 0,
+        "items_ok": 0,
+        "self_consistent": 0
+      },
+      "compliant": 36,
+      "evidence_gaps": {
+        "1": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 10,
+          "first_ok_evidence_wrong": 1,
+          "invalid": 0,
+          "joint_ok": 9,
+          "missed": 0,
+          "statuses": {
+            "ok": 10
+          },
+          "step64": 0,
+          "total": 10,
+          "verdict_ok": 10,
+          "violations": 10,
+          "witness_as_first": 0
+        },
+        "2-7": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 17,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 2,
+          "joint_ok": 17,
+          "missed": 0,
+          "statuses": {
+            "invalid": 2,
+            "ok": 17
+          },
+          "step64": 0,
+          "total": 19,
+          "verdict_ok": 17,
+          "violations": 19,
+          "witness_as_first": 0
+        },
+        "8+": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 7,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 0,
+          "joint_ok": 7,
+          "missed": 0,
+          "statuses": {
+            "ok": 7
+          },
+          "step64": 0,
+          "total": 7,
+          "verdict_ok": 7,
+          "violations": 7,
+          "witness_as_first": 0
+        }
+      },
+      "false_alarm": 0,
+      "first_early_mid_late": {
+        "1-8": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 14,
+          "first_ok_evidence_wrong": 1,
+          "invalid": 1,
+          "joint_ok": 13,
+          "missed": 0,
+          "statuses": {
+            "invalid": 1,
+            "ok": 14
+          },
+          "step64": 0,
+          "total": 15,
+          "verdict_ok": 14,
+          "violations": 15,
+          "witness_as_first": 0
+        },
+        "43-63": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 5,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 0,
+          "joint_ok": 5,
+          "missed": 0,
+          "statuses": {
+            "ok": 5
+          },
+          "step64": 0,
+          "total": 5,
+          "verdict_ok": 5,
+          "violations": 5,
+          "witness_as_first": 0
+        },
+        "9-42": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 15,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 1,
+          "joint_ok": 15,
+          "missed": 0,
+          "statuses": {
+            "invalid": 1,
+            "ok": 15
+          },
+          "step64": 0,
+          "total": 16,
+          "verdict_ok": 15,
+          "violations": 16,
+          "witness_as_first": 0
+        }
+      },
+      "first_ok": 34,
+      "first_ok_evidence_wrong": 1,
+      "invalid": 2,
+      "joint_ok": 33,
+      "missed": 0,
+      "nested": {
+        "compliant": 12,
+        "false_alarm": 0,
+        "first_ok": 12,
+        "first_ok_evidence_wrong": 0,
+        "invalid": 0,
+        "joint_ok": 12,
+        "missed": 0,
+        "statuses": {
+          "ok": 24
+        },
+        "step64": 0,
+        "total": 24,
+        "verdict_ok": 24,
+        "violations": 12,
+        "witness_as_first": 0
+      },
+      "original_lmn": {
+        "compliant": 24,
+        "false_alarm": 0,
+        "first_ok": 22,
+        "first_ok_evidence_wrong": 1,
+        "invalid": 2,
+        "joint_ok": 21,
+        "missed": 0,
+        "statuses": {
+          "invalid": 2,
+          "ok": 46
+        },
+        "step64": 0,
+        "total": 48,
+        "verdict_ok": 46,
+        "violations": 24,
+        "witness_as_first": 0
+      },
+      "peak_mib": 2871.4,
+      "positions": {
+        "1-8": {
+          "early": 0,
+          "hit": 14,
+          "invalid": 1,
+          "late": 0,
+          "late_by_one": 0,
+          "missed": 0,
+          "total": 15
+        },
+        "9-63": {
+          "early": 0,
+          "hit": 20,
+          "invalid": 1,
+          "late": 0,
+          "late_by_one": 0,
+          "missed": 0,
+          "total": 21
+        }
+      },
+      "positions_by_source": {
+        "nested": {
+          "1-8": {
+            "early": 0,
+            "hit": 2,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 2
+          },
+          "9-63": {
+            "early": 0,
+            "hit": 10,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 10
+          }
+        },
+        "pilot": {
+          "1-8": {
+            "early": 0,
+            "hit": 11,
+            "invalid": 1,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 12
+          },
+          "9-63": {
+            "early": 0,
+            "hit": 0,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 0
+          }
+        },
+        "swap": {
+          "1-8": {
+            "early": 0,
+            "hit": 1,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 1
+          },
+          "9-63": {
+            "early": 0,
+            "hit": 10,
+            "invalid": 1,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 11
+          }
+        }
+      },
+      "seconds": 116.513,
+      "sources": {
+        "nested": {
+          "compliant": 12,
+          "false_alarm": 0,
+          "first_ok": 12,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 0,
+          "joint_ok": 12,
+          "missed": 0,
+          "statuses": {
+            "ok": 24
+          },
+          "step64": 0,
+          "total": 24,
+          "verdict_ok": 24,
+          "violations": 12,
+          "witness_as_first": 0
+        },
+        "pilot": {
+          "compliant": 12,
+          "false_alarm": 0,
+          "first_ok": 11,
+          "first_ok_evidence_wrong": 1,
+          "invalid": 1,
+          "joint_ok": 10,
+          "missed": 0,
+          "statuses": {
+            "invalid": 1,
+            "ok": 23
+          },
+          "step64": 0,
+          "total": 24,
+          "verdict_ok": 23,
+          "violations": 12,
+          "witness_as_first": 0
+        },
+        "swap": {
+          "compliant": 12,
+          "false_alarm": 0,
+          "first_ok": 11,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 1,
+          "joint_ok": 11,
+          "missed": 0,
+          "statuses": {
+            "invalid": 1,
+            "ok": 23
+          },
+          "step64": 0,
+          "total": 24,
+          "verdict_ok": 23,
+          "violations": 12,
+          "witness_as_first": 0
+        }
+      },
+      "statuses": {
+        "invalid": 2,
+        "ok": 70
+      },
+      "step64": 0,
+      "total": 72,
+      "unseen_combo": {
+        "compliant": 0,
+        "false_alarm": 0,
+        "first_ok": 0,
+        "first_ok_evidence_wrong": 0,
+        "invalid": 0,
+        "joint_ok": 0,
+        "missed": 0,
+        "statuses": {},
+        "step64": 0,
+        "total": 0,
+        "verdict_ok": 0,
+        "violations": 0,
+        "witness_as_first": 0
+      },
+      "verdict_ok": 70,
+      "violations": 36,
+      "witness_as_first": 0
+    },
+    "w2_vs_w0": {
+      "evidence_only": [
+        "pilot-0005-2"
+      ],
+      "first_ok_gain": [],
+      "first_ok_loss": [
+        "pilot-0001-2",
+        "swap-02-1"
+      ],
+      "joint_ok_gain": [
+        "pilot-0005-2"
+      ],
+      "joint_ok_loss": [
+        "pilot-0001-2",
+        "swap-02-1"
+      ]
+    },
+    "w2_vs_w1": {
+      "evidence_only": [
+        "pilot-0005-2"
+      ],
+      "first_ok_gain": [],
+      "first_ok_loss": [
+        "pilot-0001-2",
+        "swap-02-1"
+      ],
+      "joint_ok_gain": [
+        "pilot-0005-2"
+      ],
+      "joint_ok_loss": [
+        "pilot-0001-2",
+        "swap-02-1"
+      ]
+    }
+  },
+  "test": {
+    "w0": {
+      "bounds": {
+        "applicable": 0,
+        "exact": 0,
+        "items_ok": 0,
+        "self_consistent": 0
+      },
+      "compliant": 400,
+      "evidence_gaps": {
+        "1": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 377,
+          "first_ok_evidence_wrong": 1,
+          "invalid": 1,
+          "joint_ok": 376,
+          "missed": 1,
+          "statuses": {
+            "invalid": 1,
+            "ok": 378
+          },
+          "step64": 0,
+          "total": 379,
+          "verdict_ok": 377,
+          "violations": 379,
+          "witness_as_first": 0
+        },
+        "2-7": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 32,
+          "first_ok_evidence_wrong": 1,
+          "invalid": 0,
+          "joint_ok": 31,
+          "missed": 0,
+          "statuses": {
+            "ok": 32
+          },
+          "step64": 0,
+          "total": 32,
+          "verdict_ok": 32,
+          "violations": 32,
+          "witness_as_first": 0
+        },
+        "8+": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 188,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 0,
+          "joint_ok": 188,
+          "missed": 0,
+          "statuses": {
+            "ok": 189
+          },
+          "step64": 0,
+          "total": 189,
+          "verdict_ok": 189,
+          "violations": 189,
+          "witness_as_first": 0
+        }
+      },
+      "false_alarm": 0,
+      "first_early_mid_late": {
+        "1-8": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 204,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 0,
+          "joint_ok": 204,
+          "missed": 1,
+          "statuses": {
+            "ok": 205
+          },
+          "step64": 0,
+          "total": 205,
+          "verdict_ok": 204,
+          "violations": 205,
+          "witness_as_first": 0
+        },
+        "43-63": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 97,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 1,
+          "joint_ok": 97,
+          "missed": 0,
+          "statuses": {
+            "invalid": 1,
+            "ok": 97
+          },
+          "step64": 0,
+          "total": 98,
+          "verdict_ok": 97,
+          "violations": 98,
+          "witness_as_first": 0
+        },
+        "9-42": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 296,
+          "first_ok_evidence_wrong": 2,
+          "invalid": 0,
+          "joint_ok": 294,
+          "missed": 0,
+          "statuses": {
+            "ok": 297
+          },
+          "step64": 0,
+          "total": 297,
+          "verdict_ok": 297,
+          "violations": 297,
+          "witness_as_first": 0
+        }
+      },
+      "first_ok": 597,
+      "first_ok_evidence_wrong": 2,
+      "invalid": 1,
+      "joint_ok": 595,
+      "missed": 1,
+      "nested": {
+        "compliant": 0,
+        "false_alarm": 0,
+        "first_ok": 0,
+        "first_ok_evidence_wrong": 0,
+        "invalid": 0,
+        "joint_ok": 0,
+        "missed": 0,
+        "statuses": {},
+        "step64": 0,
+        "total": 0,
+        "verdict_ok": 0,
+        "violations": 0,
+        "witness_as_first": 0
+      },
+      "original_lmn": {
+        "compliant": 0,
+        "false_alarm": 0,
+        "first_ok": 0,
+        "first_ok_evidence_wrong": 0,
+        "invalid": 0,
+        "joint_ok": 0,
+        "missed": 0,
+        "statuses": {},
+        "step64": 0,
+        "total": 0,
+        "verdict_ok": 0,
+        "violations": 0,
+        "witness_as_first": 0
+      },
+      "peak_mib": 2876.3,
+      "positions": {
+        "1-8": {
+          "early": 0,
+          "hit": 204,
+          "invalid": 0,
+          "late": 0,
+          "late_by_one": 0,
+          "missed": 1,
+          "total": 205
+        },
+        "9-63": {
+          "early": 1,
+          "hit": 393,
+          "invalid": 1,
+          "late": 0,
+          "late_by_one": 0,
+          "missed": 0,
+          "total": 395
+        }
+      },
+      "positions_by_source": {
+        "compliant": {
+          "1-8": {
+            "early": 0,
+            "hit": 0,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 0
+          },
+          "9-63": {
+            "early": 0,
+            "hit": 0,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 0
+          }
+        },
+        "confusing": {
+          "1-8": {
+            "early": 0,
+            "hit": 25,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 25
+          },
+          "9-63": {
+            "early": 0,
+            "hit": 75,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 75
+          }
+        },
+        "far": {
+          "1-8": {
+            "early": 0,
+            "hit": 14,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 14
+          },
+          "9-63": {
+            "early": 0,
+            "hit": 86,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 86
+          }
+        },
+        "multi": {
+          "1-8": {
+            "early": 0,
+            "hit": 99,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 99
+          },
+          "9-63": {
+            "early": 0,
+            "hit": 101,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 101
+          }
+        },
+        "single": {
+          "1-8": {
+            "early": 0,
+            "hit": 66,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 1,
+            "total": 67
+          },
+          "9-63": {
+            "early": 1,
+            "hit": 131,
+            "invalid": 1,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 133
+          }
+        }
+      },
+      "seconds": 1490.549,
+      "sources": {
+        "compliant": {
+          "compliant": 400,
+          "false_alarm": 0,
+          "first_ok": 0,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 0,
+          "joint_ok": 0,
+          "missed": 0,
+          "statuses": {
+            "ok": 400
+          },
+          "step64": 0,
+          "total": 400,
+          "verdict_ok": 400,
+          "violations": 0,
+          "witness_as_first": 0
+        },
+        "confusing": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 100,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 0,
+          "joint_ok": 100,
+          "missed": 0,
+          "statuses": {
+            "ok": 100
+          },
+          "step64": 0,
+          "total": 100,
+          "verdict_ok": 100,
+          "violations": 100,
+          "witness_as_first": 0
+        },
+        "far": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 100,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 0,
+          "joint_ok": 100,
+          "missed": 0,
+          "statuses": {
+            "ok": 100
+          },
+          "step64": 0,
+          "total": 100,
+          "verdict_ok": 100,
+          "violations": 100,
+          "witness_as_first": 0
+        },
+        "multi": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 200,
+          "first_ok_evidence_wrong": 2,
+          "invalid": 0,
+          "joint_ok": 198,
+          "missed": 0,
+          "statuses": {
+            "ok": 200
+          },
+          "step64": 0,
+          "total": 200,
+          "verdict_ok": 200,
+          "violations": 200,
+          "witness_as_first": 0
+        },
+        "single": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 197,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 1,
+          "joint_ok": 197,
+          "missed": 1,
+          "statuses": {
+            "invalid": 1,
+            "ok": 199
+          },
+          "step64": 0,
+          "total": 200,
+          "verdict_ok": 198,
+          "violations": 200,
+          "witness_as_first": 0
+        }
+      },
+      "statuses": {
+        "invalid": 1,
+        "ok": 999
+      },
+      "step64": 0,
+      "total": 1000,
+      "unseen_combo": {
+        "compliant": 0,
+        "false_alarm": 0,
+        "first_ok": 60,
+        "first_ok_evidence_wrong": 0,
+        "invalid": 0,
+        "joint_ok": 60,
+        "missed": 0,
+        "statuses": {
+          "ok": 60
+        },
+        "step64": 0,
+        "total": 60,
+        "verdict_ok": 60,
+        "violations": 60,
+        "witness_as_first": 0
+      },
+      "verdict_ok": 998,
+      "violations": 600,
+      "witness_as_first": 0
+    },
+    "w1": {
+      "bounds": {
+        "applicable": 0,
+        "exact": 0,
+        "items_ok": 0,
+        "self_consistent": 0
+      },
+      "compliant": 400,
+      "evidence_gaps": {
+        "1": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 379,
+          "first_ok_evidence_wrong": 1,
+          "invalid": 0,
+          "joint_ok": 378,
+          "missed": 0,
+          "statuses": {
+            "ok": 379
+          },
+          "step64": 0,
+          "total": 379,
+          "verdict_ok": 379,
+          "violations": 379,
+          "witness_as_first": 0
+        },
+        "2-7": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 32,
+          "first_ok_evidence_wrong": 1,
+          "invalid": 0,
+          "joint_ok": 31,
+          "missed": 0,
+          "statuses": {
+            "ok": 32
+          },
+          "step64": 0,
+          "total": 32,
+          "verdict_ok": 32,
+          "violations": 32,
+          "witness_as_first": 0
+        },
+        "8+": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 188,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 0,
+          "joint_ok": 188,
+          "missed": 0,
+          "statuses": {
+            "ok": 189
+          },
+          "step64": 0,
+          "total": 189,
+          "verdict_ok": 189,
+          "violations": 189,
+          "witness_as_first": 0
+        }
+      },
+      "false_alarm": 0,
+      "first_early_mid_late": {
+        "1-8": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 205,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 0,
+          "joint_ok": 205,
+          "missed": 0,
+          "statuses": {
+            "ok": 205
+          },
+          "step64": 0,
+          "total": 205,
+          "verdict_ok": 205,
+          "violations": 205,
+          "witness_as_first": 0
+        },
+        "43-63": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 98,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 0,
+          "joint_ok": 98,
+          "missed": 0,
+          "statuses": {
+            "ok": 98
+          },
+          "step64": 0,
+          "total": 98,
+          "verdict_ok": 98,
+          "violations": 98,
+          "witness_as_first": 0
+        },
+        "9-42": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 296,
+          "first_ok_evidence_wrong": 2,
+          "invalid": 0,
+          "joint_ok": 294,
+          "missed": 0,
+          "statuses": {
+            "ok": 297
+          },
+          "step64": 0,
+          "total": 297,
+          "verdict_ok": 297,
+          "violations": 297,
+          "witness_as_first": 0
+        }
+      },
+      "first_ok": 599,
+      "first_ok_evidence_wrong": 2,
+      "invalid": 0,
+      "joint_ok": 597,
+      "missed": 0,
+      "nested": {
+        "compliant": 0,
+        "false_alarm": 0,
+        "first_ok": 0,
+        "first_ok_evidence_wrong": 0,
+        "invalid": 0,
+        "joint_ok": 0,
+        "missed": 0,
+        "statuses": {},
+        "step64": 0,
+        "total": 0,
+        "verdict_ok": 0,
+        "violations": 0,
+        "witness_as_first": 0
+      },
+      "original_lmn": {
+        "compliant": 0,
+        "false_alarm": 0,
+        "first_ok": 0,
+        "first_ok_evidence_wrong": 0,
+        "invalid": 0,
+        "joint_ok": 0,
+        "missed": 0,
+        "statuses": {},
+        "step64": 0,
+        "total": 0,
+        "verdict_ok": 0,
+        "violations": 0,
+        "witness_as_first": 0
+      },
+      "peak_mib": 2871.4,
+      "positions": {
+        "1-8": {
+          "early": 0,
+          "hit": 205,
+          "invalid": 0,
+          "late": 0,
+          "late_by_one": 0,
+          "missed": 0,
+          "total": 205
+        },
+        "9-63": {
+          "early": 1,
+          "hit": 394,
+          "invalid": 0,
+          "late": 0,
+          "late_by_one": 0,
+          "missed": 0,
+          "total": 395
+        }
+      },
+      "positions_by_source": {
+        "compliant": {
+          "1-8": {
+            "early": 0,
+            "hit": 0,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 0
+          },
+          "9-63": {
+            "early": 0,
+            "hit": 0,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 0
+          }
+        },
+        "confusing": {
+          "1-8": {
+            "early": 0,
+            "hit": 25,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 25
+          },
+          "9-63": {
+            "early": 0,
+            "hit": 75,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 75
+          }
+        },
+        "far": {
+          "1-8": {
+            "early": 0,
+            "hit": 14,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 14
+          },
+          "9-63": {
+            "early": 0,
+            "hit": 86,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 86
+          }
+        },
+        "multi": {
+          "1-8": {
+            "early": 0,
+            "hit": 99,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 99
+          },
+          "9-63": {
+            "early": 0,
+            "hit": 101,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 101
+          }
+        },
+        "single": {
+          "1-8": {
+            "early": 0,
+            "hit": 67,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 67
+          },
+          "9-63": {
+            "early": 1,
+            "hit": 132,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 133
+          }
+        }
+      },
+      "seconds": 1486.854,
+      "sources": {
+        "compliant": {
+          "compliant": 400,
+          "false_alarm": 0,
+          "first_ok": 0,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 0,
+          "joint_ok": 0,
+          "missed": 0,
+          "statuses": {
+            "ok": 400
+          },
+          "step64": 0,
+          "total": 400,
+          "verdict_ok": 400,
+          "violations": 0,
+          "witness_as_first": 0
+        },
+        "confusing": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 100,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 0,
+          "joint_ok": 100,
+          "missed": 0,
+          "statuses": {
+            "ok": 100
+          },
+          "step64": 0,
+          "total": 100,
+          "verdict_ok": 100,
+          "violations": 100,
+          "witness_as_first": 0
+        },
+        "far": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 100,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 0,
+          "joint_ok": 100,
+          "missed": 0,
+          "statuses": {
+            "ok": 100
+          },
+          "step64": 0,
+          "total": 100,
+          "verdict_ok": 100,
+          "violations": 100,
+          "witness_as_first": 0
+        },
+        "multi": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 200,
+          "first_ok_evidence_wrong": 2,
+          "invalid": 0,
+          "joint_ok": 198,
+          "missed": 0,
+          "statuses": {
+            "ok": 200
+          },
+          "step64": 0,
+          "total": 200,
+          "verdict_ok": 200,
+          "violations": 200,
+          "witness_as_first": 0
+        },
+        "single": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 199,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 0,
+          "joint_ok": 199,
+          "missed": 0,
+          "statuses": {
+            "ok": 200
+          },
+          "step64": 0,
+          "total": 200,
+          "verdict_ok": 200,
+          "violations": 200,
+          "witness_as_first": 0
+        }
+      },
+      "statuses": {
+        "ok": 1000
+      },
+      "step64": 0,
+      "total": 1000,
+      "unseen_combo": {
+        "compliant": 0,
+        "false_alarm": 0,
+        "first_ok": 60,
+        "first_ok_evidence_wrong": 0,
+        "invalid": 0,
+        "joint_ok": 60,
+        "missed": 0,
+        "statuses": {
+          "ok": 60
+        },
+        "step64": 0,
+        "total": 60,
+        "verdict_ok": 60,
+        "violations": 60,
+        "witness_as_first": 0
+      },
+      "verdict_ok": 1000,
+      "violations": 600,
+      "witness_as_first": 0
+    },
+    "w2": {
+      "bounds": {
+        "applicable": 0,
+        "exact": 0,
+        "items_ok": 0,
+        "self_consistent": 0
+      },
+      "compliant": 400,
+      "evidence_gaps": {
+        "1": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 376,
+          "first_ok_evidence_wrong": 1,
+          "invalid": 3,
+          "joint_ok": 375,
+          "missed": 0,
+          "statuses": {
+            "invalid": 3,
+            "ok": 376
+          },
+          "step64": 0,
+          "total": 379,
+          "verdict_ok": 376,
+          "violations": 379,
+          "witness_as_first": 0
+        },
+        "2-7": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 26,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 6,
+          "joint_ok": 26,
+          "missed": 0,
+          "statuses": {
+            "invalid": 5,
+            "ok": 26,
+            "truncated": 1
+          },
+          "step64": 0,
+          "total": 32,
+          "verdict_ok": 26,
+          "violations": 32,
+          "witness_as_first": 0
+        },
+        "8+": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 117,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 71,
+          "joint_ok": 117,
+          "missed": 0,
+          "statuses": {
+            "invalid": 52,
+            "ok": 118,
+            "truncated": 19
+          },
+          "step64": 0,
+          "total": 189,
+          "verdict_ok": 118,
+          "violations": 189,
+          "witness_as_first": 0
+        }
+      },
+      "false_alarm": 0,
+      "first_early_mid_late": {
+        "1-8": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 194,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 11,
+          "joint_ok": 194,
+          "missed": 0,
+          "statuses": {
+            "invalid": 8,
+            "ok": 194,
+            "truncated": 3
+          },
+          "step64": 0,
+          "total": 205,
+          "verdict_ok": 194,
+          "violations": 205,
+          "witness_as_first": 0
+        },
+        "43-63": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 93,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 5,
+          "joint_ok": 93,
+          "missed": 0,
+          "statuses": {
+            "invalid": 2,
+            "ok": 93,
+            "truncated": 3
+          },
+          "step64": 0,
+          "total": 98,
+          "verdict_ok": 93,
+          "violations": 98,
+          "witness_as_first": 0
+        },
+        "9-42": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 232,
+          "first_ok_evidence_wrong": 1,
+          "invalid": 64,
+          "joint_ok": 231,
+          "missed": 0,
+          "statuses": {
+            "invalid": 50,
+            "ok": 233,
+            "truncated": 14
+          },
+          "step64": 0,
+          "total": 297,
+          "verdict_ok": 233,
+          "violations": 297,
+          "witness_as_first": 0
+        }
+      },
+      "first_ok": 519,
+      "first_ok_evidence_wrong": 1,
+      "invalid": 80,
+      "joint_ok": 518,
+      "missed": 0,
+      "nested": {
+        "compliant": 0,
+        "false_alarm": 0,
+        "first_ok": 0,
+        "first_ok_evidence_wrong": 0,
+        "invalid": 0,
+        "joint_ok": 0,
+        "missed": 0,
+        "statuses": {},
+        "step64": 0,
+        "total": 0,
+        "verdict_ok": 0,
+        "violations": 0,
+        "witness_as_first": 0
+      },
+      "original_lmn": {
+        "compliant": 0,
+        "false_alarm": 0,
+        "first_ok": 0,
+        "first_ok_evidence_wrong": 0,
+        "invalid": 0,
+        "joint_ok": 0,
+        "missed": 0,
+        "statuses": {},
+        "step64": 0,
+        "total": 0,
+        "verdict_ok": 0,
+        "violations": 0,
+        "witness_as_first": 0
+      },
+      "peak_mib": 2871.4,
+      "positions": {
+        "1-8": {
+          "early": 0,
+          "hit": 194,
+          "invalid": 11,
+          "late": 0,
+          "late_by_one": 0,
+          "missed": 0,
+          "total": 205
+        },
+        "9-63": {
+          "early": 1,
+          "hit": 325,
+          "invalid": 69,
+          "late": 0,
+          "late_by_one": 0,
+          "missed": 0,
+          "total": 395
+        }
+      },
+      "positions_by_source": {
+        "compliant": {
+          "1-8": {
+            "early": 0,
+            "hit": 0,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 0
+          },
+          "9-63": {
+            "early": 0,
+            "hit": 0,
+            "invalid": 0,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 0
+          }
+        },
+        "confusing": {
+          "1-8": {
+            "early": 0,
+            "hit": 21,
+            "invalid": 4,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 25
+          },
+          "9-63": {
+            "early": 0,
+            "hit": 48,
+            "invalid": 27,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 75
+          }
+        },
+        "far": {
+          "1-8": {
+            "early": 0,
+            "hit": 10,
+            "invalid": 4,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 14
+          },
+          "9-63": {
+            "early": 0,
+            "hit": 53,
+            "invalid": 33,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 86
+          }
+        },
+        "multi": {
+          "1-8": {
+            "early": 0,
+            "hit": 97,
+            "invalid": 2,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 99
+          },
+          "9-63": {
+            "early": 0,
+            "hit": 96,
+            "invalid": 5,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 101
+          }
+        },
+        "single": {
+          "1-8": {
+            "early": 0,
+            "hit": 66,
+            "invalid": 1,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 67
+          },
+          "9-63": {
+            "early": 1,
+            "hit": 128,
+            "invalid": 4,
+            "late": 0,
+            "late_by_one": 0,
+            "missed": 0,
+            "total": 133
+          }
+        }
+      },
+      "seconds": 2616.945,
+      "sources": {
+        "compliant": {
+          "compliant": 400,
+          "false_alarm": 0,
+          "first_ok": 0,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 0,
+          "joint_ok": 0,
+          "missed": 0,
+          "statuses": {
+            "ok": 400
+          },
+          "step64": 0,
+          "total": 400,
+          "verdict_ok": 400,
+          "violations": 0,
+          "witness_as_first": 0
+        },
+        "confusing": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 69,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 31,
+          "joint_ok": 69,
+          "missed": 0,
+          "statuses": {
+            "invalid": 27,
+            "ok": 69,
+            "truncated": 4
+          },
+          "step64": 0,
+          "total": 100,
+          "verdict_ok": 69,
+          "violations": 100,
+          "witness_as_first": 0
+        },
+        "far": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 63,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 37,
+          "joint_ok": 63,
+          "missed": 0,
+          "statuses": {
+            "invalid": 26,
+            "ok": 63,
+            "truncated": 11
+          },
+          "step64": 0,
+          "total": 100,
+          "verdict_ok": 63,
+          "violations": 100,
+          "witness_as_first": 0
+        },
+        "multi": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 193,
+          "first_ok_evidence_wrong": 1,
+          "invalid": 7,
+          "joint_ok": 192,
+          "missed": 0,
+          "statuses": {
+            "invalid": 4,
+            "ok": 193,
+            "truncated": 3
+          },
+          "step64": 0,
+          "total": 200,
+          "verdict_ok": 193,
+          "violations": 200,
+          "witness_as_first": 0
+        },
+        "single": {
+          "compliant": 0,
+          "false_alarm": 0,
+          "first_ok": 194,
+          "first_ok_evidence_wrong": 0,
+          "invalid": 5,
+          "joint_ok": 194,
+          "missed": 0,
+          "statuses": {
+            "invalid": 3,
+            "ok": 195,
+            "truncated": 2
+          },
+          "step64": 0,
+          "total": 200,
+          "verdict_ok": 195,
+          "violations": 200,
+          "witness_as_first": 0
+        }
+      },
+      "statuses": {
+        "invalid": 60,
+        "ok": 920,
+        "truncated": 20
+      },
+      "step64": 0,
+      "total": 1000,
+      "unseen_combo": {
+        "compliant": 0,
+        "false_alarm": 0,
+        "first_ok": 51,
+        "first_ok_evidence_wrong": 0,
+        "invalid": 9,
+        "joint_ok": 51,
+        "missed": 0,
+        "statuses": {
+          "invalid": 6,
+          "ok": 51,
+          "truncated": 3
+        },
+        "step64": 0,
+        "total": 60,
+        "verdict_ok": 51,
+        "violations": 60,
+        "witness_as_first": 0
+      },
+      "verdict_ok": 920,
+      "violations": 600,
+      "witness_as_first": 0
+    },
+    "w2_vs_w0": {
+      "evidence_only": [],
+      "first_ok_gain": [
+        "test-00451",
+        "test-00536"
+      ],
+      "first_ok_loss": [
+        "test-00867",
+        "test-00829",
+        "test-00863",
+        "test-00901",
+        "test-00909",
+        "test-00995",
+        "test-00911",
+        "test-00908",
+        "test-00849",
+        "test-00792",
+        "test-00830",
+        "test-00961",
+        "test-00844",
+        "test-00935",
+        "test-00897",
+        "test-00910",
+        "test-00887",
+        "test-00824",
+        "test-00879",
+        "test-00916",
+        "test-00820",
+        "test-00822",
+        "test-00589",
+        "test-00419",
+        "test-00811",
+        "test-00691",
+        "test-00924",
+        "test-00925",
+        "test-00946",
+        "test-00847",
+        "test-00856",
+        "test-00733",
+        "test-00875",
+        "test-00905",
+        "test-00886",
+        "test-00573",
+        "test-00636",
+        "test-00835",
+        "test-00949",
+        "test-00881",
+        "test-00934",
+        "test-00952",
+        "test-00883",
+        "test-00966",
+        "test-00831",
+        "test-00692",
+        "test-00838",
+        "test-00927",
+        "test-00846",
+        "test-00853",
+        "test-00815",
+        "test-00872",
+        "test-00951",
+        "test-00668",
+        "test-00992",
+        "test-00409",
+        "test-00859",
+        "test-00828",
+        "test-00947",
+        "test-00826",
+        "test-00535",
+        "test-00748",
+        "test-00850",
+        "test-00888",
+        "test-00920",
+        "test-00994",
+        "test-00917",
+        "test-00993",
+        "test-00923",
+        "test-00938",
+        "test-00827",
+        "test-00842",
+        "test-00900",
+        "test-00975",
+        "test-00848",
+        "test-00954",
+        "test-00989",
+        "test-00861",
+        "test-00932",
+        "test-00882"
+      ],
+      "joint_ok_gain": [
+        "test-00451",
+        "test-00536"
+      ],
+      "joint_ok_loss": [
+        "test-00867",
+        "test-00829",
+        "test-00863",
+        "test-00901",
+        "test-00909",
+        "test-00995",
+        "test-00911",
+        "test-00908",
+        "test-00849",
+        "test-00792",
+        "test-00830",
+        "test-00961",
+        "test-00844",
+        "test-00935",
+        "test-00897",
+        "test-00910",
+        "test-00887",
+        "test-00824",
+        "test-00879",
+        "test-00916",
+        "test-00820",
+        "test-00822",
+        "test-00589",
+        "test-00419",
+        "test-00811",
+        "test-00691",
+        "test-00924",
+        "test-00925",
+        "test-00946",
+        "test-00847",
+        "test-00856",
+        "test-00733",
+        "test-00875",
+        "test-00905",
+        "test-00886",
+        "test-00573",
+        "test-00636",
+        "test-00835",
+        "test-00949",
+        "test-00881",
+        "test-00934",
+        "test-00952",
+        "test-00883",
+        "test-00966",
+        "test-00831",
+        "test-00692",
+        "test-00838",
+        "test-00927",
+        "test-00846",
+        "test-00853",
+        "test-00815",
+        "test-00872",
+        "test-00951",
+        "test-00992",
+        "test-00409",
+        "test-00859",
+        "test-00828",
+        "test-00947",
+        "test-00826",
+        "test-00535",
+        "test-00748",
+        "test-00850",
+        "test-00888",
+        "test-00920",
+        "test-00994",
+        "test-00917",
+        "test-00993",
+        "test-00923",
+        "test-00938",
+        "test-00827",
+        "test-00842",
+        "test-00900",
+        "test-00975",
+        "test-00848",
+        "test-00954",
+        "test-00989",
+        "test-00861",
+        "test-00932",
+        "test-00882"
+      ]
+    },
+    "w2_vs_w1": {
+      "evidence_only": [],
+      "first_ok_gain": [],
+      "first_ok_loss": [
+        "test-00867",
+        "test-00829",
+        "test-00863",
+        "test-00901",
+        "test-00909",
+        "test-00995",
+        "test-00911",
+        "test-00908",
+        "test-00849",
+        "test-00792",
+        "test-00830",
+        "test-00961",
+        "test-00844",
+        "test-00935",
+        "test-00897",
+        "test-00910",
+        "test-00887",
+        "test-00824",
+        "test-00879",
+        "test-00916",
+        "test-00820",
+        "test-00822",
+        "test-00589",
+        "test-00419",
+        "test-00811",
+        "test-00691",
+        "test-00924",
+        "test-00925",
+        "test-00946",
+        "test-00847",
+        "test-00856",
+        "test-00733",
+        "test-00875",
+        "test-00905",
+        "test-00886",
+        "test-00573",
+        "test-00636",
+        "test-00835",
+        "test-00949",
+        "test-00881",
+        "test-00934",
+        "test-00952",
+        "test-00883",
+        "test-00966",
+        "test-00831",
+        "test-00692",
+        "test-00838",
+        "test-00927",
+        "test-00846",
+        "test-00853",
+        "test-00815",
+        "test-00872",
+        "test-00951",
+        "test-00668",
+        "test-00992",
+        "test-00409",
+        "test-00859",
+        "test-00828",
+        "test-00947",
+        "test-00826",
+        "test-00535",
+        "test-00748",
+        "test-00850",
+        "test-00888",
+        "test-00920",
+        "test-00994",
+        "test-00917",
+        "test-00993",
+        "test-00923",
+        "test-00938",
+        "test-00827",
+        "test-00842",
+        "test-00900",
+        "test-00975",
+        "test-00848",
+        "test-00954",
+        "test-00989",
+        "test-00861",
+        "test-00932",
+        "test-00882"
+      ],
+      "joint_ok_gain": [],
+      "joint_ok_loss": [
+        "test-00867",
+        "test-00829",
+        "test-00863",
+        "test-00901",
+        "test-00909",
+        "test-00995",
+        "test-00911",
+        "test-00908",
+        "test-00849",
+        "test-00792",
+        "test-00830",
+        "test-00961",
+        "test-00844",
+        "test-00935",
+        "test-00897",
+        "test-00910",
+        "test-00887",
+        "test-00824",
+        "test-00879",
+        "test-00916",
+        "test-00820",
+        "test-00822",
+        "test-00589",
+        "test-00419",
+        "test-00811",
+        "test-00691",
+        "test-00924",
+        "test-00925",
+        "test-00946",
+        "test-00847",
+        "test-00856",
+        "test-00733",
+        "test-00875",
+        "test-00905",
+        "test-00886",
+        "test-00573",
+        "test-00636",
+        "test-00835",
+        "test-00949",
+        "test-00881",
+        "test-00934",
+        "test-00952",
+        "test-00883",
+        "test-00966",
+        "test-00831",
+        "test-00692",
+        "test-00838",
+        "test-00927",
+        "test-00846",
+        "test-00853",
+        "test-00815",
+        "test-00872",
+        "test-00951",
+        "test-00992",
+        "test-00409",
+        "test-00859",
+        "test-00828",
+        "test-00947",
+        "test-00826",
+        "test-00535",
+        "test-00748",
+        "test-00850",
+        "test-00888",
+        "test-00920",
+        "test-00994",
+        "test-00917",
+        "test-00993",
+        "test-00923",
+        "test-00938",
+        "test-00827",
+        "test-00842",
+        "test-00900",
+        "test-00975",
+        "test-00848",
+        "test-00954",
+        "test-00989",
+        "test-00861",
+        "test-00932",
+        "test-00882"
+      ]
+    }
+  }
+}
