@@ -1,0 +1,34 @@
+{
+  "base": "04dda4cfe1470d70d5b814839366db38a9aa785a",
+  "archive": "b3f947ca02288b520a93932a3fab526d0cfd2ec0",
+  "aa_manifest": "c9957f4d00c8e67ef2b995f93744a43941ea7ffa5359c58cf7d8671972804c36",
+  "aa_reports": {
+    "4b": "8c6707306b46a107ef803150b3d967e7a36a82c7510c80528f879c746f2651f6",
+    "1.7b": "69805bcdff5df400f188e80ded6ba19a454a1b529625f3ca51161ed280c41241"
+  },
+  "layout": 620480,
+  "order": "z01..z48, lexicographic feasible triples, Random.choice then shuffle remaining holes within batches 1..4",
+  "noise": [
+    62048,
+    62049
+  ],
+  "rho": 0.75,
+  "sigma": 0.3,
+  "frames": 5,
+  "tie_seed": 740922,
+  "scenarios": [
+    "clean",
+    "62048",
+    "62049"
+  ],
+  "tie_policy": "Shuffle indices of z01 good,bad through z48 good,bad once per scenario. Share across distance, method and size.",
+  "methods": [
+    "AB0",
+    "AB1"
+  ],
+  "budgets": [
+    24,
+    12
+  ],
+  "training": false
+}
