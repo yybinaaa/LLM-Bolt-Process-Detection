@@ -1,0 +1,27 @@
+{
+  "base": "06d26a68dbc5004cc026073ff27601734e54deac",
+  "archive": "1d4dd799690fc2ed3eba0fb72a43e1081d422a00",
+  "ab_manifest": "fab28093efa9bef9d3e6266db5f4e9953764104359b694f1e50a4c35d4125659",
+  "ab_reports": {
+    "4b": "d7ef5ad13903a616a49dbe275e32c294f27a83f26f337012977f689e8d275456",
+    "1.7b": "688c9bdd6aeeea91663959a582d588f3581bc7a8174dd81f12987cbf8a56eb38"
+  },
+  "noise": {
+    "62048": 62050,
+    "62049": 62051
+  },
+  "methods": {
+    "AC0": null,
+    "AC1": 1,
+    "AC2": 0.5,
+    "AC3": 0,
+    "AC4": 0
+  },
+  "budget": 24,
+  "sigma": 0.3,
+  "rho": 0.75,
+  "units": "integer cents",
+  "rounding": "frame via Python round(v,2), ten raw frame cents summed then nearest integer ties to even",
+  "stream": "z01..z48, holes 1..64 row major, x then y, C then five E per axis via Random.gauss",
+  "training": false
+}
