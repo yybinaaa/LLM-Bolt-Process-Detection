@@ -1,0 +1,32 @@
+{
+  "base": "3cc8d71765ab1a6bbb54699d918780f0a28cde0d",
+  "archive": "d52ae73e7de756ee74c41b5b2fe30a8c685f5d90",
+  "inputs_sha256": "3d4102caa4a031e82d9d9d745d2ee6ef140b798126f6f5077edee73f9bbbf0aa",
+  "report_sha256": {
+    "4b": "1370e40d1475496c5bfc4a020c9fd9fc252be65c53277088a656876780daae56",
+    "1.7b": "6ff0db3a5595b78fd3537fcaf4e315d0a403a41aa639f91ffb407544507bcff2"
+  },
+  "choice_tokens": 16,
+  "orders": [
+    [
+      "ring",
+      "row",
+      "col"
+    ],
+    [
+      "row",
+      "col",
+      "ring"
+    ],
+    [
+      "col",
+      "ring",
+      "row"
+    ]
+  ],
+  "definitions": {
+    "ring": "中心 2×2 为第 1 批，每向四周扩一圈增加一批。",
+    "row": "第 4、5 行为第 1 批，向上、下逐对增加一批，与列无关。",
+    "col": "第 4、5 列为第 1 批，向左、右逐对增加一批，与行无关。"
+  }
+}
