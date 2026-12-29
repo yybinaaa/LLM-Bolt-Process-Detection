@@ -1,0 +1,47 @@
+{
+  "parent": "ea6af2349354a3a2dd7f472a23507113734df9fc",
+  "input": "3d4102caa4a031e82d9d9d745d2ee6ef140b798126f6f5077edee73f9bbbf0aa",
+  "Y": {
+    "4b": "041b9f2152ce537c0a78511c4e57385751d07aea0641275ffa5f5a0a9c7e4564",
+    "1.7b": "ae70b5ebd8871db63c10b28baa189608dfb1c0ff1dcb9cb21c03722c97e967c5"
+  },
+  "new": {
+    "8x8-ring-0": "各批完成后，已做区域依次是板心的 2×2、4×4、6×6、8×8 正方形。",
+    "8x8-row-0": "各批完成后，已做区域以板心为中心，宽度始终为 8 个孔位，高度依次为 2、4、6、8 个孔位。",
+    "8x8-col-0": "各批完成后，已做区域以板心为中心，高度始终为 8 个孔位，宽度依次为 2、4、6、8 个孔位。",
+    "8x8-ring-1": "对每个孔取它到四条板边的最短距离，距离相同的同批，距离大的先做。",
+    "8x8-row-1": "只量每个孔到顶边和底边的距离，取较小值。这个值相同的同批，值大的先做。",
+    "8x8-col-1": "只量每个孔到左边和右边的距离，取较小值。这个值相同的同批，值大的先做。",
+    "8x8-ring-2": "不按整行或整列分批。先做板心四孔，每批向四面包一层，四个角也在当批完成。",
+    "8x8-row-2": "不按列分批。先做贯穿左右的中央两条横排，此后上下各添一排，新增的两排同批。",
+    "8x8-col-2": "不按行分批。先做贯穿上下的中央两条竖排，此后左右各添一排，新增的两排同批。",
+    "8x8-ring-3": "最后一批做最外侧的完整方框，倒数第二批做紧挨它的内侧方框，依此倒推到板心四孔。",
+    "8x8-row-3": "最后一批做最上和最下的两条横排，倒数第二批做紧挨它们的内侧两条横排，依此倒推到中间。",
+    "8x8-col-3": "最后一批做最左和最右的两条竖排，倒数第二批做紧挨它们的内侧两条竖排，依此倒推到中间。"
+  },
+  "methods": [
+    "given",
+    "greedy Y main",
+    "raw ABC main",
+    "mean mapped ABC log_softmax over 3 rotations",
+    "unique character 圈行列"
+  ],
+  "scoring": {
+    "primary": "new 0 AD3 strict pairs vs AD1 and AD2",
+    "levels": [
+      0,
+      30
+    ],
+    "blocked": "in denominator",
+    "strict": "compliant or exact first + row + column + earliest evidence against original rule",
+    "invalid": "missing rotation, nonfinite or tied max for required scores",
+    "wrong_correct": "valid incorrect selection with strict answer",
+    "unique": "SHA256 of bytes of actual 64 batch ranks",
+    "score_logp": "float32 conditional on ABC, full-vocabulary mass separately",
+    "limits": [
+      72,
+      72,
+      144
+    ]
+  }
+}
