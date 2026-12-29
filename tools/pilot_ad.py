@@ -68,6 +68,11 @@ def tests():
 
 def cached(path,key):
     rec=read(path)
+    if path.parent.name=="logits":
+        # Scores were hashed before JSON sorting. Restore the declared field order.
+        fields="ids raw logp mass top ranks gap rank_gap latency_s".split()
+        check(set(rec["output"])==set(fields),"score schema")
+        rec["output"]={k:rec["output"][k] for k in fields}
     check(rec["key"]==key and digest([key,rec["output"]])==rec["sha256"],"digest")
     return rec["output"]
 
@@ -109,7 +114,7 @@ class Runtime(x.Runtime):
             check(not self.readonly,"unavailable in audit")
             self.base()
             result=fn()
-            put(path,dict(key=key,output=result,sha256=digest([key,result])))
+            save(path,x.compact(dict(key=key,output=result,sha256=digest([key,result])))+"\n",immutable=True)
             self.generated+=1
         output=cached(path,key)
         self.calls[task]+=1
